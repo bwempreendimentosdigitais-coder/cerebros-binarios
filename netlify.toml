@@ -1,0 +1,61 @@
+# ==========================================================================
+# CÉREBROS BINÁRIOS — Configuração de Build e Hospedagem no Netlify
+# ==========================================================================
+
+[build]
+  publish = "."
+  command = "node scripts/build-static-seo.js"
+
+# Headers de segurança e privacidade para todo o site
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Cache longo para imagens versionadas em assets/img/
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache moderado para CSS e JS estáticos
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# Cache curto para dados JSON editoriais
+[[headers]]
+  for = "/data/*.json"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
+
+# Rotas limpas (200) para páginas estáticas SEO e painel
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/artigos/:slug"
+  to = "/artigos/:slug.html"
+  status = 200
+
+[[redirects]]
+  from = "/editorias/:slug"
+  to = "/editorias/:slug.html"
+  status = 200
+
+# Fallback para rotas desconhecidas sem sobrescrever arquivos estáticos existentes
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

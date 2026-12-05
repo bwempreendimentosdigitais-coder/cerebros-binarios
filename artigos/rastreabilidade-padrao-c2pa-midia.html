@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rastreabilidade e marcas d&#39;água criptográficas: o padrão C2PA na autenticação de mídia digital — Cérebros Binários</title>
+  <meta name="description" content="Em vez de tentar adivinhar se uma imagem foi gerada por IA, câmeras e editores passam a assinar a origem e o histórico de edições direto no arquivo.">
+  <!-- SEO_START -->
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cerebrosbinarios.netlify.app/artigos/rastreabilidade-padrao-c2pa-midia.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cérebros Binários">
+  <meta property="og:title" content="Rastreabilidade e marcas d&#39;água criptográficas: o padrão C2PA na autenticação de mídia digital — Cérebros Binários">
+  <meta property="og:description" content="Em vez de tentar adivinhar se uma imagem foi gerada por IA, câmeras e editores passam a assinar a origem e o histórico de edições direto no arquivo.">
+  <meta property="og:url" content="https://cerebrosbinarios.netlify.app/artigos/rastreabilidade-padrao-c2pa-midia.html">
+  <meta property="og:image" content="https://cerebrosbinarios.netlify.app/assets/img/rastreabilidade-padrao-c2pa-midia.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rastreabilidade e marcas d&#39;água criptográficas: o padrão C2PA na autenticação de mídia digital — Cérebros Binários">
+  <meta name="twitter:description" content="Em vez de tentar adivinhar se uma imagem foi gerada por IA, câmeras e editores passam a assinar a origem e o histórico de edições direto no arquivo.">
+  <meta name="twitter:image" content="https://cerebrosbinarios.netlify.app/assets/img/rastreabilidade-padrao-c2pa-midia.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Rastreabilidade e marcas d'água criptográficas: o padrão C2PA na autenticação de mídia digital","description":"Em vez de tentar adivinhar se uma imagem foi gerada por IA, câmeras e editores passam a assinar a origem e o histórico de edições direto no arquivo.","image":["https://cerebrosbinarios.netlify.app/assets/img/rastreabilidade-padrao-c2pa-midia.jpg"],"datePublished":"2026-12-05","author":[{"@type":"Organization","name":"CB"}],"publisher":{"@type":"Organization","name":"Cérebros Binários"}}</script>
+  <!-- SEO_END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Progresso de leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  <a class="skip-link" href="#conteudo-principal">Pular para o artigo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" fill="#0A0A0A"/>
+          <path d="M18 9C13 9 9.5 12.6 9.5 17.5C9.5 19.6 10.3 21.4 11.5 22.8C10.8 24 10.5 25.4 11 26.9C11.7 29.3 14.1 31 17 31H18.5V9H18Z" stroke="#FFFFFF" stroke-width="2.2"/>
+          <circle cx="14.5" cy="16" r="1.8" fill="#FF5A1F"/>
+          <circle cx="14.5" cy="24.5" r="1.8" fill="#FF5A1F"/>
+          <path d="M14.5 17.8V22.7" stroke="#FF5A1F" stroke-width="1.6"/>
+          <text x="23" y="18.5" fill="#FF5A1F" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">1</text>
+          <text x="23" y="30" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">0</text>
+        </svg>
+        <span class="brand-name">Cérebros <span>Binários</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Editorias principais">
+        <ul class="nav-list">
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ia">IA</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=futuro">Futuro</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=entenda">Entenda</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle" type="button" aria-expanded="false" aria-controls="search-drawer" aria-label="Abrir busca">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20L16.2 16.2"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+        </button>
+
+        <a class="btn btn-accent header-newsletter-btn" href="#newsletter">Newsletter</a>
+
+        <button class="icon-btn mobile-menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-drawer" id="search-drawer" hidden>
+      <div class="container">
+        <form class="search-form" role="search" onsubmit="return false;">
+          <label class="sr-only" for="search-input">Buscar artigos</label>
+          <input class="search-input" id="search-input" type="search" placeholder="Busque por IA, quântica, passkeys, NPU..." autocomplete="off">
+        </form>
+        <div class="search-results" id="search-results" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ia">IA</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=futuro">Futuro</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=entenda">Entenda</a></li>
+      </ul>
+      <a class="btn btn-accent" href="#newsletter">Assinar Newsletter</a>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <article class="container">
+      <header class="article-header">
+        <a class="tag" href="../categoria.html?c=cultura-digital">Cultura Digital</a>
+        <h1 class="article-title">Rastreabilidade e marcas d&#39;água criptográficas: o padrão C2PA na autenticação de mídia digital</h1>
+        <p class="article-deck">Em vez de tentar adivinhar se uma imagem foi gerada por IA, câmeras e editores passam a assinar a origem e o histórico de edições direto no arquivo.</p>
+        <div class="meta-line">
+          <span>Por CB</span>
+          <span>·</span>
+          <span>05 dez 2026</span>
+          <span>·</span>
+          <span>5 min de leitura</span>
+        </div>
+      </header>
+
+      <figure class="article-cover">
+        <img src="../assets/img/rastreabilidade-padrao-c2pa-midia.jpg" alt="Lente de câmera fotográfica em detalhe macro preto e branco" width="1200" height="675">
+        <figcaption class="media-caption">Credenciais de procedência registram se um arquivo nasceu em sensor óptico ou gerador sintético.</figcaption>
+      </figure>
+
+      <div class="article-body">
+        <p>Detectores estatísticos que tentam adivinhar se uma foto ou áudio é sintético perdem precisão a cada nova geração de modelos visuais. A alternativa técnica mais sólida inverte a lógica: comprovar o que é autêntico na origem por meio de assinaturas criptográficas.</p><p>O padrão aberto C2PA (Coalition for Content Provenance and Authenticity) embute um manifesto assinado pelo fabricante da câmera ou pelo software de edição. Esse registro mostra se a imagem veio de um sensor físico, se sofreu apenas corte e ajuste de cor ou se foi sintetizada por algoritmo.</p><h2>Transparência sem bloquear criatividade</h2><p>Plataformas de publicação e bancos de imagem passam a exibir um selo discreto de procedência para o leitor verificar a cadeia de custódia do arquivo antes de compartilhar.</p><ul><li>Assinatura em hardware dificulta falsificação da captura original.</li><li>Histórico preservado diferencia edição leve de manipulação estrutural.</li><li>Padronização aberta evita dependência de um único fornecedor.</li></ul>
+      </div>
+
+      <aside class="article-sources" aria-labelledby="titulo-fontes">
+        <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
+        <p class="article-sources-lead">Conteúdo original produzido pelo portal <strong>Cérebros Binários (CB)</strong> a partir das seguintes referências técnicas e científicas:</p>
+        <ul class="article-sources-list">
+          <li><strong>MIT Technology Review Brasil</strong> (pt-BR) — Autenticação de mídia digital e combate a conteúdo sintético enganoso (<a class="animated-link" href="https://mittechreview.com.br" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>Ars Technica</strong> (referência internacional) — Especificação aberta C2PA e assinaturas criptográficas de procedência</li>
+        </ul>
+      </aside>
+
+      <div class="share-bar" aria-label="Compartilhar artigo">
+        <span class="share-label">Compartilhar:</span>
+        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+        <a class="btn btn-outline" href="https://wa.me/?text=Rastreabilidade%20e%20marcas%20d'%C3%A1gua%20criptogr%C3%A1ficas%3A%20o%20padr%C3%A3o%20C2PA%20na%20autentica%C3%A7%C3%A3o%20de%20m%C3%ADdia%20digital%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Frastreabilidade-padrao-c2pa-midia.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Rastreabilidade%20e%20marcas%20d'%C3%A1gua%20criptogr%C3%A1ficas%3A%20o%20padr%C3%A3o%20C2PA%20na%20autentica%C3%A7%C3%A3o%20de%20m%C3%ADdia%20digital&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Frastreabilidade-padrao-c2pa-midia.html" target="_blank" rel="noopener noreferrer">X</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Frastreabilidade-padrao-c2pa-midia.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+      </div>
+    </article>
+
+    <section class="section" aria-labelledby="titulo-leia-tambem">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="titulo-leia-tambem">Leia também</h2>
+          <a class="section-link animated-link" href="../categoria.html?c=cultura-digital">Mais em Cultura Digital</a>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <a href="../artigo.html?id=14" class="card-media" aria-label="A internet pequena volta a crescer: newsletters, fóruns fechados e o cansaço dos feeds algorítmicos">
+              <img src="../assets/img/internet-pequena-newsletters.jpg" alt="Pilha de revistas independentes impressas sobre mesa de madeira clara" loading="lazy" width="600" height="375">
+              <span class="tag">Cultura Digital</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=14">A internet pequena volta a crescer: newsletters, fóruns fechados e o cansaço dos feeds algorítmicos</a>
+              </h3>
+              <p class="card-excerpt">Comunidades menores e curadoria humana ganham espaço enquanto usuários fogem de conteúdo sintético em massa.</p>
+              <div class="card-meta">25 nov 2026 · 6 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=15" class="card-media" aria-label="Estúdios independentes usam IA como pincel de rascunho sem abrir mão da direção artística humana">
+              <img src="../assets/img/estudios-independentes-ia-design.jpg" alt="Mesa de estúdio com caderno de esboços e caneta técnica preta" loading="lazy" width="600" height="375">
+              <span class="tag">Cultura Digital</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=15">Estúdios independentes usam IA como pincel de rascunho sem abrir mão da direção artística humana</a>
+              </h3>
+              <p class="card-excerpt">Em vez de gerar obras prontas em um clique, ilustradores e designers integram modelos treinados no próprio traço ao fluxo criativo.</p>
+              <div class="card-meta">17 nov 2026 · 5 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=16" class="card-media" aria-label="Direito ao reparo vira diferencial competitivo e força design modular em eletrônicos de consumo">
+              <img src="../assets/img/direito-ao-reparo-modular.jpg" alt="Ferramentas de precisão organizadas em linha sobre bancada cinza" loading="lazy" width="600" height="375">
+              <span class="tag">Cultura Digital</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=16">Direito ao reparo vira diferencial competitivo e força design modular em eletrônicos de consumo</a>
+              </h3>
+              <p class="card-excerpt">Comunidades de manutenção e novas leis obrigam fabricantes a publicar manuais e vender peças avulsas com facilidade.</p>
+              <div class="card-meta">11 nov 2026 · 5 min</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter-section" id="newsletter" aria-labelledby="titulo-newsletter">
+      <div class="container newsletter-box">
+        <div>
+          <span class="tag">Edição Semanal</span>
+          <h2 class="newsletter-title" id="titulo-newsletter">Tecnologia sem ruído direto na sua caixa de entrada.</h2>
+          <p class="newsletter-desc">Toda terça-feira, uma curadoria direta sobre inteligência artificial, ciência aplicada e cultura digital. Zero spam.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="newsletter">
+          <input type="hidden" name="destino" value="bwempreendimentosdigitais@gmail.com">
+          <p class="sr-only"><label>Não preencha: <input name="bot-field"></label></p>
+          <label class="sr-only" for="newsletter-email">Seu melhor e-mail</label>
+          <div class="newsletter-input-row">
+            <input class="newsletter-input" id="newsletter-email" name="email" type="email" placeholder="voce@exemplo.com.br" required>
+            <button class="btn btn-accent" type="submit">Assinar grátis</button>
+          </div>
+          <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html">
+            <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect width="40" height="40" fill="#1A1A1A"/>
+              <path d="M18 9C13 9 9.5 12.6 9.5 17.5C9.5 19.6 10.3 21.4 11.5 22.8C10.8 24 10.5 25.4 11 26.9C11.7 29.3 14.1 31 17 31H18.5V9H18Z" stroke="#FFFFFF" stroke-width="2.2"/>
+              <circle cx="14.5" cy="16" r="1.8" fill="#FF5A1F"/>
+              <circle cx="14.5" cy="24.5" r="1.8" fill="#FF5A1F"/>
+              <path d="M14.5 17.8V22.7" stroke="#FF5A1F" stroke-width="1.6"/>
+              <text x="23" y="18.5" fill="#FF5A1F" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">1</text>
+              <text x="23" y="30" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">0</text>
+            </svg>
+            <span class="brand-name">Cérebros <span>Binários</span></span>
+          </a>
+          <p style="color: #BDBDBD; max-width: 34ch; margin-top: 1rem;">
+            Radar contínuo de inteligência artificial, ciência aplicada e tecnologia para mentes que acompanham o futuro em tempo real.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Editorias</h3>
+          <ul class="footer-links">
+            <li><a href="../categoria.html?c=ia">IA</a></li>
+            <li><a href="../categoria.html?c=ciencia">Ciência</a></li>
+            <li><a href="../categoria.html?c=gadgets">Gadgets</a></li>
+            <li><a href="../categoria.html?c=seguranca">Segurança</a></li>
+            <li><a href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+            <li><a href="../categoria.html?c=futuro">Futuro</a></li>
+            <li><a href="../categoria.html?c=entenda">Entenda</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Redes Sociais</h3>
+          <ul class="footer-links">
+            <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Institucional</h3>
+          <ul class="footer-links">
+            <li><a href="#sobre" data-info="sobre">Sobre o portal</a></li>
+            <li><a href="mailto:redacao@cerebrosbinarios.com.br">Contato</a></li>
+            <li><a href="#privacidade" data-info="privacidade">Política de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Cérebros Binários. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../articles.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

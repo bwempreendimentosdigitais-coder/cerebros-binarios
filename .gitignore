@@ -1,0 +1,18 @@
+# Dependências e ambiente local
+node_modules/
+.netlify/
+.env
+.env.*
+
+# Logs e arquivos temporários
+*.log
+npm-debug.log*
+tmp/
+.cache/
+
+# Arquivos de sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

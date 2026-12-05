@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- PERSONALIZE AQUI: Título da área administrativa -->
+  <title>Painel Editorial — Cérebros Binários</title>
+  <meta name="description" content="Painel de criação, edição e exportação de artigos do portal Cérebros Binários.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Estilos específicos do Painel Editorial (admin.html) */
+    .admin-hero {
+      padding-block: 2.25rem 1.5rem;
+      border-bottom: 3px solid var(--border-strong);
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .admin-title {
+      margin: 0.4rem 0 0.35rem;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .admin-subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      max-width: 58ch;
+    }
+
+    .admin-layout {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: 1fr;
+      padding-bottom: 4rem;
+    }
+
+    @media (min-width: 980px) {
+      .admin-layout {
+        grid-template-columns: 1.35fr 0.9fr;
+        align-items: start;
+      }
+    }
+
+    .admin-panel {
+      background-color: var(--bg-secondary);
+      border: 2px solid var(--border-strong);
+      padding: 1.5rem;
+    }
+
+    .admin-panel-title {
+      margin: 0 0 1.25rem;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.75rem 0.85rem;
+      border: 2px solid var(--border-strong);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .field textarea.code-editor {
+      min-height: 230px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      padding-block: 0.35rem;
+    }
+
+    .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .admin-feedback {
+      margin-top: 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-height: 1.3em;
+    }
+
+    .admin-feedback.ok {
+      color: #15803d;
+    }
+
+    [data-theme="dark"] .admin-feedback.ok {
+      color: #7CF29C;
+    }
+
+    .admin-feedback.err {
+      color: var(--accent-text);
+    }
+
+    .custom-list {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .custom-item {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .custom-item-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .custom-item-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .custom-item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.75rem;
+    }
+
+    .export-box {
+      margin-top: 1.25rem;
+    }
+
+    .export-box textarea {
+      width: 100%;
+      min-height: 180px;
+      padding: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      background-color: var(--bg-code);
+      color: #F5F5F5;
+      border: 2px solid var(--border-strong);
+    }
+
+    .preview-box {
+      margin-top: 1.5rem;
+      background-color: var(--bg-primary);
+      border: 2px solid var(--border-strong);
+      padding: 1.5rem;
+    }
+
+    .preview-box[hidden] {
+      display: none;
+    }
+  </style>
+  <!-- SEO_START -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://cerebrosbinarios.netlify.app/admin.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cérebros Binários">
+  <meta property="og:title" content="Painel Editorial — Cérebros Binários">
+  <meta property="og:description" content="Painel de criação, edição e exportação de artigos.">
+  <meta property="og:url" content="https://cerebrosbinarios.netlify.app/admin.html">
+  <meta property="og:image" content="https://cerebrosbinarios.netlify.app/assets/img/modelos-pequenos-ia-local.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Painel Editorial — Cérebros Binários">
+  <meta name="twitter:description" content="Painel de criação, edição e exportação de artigos.">
+  <meta name="twitter:image" content="https://cerebrosbinarios.netlify.app/assets/img/modelos-pequenos-ia-local.jpg">
+  <!-- SEO_END -->
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o painel editorial</a>
+
+  <!-- ========================================================================
+       CABEÇALHO FIXO
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Cérebros Binários — Página inicial">
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" fill="#0A0A0A"/>
+          <path d="M18 9C13 9 9.5 12.6 9.5 17.5C9.5 19.6 10.3 21.4 11.5 22.8C10.8 24 10.5 25.4 11 26.9C11.7 29.3 14.1 31 17 31H18.5V9H18Z" stroke="#FFFFFF" stroke-width="2.2"/>
+          <circle cx="14.5" cy="16" r="1.8" fill="#FF5A1F"/>
+          <circle cx="14.5" cy="24.5" r="1.8" fill="#FF5A1F"/>
+          <path d="M14.5 17.8V22.7" stroke="#FF5A1F" stroke-width="1.6"/>
+          <text x="23" y="18.5" fill="#FF5A1F" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">1</text>
+          <text x="23" y="30" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">0</text>
+        </svg>
+        <span class="brand-name">Cérebros <span>Binários</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação do portal">
+        <ul class="nav-list">
+          <li><a class="nav-link animated-link" href="index.html">Capa</a></li>
+          <li><a class="nav-link animated-link" href="categoria.html?c=ia">IA</a></li>
+          <li><a class="nav-link animated-link" href="categoria.html?c=ciencia">Ciência</a></li>
+          <li><a class="nav-link animated-link" href="categoria.html?c=gadgets">Gadgets</a></li>
+          <li><a class="nav-link animated-link" href="categoria.html?c=seguranca">Segurança</a></li>
+          <li><a class="nav-link animated-link" href="categoria.html?c=cultura-digital">Cultura Digital</a></li>
+          <li><a class="nav-link animated-link" href="categoria.html?c=futuro">Futuro</a></li>
+          <li><a class="nav-link animated-link" href="categoria.html?c=entenda">Entenda</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+        </button>
+        <a class="btn btn-accent header-newsletter-btn" href="index.html">Ver Site</a>
+        <button class="icon-btn mobile-menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="index.html">Capa do Portal</a></li>
+        <li><a class="mobile-nav-link" href="categoria.html?c=ia">IA</a></li>
+        <li><a class="mobile-nav-link" href="categoria.html?c=ciencia">Ciência</a></li>
+        <li><a class="mobile-nav-link" href="categoria.html?c=gadgets">Gadgets</a></li>
+        <li><a class="mobile-nav-link" href="categoria.html?c=seguranca">Segurança</a></li>
+        <li><a class="mobile-nav-link" href="categoria.html?c=cultura-digital">Cultura Digital</a></li>
+        <li><a class="mobile-nav-link" href="categoria.html?c=futuro">Futuro</a></li>
+        <li><a class="mobile-nav-link" href="categoria.html?c=entenda">Entenda</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="container">
+    <header class="admin-hero">
+      <div>
+        <span class="tag">CMS Local · cb-custom-articles</span>
+        <h1 class="admin-title">Painel de Publicação</h1>
+        <p class="admin-subtitle">Crie, edite, pré-visualize e exporte artigos no formato exato de <code>window.ARTICLES</code> para aparecerem no site imediatamente ou irem para o <code>articles.js</code>.</p>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" id="btn-new-article">+ Novo Artigo</button>
+        <a class="btn btn-accent" href="index.html">Abrir Capa</a>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <!-- COLUNA ESQUERDA: FORMULÁRIO DE ARTIGO -->
+      <section class="admin-panel" aria-labelledby="form-panel-title">
+        <h2 class="admin-panel-title" id="form-panel-title">Editor de Artigo</h2>
+
+        <form id="admin-article-form" novalidate>
+          <input type="hidden" id="art-editing-id">
+
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="art-title">Título do Artigo *</label>
+              <input type="text" id="art-title" required placeholder="Ex.: Como agentes de IA rodam código em sandbox local">
+            </div>
+
+            <div class="field">
+              <label for="art-category">Editoria *</label>
+              <select id="art-category" required>
+                <option value="ia">IA</option>
+                <option value="ciencia">Ciência</option>
+                <option value="gadgets">Gadgets</option>
+                <option value="seguranca">Segurança</option>
+                <option value="cultura-digital">Cultura Digital</option>
+                <option value="futuro">Futuro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:1rem;">
+            <label for="art-summary">Linha Fina / Resumo *</label>
+            <textarea id="art-summary" required placeholder="Resumo curto e direto que aparece na capa, nos cartões e no topo da leitura."></textarea>
+          </div>
+
+          <div class="form-grid form-grid-3" style="margin-top:1rem;">
+            <div class="field">
+              <label for="art-author">Autor *</label>
+              <!-- PERSONALIZE AQUI: Nome padrão do autor -->
+              <input type="text" id="art-author" value="CB" required>
+            </div>
+
+            <div class="field">
+              <label for="art-date">Data *</label>
+              <input type="text" id="art-date" value="28 nov 2026" required>
+            </div>
+
+            <div class="field">
+              <label for="art-read-time">Tempo de Leitura *</label>
+              <input type="text" id="art-read-time" value="5 min" required>
+            </div>
+          </div>
+
+          <div class="form-grid form-grid-2" style="margin-top:1rem;">
+            <div class="field">
+              <label for="art-image">URL ou Caminho da Imagem *</label>
+              <input type="text" id="art-image" value="assets/img/modelos-pequenos-ia-local.jpg" required>
+              <span class="field-hint">Ex.: <code>https://picsum.photos/seed/cb-01/1200/750</code> ou <code>assets/img/capa.jpg</code></span>
+            </div>
+
+            <div class="field">
+              <label for="art-image-alt">Texto Alternativo (alt) *</label>
+              <input type="text" id="art-image-alt" required placeholder="Descrição objetiva da imagem para acessibilidade">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:1rem;">
+            <label for="art-image-caption">Legenda da Imagem *</label>
+            <input type="text" id="art-image-caption" required placeholder="Legenda editorial curta exibida abaixo da foto">
+          </div>
+
+          <div class="form-grid form-grid-3" style="margin-top:1rem;">
+            <div class="field">
+              <label for="art-most-read">Posição em "Mais Lidas"</label>
+              <select id="art-most-read">
+                <option value="0">Não destacar (0)</option>
+                <option value="1">1º Lugar</option>
+                <option value="2">2º Lugar</option>
+                <option value="3">3º Lugar</option>
+                <option value="4">4º Lugar</option>
+                <option value="5">5º Lugar</option>
+              </select>
+            </div>
+
+            <div class="field" style="grid-column: span 2;">
+              <label>Destaques do Portal</label>
+              <div class="check-row">
+                <label class="check-item">
+                  <input type="checkbox" id="art-featured"> Manchete Principal
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="art-editorial-pick" checked> Seleção Editorial
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" id="art-is-entenda"> Guia "Entenda"
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:1rem;">
+            <label for="art-content">Corpo do Artigo (HTML Editorial) *</label>
+            <textarea id="art-content" class="code-editor" required><p>Primeiro parágrafo direto ao ponto, explicando o tema sem rodeios.</p>
+<p>Segundo parágrafo com contexto prático e exemplos reais para o leitor brasileiro.</p>
+<h2>Subtítulo de aprofundamento</h2>
+<p>Desenvolva o mecanismo técnico ou o impacto cultural em linguagem clara.</p>
+<blockquote>"Frase de destaque forte que sintetiza a tese central da reportagem."</blockquote>
+<ul>
+  <li>Ponto chave número um.</li>
+  <li>Ponto chave número dois.</li>
+</ul></textarea>
+            <span class="field-hint">Use tags como <code>&lt;p&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;blockquote&gt;</code>, <code>&lt;ul&gt;&lt;li&gt;</code> e <code>&lt;pre&gt;&lt;code&gt;</code>.</span>
+          </div>
+
+          <div class="admin-actions">
+            <button type="submit" class="btn btn-accent" id="btn-save-article">Salvar / Publicar no Portal</button>
+            <button type="button" class="btn btn-outline" id="btn-preview-article">Pré-visualizar</button>
+            <button type="button" class="btn btn-outline" id="btn-clear-form">Limpar Campos</button>
+          </div>
+
+          <p class="admin-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <!-- PRÉ-VISUALIZAÇÃO -->
+        <section class="preview-box" id="article-preview-box" hidden aria-label="Pré-visualização do artigo">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <span class="tag">Pré-visualização</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-close-preview">Fechar</button>
+          </div>
+          <div id="preview-content-target"></div>
+        </section>
+      </section>
+
+      <!-- COLUNA DIREITA: ARTIGOS SALVOS E EXPORTAÇÃO -->
+      <aside class="admin-panel" aria-label="Artigos salvos e exportação">
+        <h2 class="admin-panel-title">Artigos Salvos no Navegador</h2>
+        <p class="field-hint">Artigos salvos aqui ficam armazenados em <code>cb-custom-articles</code> e já aparecem no site. Para fixar no código-fonte, exporte para o <code>articles.js</code>.</p>
+
+        <div class="custom-list" id="custom-articles-list"></div>
+
+        <div class="export-box">
+          <h3 class="admin-panel-title" style="font-size:1.05rem;">Exportar Código para <code>articles.js</code></h3>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-generate-export">Gerar Código JS</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-copy-export">Copiar Código</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-download-json">Baixar .JSON</button>
+          </div>
+          <textarea id="export-code-output" readonly placeholder="Clique em 'Gerar Código JS' para ver os artigos customizados prontos para copiar..."></textarea>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       RODAPÉ
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        <span>© 2026 Cérebros Binários — Painel Editorial.</span>
+        <a href="index.html" style="color: var(--accent); font-weight: 700;">← Voltar ao Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="articles.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'cb-custom-articles';
+      const baseArticles = window.ARTICLES || [];
+      const categoriesMap = window.CATEGORIES || {};
+
+      const form = document.getElementById('admin-article-form');
+      const editingIdInput = document.getElementById('art-editing-id');
+      const titleInput = document.getElementById('art-title');
+      const categorySelect = document.getElementById('art-category');
+      const summaryInput = document.getElementById('art-summary');
+      const authorInput = document.getElementById('art-author');
+      const dateInput = document.getElementById('art-date');
+      const readTimeInput = document.getElementById('art-read-time');
+      const imageInput = document.getElementById('art-image');
+      const imageAltInput = document.getElementById('art-image-alt');
+      const imageCaptionInput = document.getElementById('art-image-caption');
+      const mostReadSelect = document.getElementById('art-most-read');
+      const featuredCheck = document.getElementById('art-featured');
+      const editorialPickCheck = document.getElementById('art-editorial-pick');
+      const isEntendaCheck = document.getElementById('art-is-entenda');
+      const contentInput = document.getElementById('art-content');
+      const feedback = document.getElementById('admin-feedback');
+      const listEl = document.getElementById('custom-articles-list');
+      const exportTextarea = document.getElementById('export-code-output');
+      const previewBox = document.getElementById('article-preview-box');
+      const previewTarget = document.getElementById('preview-content-target');
+
+      function getCustomArticles() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveCustomArticles(list) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+
+      function getNextId(customList) {
+        const allIds = [
+          ...baseArticles.map((a) => Number(a.id) || 0),
+          ...customList.map((a) => Number(a.id) || 0)
+        ];
+        return (allIds.length ? Math.max(...allIds) : 0) + 1;
+      }
+
+      function setFeedback(msg, type) {
+        feedback.textContent = msg;
+        feedback.className = 'admin-feedback ' + (type || '');
+      }
+
+      function slugify(text) {
+        return String(text || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 70);
+      }
+
+      function buildArticleFromForm(existingId) {
+        const catSlug = categorySelect.value;
+        const catObj = categoriesMap[catSlug] || { label: catSlug.toUpperCase() };
+        const customList = getCustomArticles();
+
+        return {
+          id: existingId ? Number(existingId) : getNextId(customList),
+          slug: slugify(titleInput.value.trim()),
+          title: titleInput.value.trim(),
+          summary: summaryInput.value.trim(),
+          category: catSlug,
+          categoryLabel: catObj.label,
+          author: authorInput.value.trim(),
+          date: dateInput.value.trim(),
+          readTime: readTimeInput.value.trim(),
+          image: imageInput.value.trim(),
+          imageAlt: imageAltInput.value.trim(),
+          imageCaption: imageCaptionInput.value.trim(),
+          featured: Boolean(featuredCheck.checked),
+          editorialPick: Boolean(editorialPickCheck.checked),
+          mostReadRank: Number(mostReadSelect.value) || 0,
+          isEntenda: Boolean(isEntendaCheck.checked),
+          content: contentInput.value.trim()
+        };
+      }
+
+      function validateForm() {
+        if (!titleInput.value.trim() || !summaryInput.value.trim() || !imageInput.value.trim() || !contentInput.value.trim()) {
+          setFeedback('Preencha título, resumo, imagem e corpo do artigo.', 'err');
+          return false;
+        }
+        if (!imageAltInput.value.trim() || !imageCaptionInput.value.trim()) {
+          setFeedback('Preencha o texto alternativo (alt) e a legenda da imagem.', 'err');
+          return false;
+        }
+        return true;
+      }
+
+      function resetForm() {
+        editingIdInput.value = '';
+        titleInput.value = '';
+        summaryInput.value = '';
+        imageInput.value = 'assets/img/modelos-pequenos-ia-local.jpg';
+        imageAltInput.value = '';
+        imageCaptionInput.value = '';
+        mostReadSelect.value = '0';
+        featuredCheck.checked = false;
+        editorialPickCheck.checked = true;
+        isEntendaCheck.checked = false;
+        document.getElementById('form-panel-title').textContent = 'Novo Artigo';
+        setFeedback('', '');
+      }
+
+      function loadIntoForm(article) {
+        editingIdInput.value = String(article.id);
+        titleInput.value = article.title || '';
+        categorySelect.value = article.category || 'ia';
+        summaryInput.value = article.summary || '';
+        authorInput.value = article.author || 'CB';
+        dateInput.value = article.date || '28 nov 2026';
+        readTimeInput.value = article.readTime || '5 min';
+        imageInput.value = article.image || '';
+        imageAltInput.value = article.imageAlt || '';
+        imageCaptionInput.value = article.imageCaption || '';
+        mostReadSelect.value = String(article.mostReadRank || 0);
+        featuredCheck.checked = Boolean(article.featured);
+        editorialPickCheck.checked = Boolean(article.editorialPick);
+        isEntendaCheck.checked = Boolean(article.isEntenda);
+        contentInput.value = article.content || '';
+        document.getElementById('form-panel-title').textContent = `Editando Artigo #${article.id}`;
+        setFeedback(`Artigo #${article.id} carregado para edição.`, 'ok');
+        titleInput.focus();
+      }
+
+      function renderCustomList() {
+        const list = getCustomArticles();
+        if (!list.length) {
+          listEl.innerHTML = '<p class="field-hint">Nenhum artigo customizado salvo ainda. Preencha o formulário ao lado e clique em salvar.</p>';
+          return;
+        }
+
+        listEl.innerHTML = list
+          .map(
+            (art) => `
+            <div class="custom-item">
+              <div class="custom-item-meta">#${art.id} · ${art.categoryLabel} · ${art.date}</div>
+              <h3 class="custom-item-title">${art.title}</h3>
+              <div class="custom-item-actions">
+                <a class="btn btn-outline btn-sm" href="artigo.html?id=${art.id}" target="_blank" rel="noopener">Abrir</a>
+                <button type="button" class="btn btn-outline btn-sm" data-action="edit" data-id="${art.id}">Editar</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="delete" data-id="${art.id}">Excluir</button>
+              </div>
+            </div>`
+          )
+          .join('');
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!validateForm()) return;
+
+        const currentId = editingIdInput.value;
+        const articleObj = buildArticleFromForm(currentId);
+        let list = getCustomArticles();
+
+        if (currentId) {
+          list = list.map((item) => (Number(item.id) === Number(currentId) ? articleObj : item));
+          setFeedback(`Artigo #${articleObj.id} atualizado no portal!`, 'ok');
+        } else {
+          list = [articleObj, ...list];
+          editingIdInput.value = String(articleObj.id);
+          setFeedback(`Artigo #${articleObj.id} publicado no portal!`, 'ok');
+        }
+
+        saveCustomArticles(list);
+        renderCustomList();
+      });
+
+      listEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = Number(btn.getAttribute('data-id'));
+        const action = btn.getAttribute('data-action');
+        const list = getCustomArticles();
+
+        if (action === 'edit') {
+          const target = list.find((a) => Number(a.id) === id);
+          if (target) loadIntoForm(target);
+        } else if (action === 'delete') {
+          const updated = list.filter((a) => Number(a.id) !== id);
+          saveCustomArticles(updated);
+          renderCustomList();
+          if (Number(editingIdInput.value) === id) resetForm();
+          setFeedback(`Artigo #${id} removido do armazenamento local.`, 'ok');
+        }
+      });
+
+      document.getElementById('btn-new-article').addEventListener('click', () => {
+        resetForm();
+        titleInput.focus();
+      });
+
+      document.getElementById('btn-clear-form').addEventListener('click', resetForm);
+
+      document.getElementById('btn-preview-article').addEventListener('click', () => {
+        if (!validateForm()) return;
+        const art = buildArticleFromForm(editingIdInput.value || 999);
+        previewTarget.innerHTML = `
+          <span class="tag">${art.categoryLabel}</span>
+          <h3 style="font-family:var(--font-display); font-size:1.75rem; margin:0.6rem 0;">${art.title}</h3>
+          <p style="color:var(--text-secondary); margin-bottom:0.75rem;">${art.summary}</p>
+          <p class="card-meta" style="margin-bottom:1rem;">Por ${art.author} · ${art.date} · ${art.readTime}</p>
+          <img src="${art.image}" alt="${art.imageAlt}" style="width:100%; aspect-ratio:16/9; object-fit:cover; margin-bottom:0.4rem;">
+          <p class="media-caption" style="margin-bottom:1.25rem;">${art.imageCaption}</p>
+          <div class="article-body">${art.content}</div>
+        `;
+        previewBox.hidden = false;
+        previewBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      document.getElementById('btn-close-preview').addEventListener('click', () => {
+        previewBox.hidden = true;
+      });
+
+      document.getElementById('btn-generate-export').addEventListener('click', () => {
+        const list = getCustomArticles();
+        if (!list.length) {
+          exportTextarea.value = '// Nenhum artigo customizado salvo em cb-custom-articles.';
+          return;
+        }
+        exportTextarea.value = `// Cole os objetos abaixo dentro de window.ARTICLES no articles.js:\n` +
+          list.map((item) => JSON.stringify(item, null, 2)).join(',\n');
+      });
+
+      document.getElementById('btn-copy-export').addEventListener('click', async () => {
+        if (!exportTextarea.value.trim()) {
+          setFeedback('Gere o código antes de copiar.', 'err');
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(exportTextarea.value);
+          setFeedback('Código copiado para a área de transferência!', 'ok');
+        } catch {
+          setFeedback('Selecione e copie o código manualmente na caixa.', 'err');
+        }
+      });
+
+      document.getElementById('btn-download-json').addEventListener('click', () => {
+        const list = getCustomArticles();
+        const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cb-custom-articles.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        setFeedback('Arquivo cb-custom-articles.json baixado!', 'ok');
+      });
+
+      renderCustomList();
+    })();
+  </script>
+</body>
+</html>

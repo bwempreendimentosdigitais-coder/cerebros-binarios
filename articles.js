@@ -1,0 +1,945 @@
+/* ==========================================================================
+   CÉREBROS BINÁRIOS — Base de Artigos (Sincronizada de data/site-data.json)
+   --------------------------------------------------------------------------
+   ARQUIVO GERADO AUTOMATICAMENTE POR scripts/build-static-seo.js
+   Edite data/site-data.json e rode `node scripts/build-static-seo.js`.
+   ========================================================================== */
+
+window.SITE_META = {
+  "name": "Cérebros Binários",
+  "tagline": "Inteligência Artificial, Ciência e Tecnologia",
+  "description": "Portal editorial em português sobre Inteligência Artificial, Ciência, Gadgets, Segurança, Cultura Digital e Futuro.",
+  "url": "https://cerebrosbinarios.netlify.app",
+  "language": "pt-BR",
+  "defaultOgImage": "assets/img/modelos-pequenos-ia-local.jpg",
+  "email": "redacao@cerebrosbinarios.com.br"
+};
+
+window.CATEGORIES = {
+  "ia": {
+    "slug": "ia",
+    "label": "IA",
+    "description": "Modelos de linguagem, agentes autônomos, arquitetura neural e os bastidores da corrida por inteligência artificial."
+  },
+  "ciencia": {
+    "slug": "ciencia",
+    "label": "Ciência",
+    "description": "Computação quântica, neurotecnologia, biotecnologia e descobertas que redefinem os limites do conhecimento."
+  },
+  "gadgets": {
+    "slug": "gadgets",
+    "label": "Gadgets",
+    "description": "Hardware experimental, chips locais, vestíveis discretos e dispositivos pensados além da tela do smartphone."
+  },
+  "seguranca": {
+    "slug": "seguranca",
+    "label": "Segurança",
+    "description": "Criptografia pós-quântica, privacidade digital, ataques automatizados e defesa de infraestrutura crítica."
+  },
+  "cultura-digital": {
+    "slug": "cultura-digital",
+    "label": "Cultura Digital",
+    "description": "Como algoritmos, criadores independentes e novas estéticas transformam a internet e o trabalho criativo."
+  },
+  "futuro": {
+    "slug": "futuro",
+    "label": "Futuro",
+    "description": "Cidades programáveis, energia para data centers, regulação global e os cenários da próxima década."
+  },
+  "entenda": {
+    "slug": "entenda",
+    "label": "Entenda",
+    "description": "Guias diretos e sem jargão exagerado para dominar os conceitos fundamentais de IA e computação moderna."
+  }
+};
+
+window.ARTICLES = [
+  {
+    "id": 1,
+    "title": "Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade",
+    "summary": "Com NPUs mais eficientes e quantização agressiva, executar assistentes inteligentes offline deixou de ser experimento de laboratório.",
+    "category": "ia",
+    "categoryLabel": "IA",
+    "author": "CB",
+    "date": "28 nov 2026",
+    "readTime": "6 min",
+    "image": "assets/img/modelos-pequenos-ia-local.jpg",
+    "imageAlt": "Notebook aberto sobre mesa minimalista com luz natural lateral",
+    "imageCaption": "Inferência local reduz latência e elimina o envio constante de dados sensíveis para servidores externos.",
+    "featured": true,
+    "editorialPick": false,
+    "mostReadRank": 1,
+    "isEntenda": false,
+    "content": "<p>Durante anos, a regra da inteligência artificial parecia imutável: quanto maior o modelo e mais distante o data center, melhor a resposta. Essa lógica começou a rachar quando fabricantes de processadores passaram a dedicar áreas generosas de silício exclusivamente para operações matriciais em baixa precisão.</p>\n      <p>Hoje, modelos entre 3 bilhões e 9 bilhões de parâmetros rodam com folga em notebooks intermediários e smartphones topo de linha. Para tarefas cotidianas — resumir documentos, classificar e-mails, traduzir trechos técnicos ou revisar código — a diferença de qualidade para modelos gigantes encolheu drasticamente.</p>\n      <h2>O fim da espera pela rede</h2>\n      <p>Sem viagens de ida e volta até um servidor distante, o primeiro token aparece na tela em milissegundos. Mais importante ainda: contratos jurídicos, prontuários e rascunhos estratégicos permanecem fisicamente no aparelho do usuário.</p>\n      <blockquote>\"Privacidade deixou de ser um recurso caro de conformidade; virou vantagem arquitetural de quem processa dados na borda.\"</blockquote>\n      <ul>\n        <li>Latência previsível mesmo em conexões instáveis ou modo avião.</li>\n        <li>Custo marginal zero por consulta após a compra do hardware.</li>\n        <li>Integração direta com arquivos locais sem uploads pesados.</li>\n      </ul>\n      <pre><code># Exemplo de execução local com quantização de 4 bits\nollama run qwen-local:4bit \"Resuma os riscos técnicos deste relatório\"</code></pre>\n      <p>A nuvem não vai desaparecer, especialmente para raciocínio complexo em múltiplas etapas. Mas o equilíbrio mudou: o futuro imediato pertence a arquiteturas híbridas que decidem, em silêncio, o que fica no seu bolso e o que realmente precisa cruzar o oceano.</p>",
+    "slug": "modelos-pequenos-ia-local",
+    "isoDate": "2026-11-28",
+    "sources": [
+      {
+        "name": "MIT Technology Review Brasil",
+        "topic": "Execução local de modelos compactos e privacidade na borda",
+        "lang": "pt-BR",
+        "url": "https://mittechreview.com.br"
+      },
+      {
+        "name": "Stanford HAI",
+        "topic": "Eficiência computacional e descentralização da inferência em IA",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos",
+    "summary": "Entenda por que a arquitetura lançada em 2017 mudou a computação moderna ao trocar leitura sequencial por relações de contexto.",
+    "category": "ia",
+    "categoryLabel": "IA",
+    "author": "CB",
+    "date": "26 nov 2026",
+    "readTime": "5 min",
+    "image": "assets/img/como-funciona-um-transformer.jpg",
+    "imageAlt": "Padrão geométrico arquitetônico em preto e branco com sombras marcadas",
+    "imageCaption": "Mecanismos de atenção conectam palavras distantes na mesma frase em paralelo.",
+    "featured": false,
+    "editorialPick": true,
+    "mostReadRank": 3,
+    "isEntenda": true,
+    "content": "<p>Antes dos Transformers, redes neurais liam texto como uma pessoa acompanhando uma linha com o dedo: uma palavra por vez, tentando lembrar do início da frase até chegar ao ponto final. Em textos longos, a memória se perdia no caminho.</p>\n      <p>A grande virada do mecanismo de autoatenção foi olhar para todas as palavras da janela de contexto ao mesmo tempo, calculando pesos de relevância entre elas. Quando você lê \"o banco fechou porque o rio subiu\", seu cérebro usa o contexto \"rio\" para definir o significado de \"banco\".</p>\n      <h2>Tokens, vetores e probabilidade</h2>\n      <p>Um modelo de linguagem não enxerga letras como nós; ele fatia o texto em blocos chamados tokens e converte cada bloco em listas numéricas chamadas embeddings. Quanto mais próximos dois conceitos aparecem em textos reais, mais próximos ficam seus vetores.</p>\n      <blockquote>\"Prever a próxima palavra com precisão estatística exige construir, por dentro, um mapa surpreendentemente fiel de como o mundo funciona.\"</blockquote>\n      <ul>\n        <li><strong>Tokenização:</strong> quebra frases em subpalavras frequentes.</li>\n        <li><strong>Autoatenção:</strong> pondera quais tokens explicam uns aos outros.</li>\n        <li><strong>Camadas feed-forward:</strong> refinam padrões sintáticos e semânticos.</li>\n      </ul>\n      <pre><code>// Intuição simplificada do peso de atenção\nscore(Q, K) = softmax((Q * K^T) / sqrt(d_k)) * V</code></pre>\n      <p>Dominar essa base ajuda a entender por que prompts claros funcionam melhor: você não está \"conversando com uma mente\", e sim guiando uma distribuição de probabilidades condicionada ao contexto fornecido.</p>",
+    "slug": "como-funciona-um-transformer",
+    "isoDate": "2026-11-26",
+    "sources": [
+      {
+        "name": "Agência FAPESP",
+        "topic": "Fundamentos de redes neurais e processamento de linguagem natural",
+        "lang": "pt-BR",
+        "url": "https://agencia.fapesp.br"
+      },
+      {
+        "name": "ArXiv",
+        "topic": "Arquitetura Transformer e mecanismos de autoatenção em paralelo",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Agentes autônomos saem do chat e assumem fluxos inteiros de engenharia e atendimento",
+    "summary": "Em vez de apenas responder perguntas, sistemas atuais planejam tarefas, executam ferramentas e corrigem os próprios erros em ciclo.",
+    "category": "ia",
+    "categoryLabel": "IA",
+    "author": "CB",
+    "date": "24 nov 2026",
+    "readTime": "7 min",
+    "image": "assets/img/agentes-autonomos-engenharia.jpg",
+    "imageAlt": "Estrutura metálica modular fotografada de baixo para cima contra céu claro",
+    "imageCaption": "Orquestração de ferramentas transforma modelos passivos em operadores de software.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 2,
+    "isEntenda": false,
+    "content": "<p>A caixa de chat foi apenas a interface de transição. Empresas de tecnologia perceberam rapidamente que copiar e colar respostas de um assistente ainda exigia trabalho manual demais. O salto recente veio com agentes capazes de chamar APIs, consultar bancos de dados e validar resultados em ambientes isolados.</p>\n      <p>Na prática, um agente recebe um objetivo amplo — como investigar uma falha em produção — e divide o problema em passos menores. Se um comando falha, ele lê o log de erro e ajusta a estratégia antes de devolver um relatório ao humano responsável.</p>\n      <h2>O desafio da confiabilidade</h2>\n      <p>Dar autonomia a software probabilístico exige guardrails rígidos. Equipes maduras limitam permissões por padrão, registram cada ação em trilhas de auditoria e exigem aprovação humana para operações destrutivas ou financeiras.</p>\n      <blockquote>\"Um bom agente não é o que nunca erra, mas o que sabe verificar o próprio trabalho antes de apertar o botão final.\"</blockquote>\n      <ul>\n        <li>Ambientes sandbox impedem alterações acidentais em produção.</li>\n        <li>Avaliações contínuas medem taxa de sucesso em tarefas reais.</li>\n        <li>Logs estruturados facilitam depurar decisões do modelo.</li>\n      </ul>\n      <pre><code>{\n  \"tool\": \"run_tests\",\n  \"scope\": \"payments-module\",\n  \"require_approval\": false\n}</code></pre>\n      <p>O papel do profissional técnico muda de executor repetitivo para revisor e arquiteto de restrições. Quem desenha bons limites extrai produtividade real sem abrir mão de segurança.</p>",
+    "slug": "agentes-autonomos-engenharia",
+    "isoDate": "2026-11-24",
+    "sources": [
+      {
+        "name": "MIT Technology Review Brasil",
+        "topic": "Agentes autônomos e orquestração de ferramentas em software",
+        "lang": "pt-BR",
+        "url": "https://mittechreview.com.br"
+      },
+      {
+        "name": "ACM Queue / CACM",
+        "topic": "Confiabilidade, auditoria e isolamento em sistemas agênticos",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos",
+    "summary": "Guia prático para evitar gastos desnecessários ao conectar modelos de IA aos dados internos de um projeto ou empresa.",
+    "category": "ia",
+    "categoryLabel": "IA",
+    "author": "CB",
+    "date": "21 nov 2026",
+    "readTime": "6 min",
+    "image": "assets/img/rag-vs-fine-tuning.jpg",
+    "imageAlt": "Prateleiras de arquivo organizadas em perspectiva linear",
+    "imageCaption": "Recuperação semântica mantém respostas atualizadas sem retreinar o modelo inteiro.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": true,
+    "content": "<p>Quase toda equipe que começa um projeto com IA faz a mesma pergunta na primeira semana: precisamos treinar um modelo próprio? Na maioria absoluta dos casos, a resposta curta é não.</p>\n      <p>O método conhecido como RAG (Retrieval-Augmented Generation) resolve o problema de conhecimento atualizado buscando trechos relevantes em uma base indexada e inserindo-os no contexto da pergunta. Mudou o preço ou a política interna? Basta reindexar o documento em segundos.</p>\n      <h2>Onde o Fine-Tuning realmente brilha</h2>\n      <p>Ajustar os pesos do modelo faz sentido quando você quer ensinar um estilo de escrita muito específico, um formato rígido de saída ou um jargão técnico que o modelo base costuma errar. Ele ensina comportamento, não fatos voláteis.</p>\n      <ul>\n        <li>Use RAG para manuais, catálogos, leis e bases vivas.</li>\n        <li>Use Fine-Tuning para tom editorial, classificação e latência menor.</li>\n        <li>Combine os dois apenas depois de medir falhas reais em produção.</li>\n      </ul>\n      <pre><code>// Fluxo básico de RAG\nconst trechos = await vectorDB.search(perguntaUsuario, { topK: 4 });\nconst resposta = await llm.generate({ contexto: trechos, pergunta: perguntaUsuario });</code></pre>\n      <p>Começar simples com busca híbrida (texto + vetores) economiza meses de engenharia e evita manter modelos caros que envelhecem rápido.</p>",
+    "slug": "rag-vs-fine-tuning",
+    "isoDate": "2026-11-21",
+    "sources": [
+      {
+        "name": "MIT Technology Review Brasil",
+        "topic": "Arquiteturas de recuperação aumentada por geração (RAG) em empresas",
+        "lang": "pt-BR",
+        "url": "https://mittechreview.com.br"
+      },
+      {
+        "name": "ArXiv",
+        "topic": "Comparativos técnicos entre indexação vetorial e ajuste fino de pesos",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Correção de erros quânticos atinge marco inédito e aproxima máquinas úteis da indústria",
+    "summary": "Pesquisadores demonstram qubits lógicos mais estáveis que suas partes físicas, superando um dos maiores gargalos da física aplicada.",
+    "category": "ciencia",
+    "categoryLabel": "Ciência",
+    "author": "CB",
+    "date": "27 nov 2026",
+    "readTime": "7 min",
+    "image": "assets/img/correcao-erros-quanticos.jpg",
+    "imageAlt": "Reflexos prismáticos de luz sobre superfície metálica escura",
+    "imageCaption": "Estabilidade lógica abre caminho para simulações moleculares de alta precisão.",
+    "featured": false,
+    "editorialPick": true,
+    "mostReadRank": 4,
+    "isEntenda": false,
+    "content": "<p>Computadores quânticos prometem simular baterias melhores, fertilizantes menos poluentes e novos fármacos há décadas, mas sempre esbarraram na fragilidade extrema dos qubits. Qualquer vibração térmica ou ruído eletromagnético corrompe o cálculo antes mesmo do fim.</p>\n      <p>Nos últimos meses, laboratórios comprovaram na prática uma virada teórica esperada há trinta anos: agrupar dezenas de qubits físicos imperfeitos em um único \"qubit lógico\" capaz de detectar e corrigir falhas mais rápido do que elas surgem.</p>\n      <h2>O que muda fora da academia</h2>\n      <p>Ainda não estamos falando de laptops quânticos — e provavelmente nunca estaremos. O acesso continuará acontecendo via nuvem, como aceleradores especializados acoplados a supercomputadores clássicos.</p>\n      <blockquote>\"Passamos da fase de colecionar qubits barulhentos para a engenharia de qubits confiáveis.\"</blockquote>\n      <ul>\n        <li>Simulação de catalisadores químicos ganha prioridade industrial.</li>\n        <li>Algoritmos híbridos dividem tarefas entre CPUs, GPUs e QPUs.</li>\n        <li>Padrões de criptografia precisam acelerar sua transição preventiva.</li>\n      </ul>\n      <pre><code>// Circuito lógico conceitual com detecção de paridade\nstabilizer_check(data_qubits, ancilla_qubit) → syndrome_bit</code></pre>\n      <p>A corrida deixou de ser apenas sobre quantidade bruta e passou a medir qualidade lógica. É o sinal mais claro de maturidade que o setor já apresentou.</p>",
+    "slug": "correcao-erros-quanticos",
+    "isoDate": "2026-11-27",
+    "sources": [
+      {
+        "name": "Agência FAPESP",
+        "topic": "Avanços em computação quântica e estabilidade de qubits",
+        "lang": "pt-BR",
+        "url": "https://agencia.fapesp.br"
+      },
+      {
+        "name": "Nature",
+        "topic": "Demonstrações experimentais de correção de erros quânticos",
+        "lang": "en"
+      },
+      {
+        "name": "Quanta Magazine",
+        "topic": "Qubits lógicos e códigos estabilizadores",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Interfaces cérebro-computador não invasivas ganham precisão com leitura por ultrassom funcional",
+    "summary": "Novas técnicas captam intenção motora sem cirurgias, ampliando aplicações médicas e de acessibilidade.",
+    "category": "ciencia",
+    "categoryLabel": "Ciência",
+    "author": "CB",
+    "date": "22 nov 2026",
+    "readTime": "6 min",
+    "image": "assets/img/interfaces-cerebro-computador.jpg",
+    "imageAlt": "Ondas luminosas suaves em laboratório com fundo escuro",
+    "imageCaption": "Sensoriamento acústico de alta resolução evita implantes cirúrgicos.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Quando o assunto é conectar cérebros humanos a computadores, implantes com microeletrodos costumam roubar as manchetes. Porém, abrir o crânio traz riscos clínicos que limitam a tecnologia a casos graves.</p>\n      <p>Em paralelo, avanços em ultrassom funcional e espectroscopia óptica estão elevando drasticamente a resolução de dispositivos externos. Em vez de ler apenas sinais elétricos difusos no couro cabeludo, novos sensores mapeiam microvariações de fluxo sanguíneo ligadas à intenção de movimento.</p>\n      <h2>Decodificação com aprendizado de máquina</h2>\n      <p>O grande aliado desses sensores é o software. Redes treinadas para cada paciente filtram ruídos musculares e traduzem padrões sutis em comandos contínuos para cursores, próteses e sintetizadores de voz.</p>\n      <ul>\n        <li>Reabilitação motora ganha feedback visual em tempo real.</li>\n        <li>Calibração diária caiu de horas para poucos minutos.</li>\n        <li>Dados neurais exigem proteção ética equivalente a dados genéticos.</li>\n      </ul>\n      <p>Se o ritmo atual se mantiver, dispositivos assistivos não invasivos chegarão às clínicas muito antes de qualquer implante comercial de massa.</p>",
+    "slug": "interfaces-cerebro-computador",
+    "isoDate": "2026-11-22",
+    "sources": [
+      {
+        "name": "Agência FAPESP",
+        "topic": "Neurotecnologia e interfaces cérebro-computador não invasivas",
+        "lang": "pt-BR",
+        "url": "https://agencia.fapesp.br"
+      },
+      {
+        "name": "Science",
+        "topic": "Leitura funcional por ultrassom e decodificação motora",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Biocomputação com organoides: por que cientistas testam tecido vivo para tarefas de baixo consumo",
+    "summary": "Culturas celulares treinadas em laboratório consomem fração minúscula da energia exigida por clusters de silício.",
+    "category": "ciencia",
+    "categoryLabel": "Ciência",
+    "author": "CB",
+    "date": "18 nov 2026",
+    "readTime": "5 min",
+    "image": "assets/img/biocomputacao-com-organoides.jpg",
+    "imageAlt": "Textura orgânica microscópica em tons neutros contrastantes",
+    "imageCaption": "Eficiência energética da biologia inspira arquiteturas neuromórficas.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>O cérebro humano executa raciocínios complexos usando cerca de 20 watts — menos que uma lâmpada comum — enquanto grandes centros de dados demandam megawatts inteiros. Essa disparidade motivou pesquisadores a investigar a chamada inteligência organoide.</p>\n      <p>Em placas equipadas com milhares de eletrodos microscópicos, pequenas redes de neurônios cultivados recebem estímulos elétricos e aprendem a responder a padrões simples, como manter equilíbrio em simulações ou reconhecer sequências sonoras.</p>\n      <h2>Inspiração, não substituição</h2>\n      <p>Ninguém espera substituir servidores web por tecidos biológicos. O objetivo real é entender como sinapses vivas se reorganizam com tanta economia para copiar esses princípios em chips neuromórficos de silício.</p>\n      <blockquote>\"Estudar computação biológica nos obriga a repensar o quanto desperdiçamos energia movendo dados entre memória e processador.\"</blockquote>\n      <p>Além das promessas computacionais, esses sistemas já aceleram testes de medicamentos neurológicos sem depender exclusivamente de modelos animais.</p>",
+    "slug": "biocomputacao-com-organoides",
+    "isoDate": "2026-11-18",
+    "sources": [
+      {
+        "name": "SciELO Brasil",
+        "topic": "Neurociência computacional e eficiência energética biológica",
+        "lang": "pt-BR",
+        "url": "https://www.scielo.br"
+      },
+      {
+        "name": "Nature",
+        "topic": "Biocomputação com organoides e arquiteturas neuromórficas",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Hardware minimalista: a nova onda de aparelhos sem notificações que querem devolver sua atenção",
+    "summary": "Telas e-ink rápidas, botões físicos táteis e foco absoluto em uma única tarefa desafiam o reinado do smartphone multifunção.",
+    "category": "gadgets",
+    "categoryLabel": "Gadgets",
+    "author": "CB",
+    "date": "25 nov 2026",
+    "readTime": "5 min",
+    "image": "assets/img/hardware-minimalista-sem-notificacoes.jpg",
+    "imageAlt": "Objeto eletrônico minimalista sobre superfície de concreto claro",
+    "imageCaption": "Design industrial retoma botões táteis e telas sem brilho agressivo.",
+    "featured": false,
+    "editorialPick": true,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Durante quinze anos, a indústria de eletrônicos apostou que o melhor aparelho era aquele capaz de fazer tudo ao mesmo tempo: trabalhar, pagar contas, assistir vídeos e rolar feeds infinitos. O efeito colateral foi a fadiga crônica de atenção.</p>\n      <p>Uma geração de fabricantes independentes está testando o caminho inverso. Gravadores de bolso com transcrição local, leitores e-ink com teclado mecânico e tocadores de música dedicados voltaram a ganhar público disposto a pagar por silêncio digital.</p>\n      <h2>O retorno do clique físico</h2>\n      <p>Além da ausência de redes sociais, chama atenção o cuidado tátil. Chaves deslizantes para mutar microfones, seletores giratórios de alumínio e baterias que duram semanas trazem de volta a sensação de ferramenta durável.</p>\n      <ul>\n        <li>Zero banners ou alertas de aplicativos competindo pela tela.</li>\n        <li>Sincronização pontual via Wi-Fi ou cabo apenas quando necessário.</li>\n        <li>Foco em escrita, leitura profunda ou captura rápida de ideias.</li>\n      </ul>\n      <p>Esses dispositivos não matam o celular principal, mas criam ilhas de concentração que pareciam impossíveis na era da tela única.</p>",
+    "slug": "hardware-minimalista-sem-notificacoes",
+    "isoDate": "2026-11-25",
+    "sources": [
+      {
+        "name": "MIT Technology Review Brasil",
+        "topic": "Design de tecnologia minimalista e economia da atenção",
+        "lang": "pt-BR",
+        "url": "https://mittechreview.com.br"
+      },
+      {
+        "name": "The Verge",
+        "topic": "Nova geração de dispositivos e-ink e hardware focado",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Óculos leves com áudio direcional e tradução simultânea finalmente parecem óculos comuns",
+    "summary": "Avanços em guias de onda e baterias nas hastes eliminam o visual futurista desajeitado da primeira geração de vestíveis.",
+    "category": "gadgets",
+    "categoryLabel": "Gadgets",
+    "author": "CB",
+    "date": "20 nov 2026",
+    "readTime": "6 min",
+    "image": "assets/img/oculos-leves-traducao-simultanea.jpg",
+    "imageAlt": "Armação moderna de óculos apoiada sobre livro aberto",
+    "imageCaption": "Discrição estética virou requisito básico para adoção fora de nichos entusiastas.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Quem acompanhou os primeiros óculos inteligentes lembra do principal motivo do fracasso: ninguém queria usar um computador visível preso ao rosto no metrô ou em um café. Peso excessivo e câmeras ostensivas geravam desconforto imediato.</p>\n      <p>Os modelos mais recentes adotam uma filosofia quase invisível. Sem telas coloridas piscando no campo de visão, muitos apostam apenas em microprojeção monocromática discreta para legendas ou em alto-falantes direcionais que só quem usa consegue ouvir.</p>\n      <h2>Tradução ao vivo no dia a dia</h2>\n      <p>O caso de uso mais convincente até agora não é realidade aumentada cinematográfica, mas tradução em tempo real e assistência contextual mãos-livres para viagens, manutenção industrial e acessibilidade auditiva.</p>\n      <blockquote>\"O melhor vestível é aquele que você esquece que está usando depois dos primeiros dez minutos.\"</blockquote>\n      <p>Com chips de baixíssimo consumo, a autonomia já cobre um dia inteiro de uso misto — o verdadeiro divisor de águas para sair da gaveta de curiosidades.</p>",
+    "slug": "oculos-leves-traducao-simultanea",
+    "isoDate": "2026-11-20",
+    "sources": [
+      {
+        "name": "IEEE Spectrum",
+        "topic": "Guias de onda ópticos e áudio direcional em vestíveis leves",
+        "lang": "en"
+      },
+      {
+        "name": "The Verge",
+        "topic": "Evolução estética e autonomia de óculos inteligentes",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Mini PCs com memória unificada viram estação favorita de desenvolvedores de IA caseira",
+    "summary": "Compactos e silenciosos, desktops do tamanho de um livro agora acomodam dezenas de gigabytes acessíveis diretamente pela GPU.",
+    "category": "gadgets",
+    "categoryLabel": "Gadgets",
+    "author": "CB",
+    "date": "15 nov 2026",
+    "readTime": "5 min",
+    "image": "assets/img/mini-pcs-memoria-unificada.jpg",
+    "imageAlt": "Mesa de trabalho limpa com monitor e computador compacto escuro",
+    "imageCaption": "Memória compartilhada elimina gargalo clássico de placas de vídeo tradicionais.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Montar uma máquina para rodar modelos de código aberto costumava exigir gabinetes enormes, fontes barulhentas e placas de vídeo caríssimas limitadas a 16 GB ou 24 GB de VRAM. Para modelos maiores, o custo disparava.</p>\n      <p>A popularização de arquiteturas com memória unificada de alta largura de banda mudou esse jogo. Em um bloco compacto e praticamente inaudível, CPU e acelerador gráfico compartilham 64 GB ou 128 GB de memória rápida.</p>\n      <h2>Laboratório silencioso no escritório</h2>\n      <p>Programadores e pequenos estúdios passaram a usar essas caixinhas como servidores locais de inferência, ambientes de teste e automação privada sem depender de faturas imprevisíveis em dólar.</p>\n      <pre><code># Monitorando uso de memória unificada durante inferência\nwatch -n 1 \"memory_stats --gpu-pool\"</code></pre>\n      <p>Nem tudo é perfeito: o treinamento pesado continua sendo território de clusters dedicados. Mas para experimentar, prototipar e servir equipes pequenas, o mini PC redefiniu o custo-benefício.</p>",
+    "slug": "mini-pcs-memoria-unificada",
+    "isoDate": "2026-11-15",
+    "sources": [
+      {
+        "name": "IEEE Spectrum",
+        "topic": "Arquiteturas de memória unificada para computação pessoal",
+        "lang": "en"
+      },
+      {
+        "name": "Ars Technica",
+        "topic": "Desempenho de mini PCs em inferência local de código aberto",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Criptografia pós-quântica deixa de ser teoria e entra na lista obrigatória de bancos e governos",
+    "summary": "Novos padrões matemáticos substituem algoritmos clássicos antes que computadores quânticos consigam quebrar chaves atuais.",
+    "category": "seguranca",
+    "categoryLabel": "Segurança",
+    "author": "CB",
+    "date": "26 nov 2026",
+    "readTime": "7 min",
+    "image": "assets/img/criptografia-pos-quantica.jpg",
+    "imageAlt": "Grade geométrica metálica em alto contraste preto e branco",
+    "imageCaption": "Ataques do tipo \"colete agora, decifre depois\" aceleram atualização de protocolos.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 5,
+    "isEntenda": false,
+    "content": "<p>Mesmo que um computador quântico capaz de quebrar criptografia RSA ainda leve anos para existir, especialistas em segurança já tratam o problema como urgente hoje. O motivo tem nome direto: \"harvest now, decrypt later\" — interceptar dados criptografados agora para decifrá-los no futuro.</p>\n      <p>Segredos industriais, registros médicos e comunicações diplomáticas precisam permanecer protegidos por décadas. Por isso, navegadores, sistemas operacionais e instituições financeiras já implantam algoritmos baseados em reticulados matemáticos resistentes a ataques quânticos.</p>\n      <h2>Agilidade criptográfica como regra</h2>\n      <p>A lição mais valiosa dessa transição não é decorar o nome de um novo algoritmo, mas construir sistemas que consigam trocar chaves e protocolos sem quebrar aplicações inteiras.</p>\n      <ul>\n        <li>Inventário completo de onde certificados e chaves são usados.</li>\n        <li>Adoção gradual de trocas de chave híbridas em TLS.</li>\n        <li>Atenção redobrada a dispositivos embarcados com ciclos longos.</li>\n      </ul>\n      <pre><code># Verificando suporte a grupos híbridos pós-quânticos no TLS\nopenssl s_client -connect exemplo.com.br:443 -groups X25519MLKEM768</code></pre>\n      <p>Quem começa a migração com calma evita correria emergencial quando o prazo regulatório bater à porta.</p>",
+    "slug": "criptografia-pos-quantica",
+    "isoDate": "2026-11-26",
+    "sources": [
+      {
+        "name": "CERT.br / NIC.br",
+        "topic": "Boas práticas de criptografia e proteção de infraestrutura no Brasil",
+        "lang": "pt-BR",
+        "url": "https://www.cert.br"
+      },
+      {
+        "name": "NIST Cybersecurity",
+        "topic": "Padronização de algoritmos pós-quânticos e agilidade criptográfica",
+        "lang": "en"
+      },
+      {
+        "name": "Schneier on Security",
+        "topic": "Mitigação de interceptação preventiva de dados criptografados",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Phishing hiperpersonalizado com IA exige que empresas troquem senhas por passkeys de vez",
+    "summary": "E-mails fraudulentos sem erros de português e clonagem de voz tornam defesas baseadas apenas em atenção humana insuficientes.",
+    "category": "seguranca",
+    "categoryLabel": "Segurança",
+    "author": "CB",
+    "date": "19 nov 2026",
+    "readTime": "6 min",
+    "image": "assets/img/phishing-ia-e-passkeys.jpg",
+    "imageAlt": "Chave metálica minimalista sobre superfície escura fosca",
+    "imageCaption": "Autenticação vinculada ao domínio impede que credenciais funcionem em sites falsos.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Durante anos, treinamentos corporativos ensinavam funcionários a desconfiar de e-mails mal traduzidos e pedidos apressados. Modelos generativos eliminaram esse sinal de alerta: hoje, mensagens falsas imitam o vocabulário interno da empresa e citam projetos reais coletados em redes públicas.</p>\n      <p>A resposta técnica mais eficaz contra essa onda não é pedir mais atenção ao usuário, mas eliminar o segredo compartilhado que pode ser digitado em páginas falsas. É exatamente isso que as passkeys fazem.</p>\n      <h2>Por que passkeys barram sites falsos</h2>\n      <p>Baseadas em criptografia de chave pública e no padrão WebAuthn, as passkeys só assinam o login se o domínio verificado pelo navegador corresponder exatamente ao serviço legítimo. Mesmo que a pessoa clique em um link enganoso perfeito, a chave simplesmente não se ativa.</p>\n      <blockquote>\"Segurança moderna assume que o humano vai clicar no link errado — e projeta o sistema para resistir mesmo assim.\"</blockquote>\n      <p>Combinar passkeys com chaves físicas de segurança para administradores reduz drasticamente o risco de invasões por engenharia social.</p>",
+    "slug": "phishing-ia-e-passkeys",
+    "isoDate": "2026-11-19",
+    "sources": [
+      {
+        "name": "CERT.br / NIC.br",
+        "topic": "Prevenção a phishing e adoção de autenticação forte sem senha",
+        "lang": "pt-BR",
+        "url": "https://www.cert.br"
+      },
+      {
+        "name": "Schneier on Security",
+        "topic": "Passkeys, padrão WebAuthn e resistência a engenharia social",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "title": "Auditorias automatizadas de código encontram falhas antigas, mas criam nova corrida armamentista",
+    "summary": "Ferramentas capazes de vasculhar repositórios inteiros ajudam defensores a corrigir bugs, mas também aceleram descoberta de exploits.",
+    "category": "seguranca",
+    "categoryLabel": "Segurança",
+    "author": "CB",
+    "date": "14 nov 2026",
+    "readTime": "5 min",
+    "image": "assets/img/auditorias-automatizadas-codigo.jpg",
+    "imageAlt": "Tela escura com linhas limpas de código-fonte em monitor",
+    "imageCaption": "Análise contínua reduz o tempo entre introdução de vulnerabilidade e correção.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Analisadores estáticos tradicionais sempre sofreram com excesso de falsos positivos, fazendo equipes ignorarem alertas importantes. A combinação entre análise simbólica e modelos de raciocínio mudou esse cenário ao compreender fluxo de dados entre dezenas de arquivos.</p>\n      <p>Em projetos open source, bots de triagem já identificam condições de corrida e falhas de autorização antes mesmo de o pull request ser revisado por humanos. O ganho de velocidade é evidente.</p>\n      <h2>Dois lados da mesma ferramenta</h2>\n      <p>O desafio é que agentes ofensivos usam as mesmas técnicas para varrer bibliotecas populares em busca de brechas recém-publicadas. A janela entre a descoberta de uma falha e sua exploração diminuiu para horas.</p>\n      <ul>\n        <li>Automatize atualizações de dependências críticas com testes confiáveis.</li>\n        <li>Mantenha inventário SBOM atualizado para reagir rápido a CVEs.</li>\n        <li>Exija revisão humana em mudanças ligadas a autenticação e pagamentos.</li>\n      </ul>\n      <p>Na prática, quem automatiza a defesa primeiro transforma um problema crônico em rotina gerenciável.</p>",
+    "slug": "auditorias-automatizadas-codigo",
+    "isoDate": "2026-11-14",
+    "sources": [
+      {
+        "name": "ACM Queue / CACM",
+        "topic": "Análise estática simbólica e auditoria contínua de código",
+        "lang": "en"
+      },
+      {
+        "name": "NIST Cybersecurity",
+        "topic": "Gestão de vulnerabilidades e inventário SBOM em software",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "A internet pequena volta a crescer: newsletters, fóruns fechados e o cansaço dos feeds algorítmicos",
+    "summary": "Comunidades menores e curadoria humana ganham espaço enquanto usuários fogem de conteúdo sintético em massa.",
+    "category": "cultura-digital",
+    "categoryLabel": "Cultura Digital",
+    "author": "CB",
+    "date": "25 nov 2026",
+    "readTime": "6 min",
+    "image": "assets/img/internet-pequena-newsletters.jpg",
+    "imageAlt": "Pilha de revistas independentes impressas sobre mesa de madeira clara",
+    "imageCaption": "Publicações independentes resgatam o prazer de ler sem disputa por atenção.",
+    "featured": false,
+    "editorialPick": true,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Basta abrir qualquer grande rede social hoje para sentir um ruído familiar: vídeos idênticos, textos inflados para agradar métricas de retenção e comentários escritos por robôs tentando vender algo. A praça pública ficou lotada demais para conversas reais.</p>\n      <p>Como reação silenciosa, cresce o movimento da \"internet pequena\": blogs pessoais com RSS, newsletters de nicho, servidores de discussão com moderação ativa e zines digitais feitos por poucas mãos.</p>\n      <h2>Curadoria como antídoto</h2>\n      <p>Em vez de deixar um feed infinito decidir o que você lê às onze da noite, leitores voltam a escolher dez fontes confiáveis e acompanhar edições semanais com início, meio e fim.</p>\n      <blockquote>\"Quando produzir conteúdo infinito fica barato, o valor real migra para o filtro humano e para a voz autêntica.\"</blockquote>\n      <ul>\n        <li>Assinaturas diretas criam relação sustentável entre autor e leitor.</li>\n        <li>RSS volta a ser ferramenta prática para reunir sites favoritos sem algoritmo.</li>\n        <li>Grupos menores mantêm debates técnicos com respeito e profundidade.</li>\n      </ul>\n      <p>A web aberta nunca morreu; ela só estava escondida atrás do barulho das plataformas gigantes.</p>",
+    "slug": "internet-pequena-newsletters",
+    "isoDate": "2026-11-25",
+    "sources": [
+      {
+        "name": "NIC.br",
+        "topic": "Cultura da web aberta, protocolos abertos e ecossistema digital",
+        "lang": "pt-BR",
+        "url": "https://www.nic.br"
+      },
+      {
+        "name": "The Verge",
+        "topic": "Ressurgimento de newsletters, RSS e comunidades independentes",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Estúdios independentes usam IA como pincel de rascunho sem abrir mão da direção artística humana",
+    "summary": "Em vez de gerar obras prontas em um clique, ilustradores e designers integram modelos treinados no próprio traço ao fluxo criativo.",
+    "category": "cultura-digital",
+    "categoryLabel": "Cultura Digital",
+    "author": "CB",
+    "date": "17 nov 2026",
+    "readTime": "5 min",
+    "image": "assets/img/estudios-independentes-ia-design.jpg",
+    "imageAlt": "Mesa de estúdio com caderno de esboços e caneta técnica preta",
+    "imageCaption": "Intenção autoral continua sendo o diferencial que separa arte de preenchimento visual.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>O debate sobre arte e inteligência artificial costuma cair em extremos: de um lado, promessas de substituir equipes inteiras; do outro, rejeição total. Longe dos extremos, estúdios independentes estão encontrando usos pragmáticos e éticos.</p>\n      <p>Em jogos 2D e animações curtas, artistas treinam adaptadores leves apenas com seus próprios rascunhos para testar variações de iluminação ou gerar quadros intermediários, economizando semanas de trabalho braçal sem diluir a identidade visual.</p>\n      <h2>Transparência com o público</h2>\n      <p>Estúdios que mantêm confiança da audiência deixam claro onde a automação entrou e garantem que o banco de referências respeita direitos autorais. O público percebe rapidamente a diferença entre ferramenta de apoio e preguiça estética.</p>\n      <p>No fim, tecnologia alguma cria gosto, repertório ou ponto de vista — e são exatamente essas qualidades que fazem alguém voltar para uma obra.</p>",
+    "slug": "estudios-independentes-ia-design",
+    "isoDate": "2026-11-17",
+    "sources": [
+      {
+        "name": "MIT Technology Review Brasil",
+        "topic": "Ferramentas generativas no fluxo de criação autoral e design",
+        "lang": "pt-BR",
+        "url": "https://mittechreview.com.br"
+      },
+      {
+        "name": "Ars Technica",
+        "topic": "Uso de modelos locais por estúdios independentes e transparência",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "title": "Direito ao reparo vira diferencial competitivo e força design modular em eletrônicos de consumo",
+    "summary": "Comunidades de manutenção e novas leis obrigam fabricantes a publicar manuais e vender peças avulsas com facilidade.",
+    "category": "cultura-digital",
+    "categoryLabel": "Cultura Digital",
+    "author": "CB",
+    "date": "11 nov 2026",
+    "readTime": "5 min",
+    "image": "assets/img/direito-ao-reparo-modular.jpg",
+    "imageAlt": "Ferramentas de precisão organizadas em linha sobre bancada cinza",
+    "imageCaption": "Parafusos padronizados e baterias substituíveis estendem a vida útil dos aparelhos.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Colar baterias com adesivos permanentes e bloquear telas de reposição via software parecia ser o padrão definitivo da indústria. A pressão combinada de consumidores, técnicos independentes e legislações recentes começou a virar essa página.</p>\n      <p>Hoje, marcas que facilitam a troca de bateria em cinco minutos com uma chave comum usam a reparabilidade como argumento central de venda — e conquistam avaliações melhores em longo prazo.</p>\n      <ul>\n        <li>Manuais oficiais de desmontagem publicados gratuitamente online.</li>\n        <li>Venda direta de módulos de porta USB-C, alto-falantes e telas.</li>\n        <li>Redução expressiva de lixo eletrônico descartado antes da hora.</li>\n      </ul>\n      <p>Consertar o que já temos volta a ser visto não como nostalgia, mas como tecnologia inteligente.</p>",
+    "slug": "direito-ao-reparo-modular",
+    "isoDate": "2026-11-11",
+    "sources": [
+      {
+        "name": "IEEE Spectrum",
+        "topic": "Design modular, manuais abertos e durabilidade eletrônica",
+        "lang": "en"
+      },
+      {
+        "name": "Ars Technica",
+        "topic": "Legislação e impacto ambiental do direito ao reparo",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Energia para IA: como data centers estão redesenhando redes elétricas e apostando em calor reaproveitado",
+    "summary": "O apetite energético da computação acelerada impulsiona contratos de energia limpa, armazenamento em baterias e aquecimento urbano.",
+    "category": "futuro",
+    "categoryLabel": "Futuro",
+    "author": "CB",
+    "date": "23 nov 2026",
+    "readTime": "6 min",
+    "image": "assets/img/energia-para-ia-data-centers.jpg",
+    "imageAlt": "Torres de transmissão elétrica recortadas contra céu limpo ao entardecer",
+    "imageCaption": "Infraestrutura elétrica tornou-se o principal gargalo para novos clusters de computação.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Falar de inteligência artificial hoje significa falar de megawatts, subestações e água de resfriamento. Enquanto chips evoluem a cada doze meses, construir linhas de transmissão elétrica pode levar anos.</p>\n      <p>Para destravar expansão sem colapsar redes locais, operadoras de data centers estão combinando parques solares com grandes bancos de baterias e escolhendo regiões de clima frio onde o calor gerado pelos servidores aquece bairros inteiros e estufas agrícolas.</p>\n      <h2>Computação flexível no tempo</h2>\n      <p>Outra mudança silenciosa acontece no agendamento de tarefas: treinamentos pesados que não precisam terminar imediatamente são deslocados para horários de sobra de energia renovável na rede.</p>\n      <blockquote>\"O próximo salto da IA não será medido apenas em parâmetros, mas em eficiência por quilowatt-hora.\"</blockquote>\n      <p>Arquitetura de software eficiente e silício especializado serão tão decisivos para o planeta quanto novas usinas limpas.</p>",
+    "slug": "energia-para-ia-data-centers",
+    "isoDate": "2026-11-23",
+    "sources": [
+      {
+        "name": "Agência FAPESP",
+        "topic": "Eficiência energética, transição limpa e redes elétricas inteligentes",
+        "lang": "pt-BR",
+        "url": "https://agencia.fapesp.br"
+      },
+      {
+        "name": "IEEE Spectrum",
+        "topic": "Consumo de data centers de IA e reaproveitamento térmico",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "title": "O que é uma NPU? O guia direto para entender o terceiro cérebro do seu computador",
+    "summary": "Saiba o que diferencia CPU, GPU e Unidade de Processamento Neural na prática e quando isso faz diferença na compra de um aparelho.",
+    "category": "futuro",
+    "categoryLabel": "Futuro",
+    "author": "CB",
+    "date": "16 nov 2026",
+    "readTime": "4 min",
+    "image": "assets/img/o-que-e-uma-npu.jpg",
+    "imageAlt": "Detalhe macro de placa minimalista escura com iluminação geométrica",
+    "imageCaption": "Especialização do silício permite recursos inteligentes sem drenar a bateria.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": true,
+    "content": "<p>Se você pesquisou notebooks recentemente, deve ter esbarrado na sigla NPU ao lado de CPU e GPU. Embora pareça mais um termo de marketing, ela representa uma mudança real na arquitetura dos computadores pessoais.</p>\n      <p>A CPU é excelente para tarefas gerais e decisões lógicas rápidas; a GPU brilha desenhando gráficos e calculando milhares de operações paralelas em alta potência. Já a NPU (Unidade de Processamento Neural) foi desenhada para executar multiplicações de matrizes simples de forma contínua gastando o mínimo possível de bateria.</p>\n      <h2>Para que serve no dia a dia</h2>\n      <ul>\n        <li>Remover ruído de microfone e desfocar fundo em chamadas sem aquecer o notebook.</li>\n        <li>Transcrever reuniões localmente em tempo real.</li>\n        <li>Acelerar modelos compactos de texto e imagem sem esgotar a tomada.</li>\n      </ul>\n      <p>Para quem edita vídeo pesado ou treina redes enormes, a GPU dedicada continua indispensável. Para produtividade móvel e bateria longa, a NPU já virou peça fundamental.</p>",
+    "slug": "o-que-e-uma-npu",
+    "isoDate": "2026-11-16",
+    "sources": [
+      {
+        "name": "IEEE Spectrum",
+        "topic": "Arquitetura de Unidades de Processamento Neural (NPUs)",
+        "lang": "en"
+      },
+      {
+        "name": "Ars Technica",
+        "topic": "Diferenças práticas entre CPU, GPU e aceleradores neurais",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Cidades com gêmeos digitais: simulações em tempo real ajudam a prever enchentes e ajustar semáforos",
+    "summary": "Prefeituras combinam sensores climáticos, mapas 3D e modelos preditivos para testar políticas urbanas antes de obras caras.",
+    "category": "futuro",
+    "categoryLabel": "Futuro",
+    "author": "CB",
+    "date": "10 nov 2026",
+    "readTime": "6 min",
+    "image": "assets/img/cidades-gemeos-digitais.jpg",
+    "imageAlt": "Vista aérea geométrica de cruzamento urbano moderno em alto contraste",
+    "imageCaption": "Simulações urbanas reduzem erros de planejamento e agilizam respostas a eventos extremos.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Planejar o trânsito ou a drenagem de uma metrópole costumava depender de planilhas estáticas e medições feitas anos antes. Quando uma chuva extrema atingia um bairro novo, a resposta chegava tarde demais.</p>\n      <p>Com gêmeos digitais — réplicas virtuais alimentadas por radares meteorológicos, câmeras anônimas de fluxo e sensores em bueiros — engenheiros conseguem simular o impacto de uma tempestade horas antes de ela cair ou testar como uma nova faixa de ônibus altera cruzamentos vizinhos.</p>\n      <h2>Dados abertos e controle público</h2>\n      <p>Especialistas em urbanismo reforçam que tecnologia urbana só funciona bem quando vem acompanhada de transparência: métricas públicas, auditoria de privacidade e foco em infraestrutura básica, não em painéis futuristas vazios.</p>\n      <p>Quando bem aplicada, a simulação economiza verba pública e torna cidades mais resilientes diante de um clima cada vez menos previsível.</p>",
+    "slug": "cidades-gemeos-digitais",
+    "isoDate": "2026-11-10",
+    "sources": [
+      {
+        "name": "Agência FAPESP",
+        "topic": "Gêmeos digitais urbanos e monitoramento climático no Brasil",
+        "lang": "pt-BR",
+        "url": "https://agencia.fapesp.br"
+      },
+      {
+        "name": "MIT Technology Review Brasil",
+        "topic": "Simulações em tempo real aplicadas ao planejamento de cidades",
+        "lang": "pt-BR",
+        "url": "https://mittechreview.com.br"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Do código às moléculas: como a Inteligência Artificial está encurtando o caminho até novos medicamentos",
+    "summary": "Modelos estruturais de proteínas, triagem virtual em escala e desenho generativo de fármacos transformam descobertas médicas que antes levavam décadas em ciclos de meses.",
+    "category": "ciencia",
+    "categoryLabel": "Ciência",
+    "author": "CB",
+    "date": "28 nov 2026",
+    "readTime": "7 min",
+    "image": "assets/img/do-codigo-as-moleculas-ia-medicamentos.jpg",
+    "imageAlt": "Estruturas geométricas translúcidas iluminadas sobre superfície escura em laboratório de pesquisa",
+    "imageCaption": "Modelos preditivos mapeiam dobras proteicas e interações moleculares antes mesmo dos primeiros testes em bancada.",
+    "featured": false,
+    "editorialPick": true,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Descobrir um medicamento novo sempre foi uma das tarefas mais lentas e caras da ciência moderna. Entre identificar o alvo biológico de uma doença, testar milhares de compostos químicos em bancada e atravessar fases clínicas em humanos, o processo tradicional facilmente ultrapassa uma década — com a maioria absoluta dos candidatos falhando no meio do caminho.</p>\n      <p>A entrada de modelos avançados de Inteligência Artificial na biologia computacional não significa apertar um botão e obter uma \"cura instantânea\", mas muda radicalmente onde os cientistas gastam tempo e dinheiro: em vez de procurar agulhas no palheiro às cegas, algoritmos agora desenham as próprias chaves moleculares sob medida.</p>\n      <h2>Decifrando a arquitetura das proteínas</h2>\n      <p>Quase todas as funções celulares — e muitas doenças genéticas, autoimunes e infecciosas — dependem do formato tridimensional de proteínas. Saber apenas a sequência genética não basta; a forma como essa cadeia se dobra define onde um remédio consegue se encaixar para bloquear ou ativar um processo no organismo.</p>\n      <p>Arquiteturas de aprendizado profundo como a família AlphaFold resolveram um gargalo histórico de meio século ao prever, em minutos, estruturas proteicas que antes exigiam anos de cristalografia de raios X. Com esse mapa estrutural aberto à comunidade científica, laboratórios passaram a enxergar bolsões de ligação antes invisíveis em alvos ligados a cânceres agressivos, infecções resistentes e doenças neurodegenerativas.</p>\n      <blockquote>\"A Inteligência Artificial não substitui o ensaio clínico nem a bancada úmida, mas elimina anos de tentativa e erro antes da primeira pipeta ser tocada.\"</blockquote>\n      <h2>Triagem virtual e desenho generativo de fármacos</h2>\n      <p>Com o alvo mapeado, entra a segunda etapa: encontrar ou criar moléculas capazes de interagir com ele sem causar toxicidade grave em tecidos saudáveis. Modelos generativos treinados em química medicinal agora propõem compostos inéditos já otimizados para solubilidade, absorção e baixa toxicidade hepática.</p>\n      <ul>\n        <li><strong>Triagem em silício:</strong> simulações avaliam bilhões de candidatos virtuais antes de sintetizar apenas algumas dezenas em laboratório.</li>\n        <li><strong>Reposicionamento de fármacos:</strong> redes em grafo cruzam prontuários anônimos e vias metabólicas para identificar medicamentos já aprovados capazes de tratar doenças raras.</li>\n        <li><strong>Anticorpos e vacinas de precisão:</strong> algoritmos projetam proteínas sintéticas para neutralizar variantes virais e treinar o sistema imune contra tumores específicos.</li>\n      </ul>\n      <pre><code>// Pipeline simplificado de descoberta computacional\nalvo_proteico → predicao_estrutura_3D() → geracao_ligantes() → filtro_toxicidade_ADMET() → sintese_bancada()</code></pre>\n      <h2>O que ainda depende da ciência humana</h2>\n      <p>Mesmo com candidatos desenhados por algoritmos avançando para testes clínicos em humanos, a biologia continua complexa e imprevisível. Modelos aprendem a partir de dados experimentais existentes; quando exploram mecanismos inéditos no corpo humano, apenas testes controlados e rigorosos confirmam segurança e eficácia real.</p>\n      <p>O verdadeiro salto não é substituir médicos ou bioquímicos por código, mas transformar a medicina em uma disciplina cada vez mais preditiva — capaz de responder a doenças negligenciadas e resistentes em uma fração do tempo histórico.</p>",
+    "slug": "do-codigo-as-moleculas-ia-medicamentos",
+    "isoDate": "2026-11-28",
+    "sources": [
+      {
+        "name": "Agência FAPESP",
+        "topic": "Biologia computacional e descoberta acelerada de fármacos",
+        "lang": "pt-BR",
+        "url": "https://agencia.fapesp.br"
+      },
+      {
+        "name": "Nature",
+        "topic": "Predição estrutural de proteínas e desenho molecular",
+        "lang": "en"
+      },
+      {
+        "name": "Science",
+        "topic": "Triagem virtual e ensaios pré-clínicos assistidos por algoritmos",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "slug": "inferencia-em-tempo-de-teste",
+    "title": "Inferência em tempo de teste: por que modelos que pensam antes de responder mudam o custo da IA",
+    "summary": "Em vez de depender apenas de treinamentos bilionários, novas arquiteturas alocam segundos extras de computação durante a resposta para verificar hipóteses.",
+    "category": "ia",
+    "categoryLabel": "IA",
+    "author": "CB",
+    "date": "05 dez 2026",
+    "isoDate": "2026-12-05",
+    "readTime": "6 min",
+    "image": "assets/img/inferencia-em-tempo-de-teste.jpg",
+    "imageAlt": "Estrutura arquitetônica minimalista com linhas verticais em contraste preto e branco",
+    "imageCaption": "Alocar processamento extra na etapa de inferência eleva a precisão em problemas de lógica e código.",
+    "featured": false,
+    "editorialPick": true,
+    "mostReadRank": 0,
+    "isEntenda": true,
+    "content": "<p>Durante a última década, a regra dominante para melhorar modelos de linguagem parecia simples: aumentar a quantidade de parâmetros e alimentar o pré-treinamento com mais dados. Esse paradigma começou a encontrar limites físicos e financeiros quando os principais repositórios públicos da internet se esgotaram.</p><p>A resposta da pesquisa contemporânea deslocou parte do esforço para o momento da consulta, técnica conhecida como computação em tempo de teste. Em vez de emitir a primeira sequência provável de palavras em milissegundos, o modelo gera cadeias intermediárias de raciocínio, testa alternativas e descarta caminhos inconsistentes antes de responder ao usuário.</p><h2>Equilíbrio entre latência e precisão</h2><p>Essa mudança transforma o planejamento de custos em produtos digitais. Perguntas simples continuam usando modelos rápidos e baratos, enquanto diagnósticos de engenharia, matemática avançada e auditorias complexas acionam orçamentos maiores de inferência sob demanda.</p><blockquote>\"Escalar o tempo de reflexão durante a resposta permite que modelos menores alcancem resultados antes restritos a sistemas gigantescos.\"</blockquote><ul><li><strong>Verificação passo a passo:</strong> reduz alucinações em provas lógicas e depuração de software.</li><li><strong>Roteamento dinâmico:</strong> direciona apenas tarefas críticas para raciocínio profundo.</li><li><strong>Menor pressão de pré-treino:</strong> reduz a necessidade de treinar modelos monolíticos do zero toda semana.</li></ul>",
+    "sources": [
+      {
+        "name": "MIT Technology Review Brasil",
+        "topic": "Novas arquiteturas de raciocínio e custo computacional em IA",
+        "lang": "pt-BR",
+        "url": "https://mittechreview.com.br"
+      },
+      {
+        "name": "Stanford HAI",
+        "topic": "Computação em tempo de teste e verificação passo a passo",
+        "lang": "en"
+      },
+      {
+        "name": "ArXiv",
+        "topic": "Escalonamento de inferência em modelos de linguagem",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "slug": "materiais-projetados-por-algoritmo",
+    "title": "Materiais projetados por algoritmo: da descoberta de baterias sólidas à catálise limpa",
+    "summary": "Redes neurais em grafo avaliam milhões de combinações cristalinas em semanas, acelerando a transição para eletrodos mais seguros e processos industriais de baixo carbono.",
+    "category": "ciencia",
+    "categoryLabel": "Ciência",
+    "author": "CB",
+    "date": "05 dez 2026",
+    "isoDate": "2026-12-05",
+    "readTime": "6 min",
+    "image": "assets/img/materiais-projetados-por-algoritmo.jpg",
+    "imageAlt": "Superfície mineral geométrica iluminada com alto contraste sobre fundo escuro",
+    "imageCaption": "Simulações cristalinas filtram candidatos estáveis antes da síntese em laboratório.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Descobrir um novo material industrial — como um eletrólito sólido para baterias ou um catalisador capaz de operar em temperaturas menores — historicamente dependia de tentativa, erro e décadas de testes em bancada. O espaço de combinações químicas possíveis é vasto demais para exploração manual.</p><p>Modelos baseados em grafos atômicos passaram a prever estabilidade termodinâmica, condutividade iônica e resistência mecânica diretamente da geometria cristalina. Em vez de rodar cálculos quânticos completos para cada candidato, algoritmos filtram rapidamente apenas as estruturas mais promissoras.</p><h2>Do simulador à bancada automatizada</h2><p>O gargalo atual já não está em gerar hipóteses digitais, mas em sintetizá-las no mundo físico. Laboratórios autônomos combinam braços robóticos com espectroscopia em linha para testar dezenas de formulações por dia e realimentar os modelos com dados reais de falha e sucesso.</p><ul><li>Eletrólitos sólidos não inflamáveis ganham prioridade em veículos elétricos.</li><li>Catalisadores sem metais raros reduzem dependência de cadeias críticas de mineração.</li><li>Ligantes leves otimizados por simulação elevam eficiência térmica em turbinas.</li></ul>",
+    "sources": [
+      {
+        "name": "Agência FAPESP",
+        "topic": "Descoberta computacional de novos materiais e catálise limpa",
+        "lang": "pt-BR",
+        "url": "https://agencia.fapesp.br"
+      },
+      {
+        "name": "Nature",
+        "topic": "Redes neurais em grafo aplicadas a cristais e baterias sólidas",
+        "lang": "en"
+      },
+      {
+        "name": "Quanta Magazine",
+        "topic": "Laboratórios autônomos na ciência dos materiais",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "slug": "audio-espacial-computacional-local",
+    "title": "Áudio espacial computacional e fones com cancelamento adaptativo local sem latência de nuvem",
+    "summary": "DSPs dedicados dentro das cápsulas auriculares ajustam equalização e isolamento acústico em microssegundos de acordo com o formato do ouvido e o ruído urbano.",
+    "category": "gadgets",
+    "categoryLabel": "Gadgets",
+    "author": "CB",
+    "date": "05 dez 2026",
+    "isoDate": "2026-12-05",
+    "readTime": "5 min",
+    "image": "assets/img/audio-espacial-computacional-local.jpg",
+    "imageAlt": "Fones de ouvido minimalistas escuros sobre superfície fosca",
+    "imageCaption": "Processamento digital embarcado adapta o perfil sonoro ao ambiente em tempo real.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Por décadas, a qualidade de um fone de ouvido era determinada quase inteiramente pela física dos alto-falantes e pelo isolamento passivo das borrachas. Hoje, grande parte da clareza sonora vem de processadores digitais de sinal (DSPs) minúsculos operando dentro de cada haste.</p><p>Microfones internos e externos capturam tanto o som do ambiente quanto o reflexo acústico dentro do canal auditivo. Modelos compactos executados diretamente no chip do fone compensam variações de encaixe e preservam vozes humanas enquanto suprimem frequências constantes de trânsito ou turbinas.</p><h2>Autonomia sem depender do celular</h2><p>Como todo o cálculo ocorre na borda — dentro do próprio acessório — não há atraso perceptível nem consumo extra de bateria do smartphone. A tendência aponta para fones que também funcionam como auxiliares auditivos discretos em restaurantes e escritórios ruidosos.</p><blockquote>\"A acústica computacional transformou centímetros cúbicos de plástico e silício em estúdios adaptativos pessoais.\"</blockquote>",
+    "sources": [
+      {
+        "name": "IEEE Spectrum",
+        "topic": "Processamento digital de sinais e acústica computacional embarcada",
+        "lang": "en"
+      },
+      {
+        "name": "The Verge",
+        "topic": "Fones com cancelamento adaptativo local e áudio espacial",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "slug": "zero-trust-em-apis-de-agentes",
+    "title": "Arquitetura Zero Trust em APIs de agentes: como isolar chaves e permissões em fluxos automatizados",
+    "summary": "Quando sistemas autônomos chamam ferramentas externas, credenciais amplas viram risco crítico; tokens efêmeros e escopo mínimo tornam-se regra básica.",
+    "category": "seguranca",
+    "categoryLabel": "Segurança",
+    "author": "CB",
+    "date": "05 dez 2026",
+    "isoDate": "2026-12-05",
+    "readTime": "6 min",
+    "image": "assets/img/zero-trust-em-apis-de-agentes.jpg",
+    "imageAlt": "Estrutura metálica geométrica em preto e branco simbolizando camadas de isolamento",
+    "imageCaption": "Credenciais temporárias e validação de contexto limitam o raio de impacto de falhas em agentes.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Conectar modelos de linguagem a bancos de dados, repositórios e APIs corporativas multiplicou a superfície de ataque de aplicações modernas. O erro mais comum em protótipos iniciais é entregar uma chave estática de administrador para o agente executar tarefas simples.</p><p>Em arquiteturas maduras baseadas em Zero Trust, nenhuma chamada de ferramenta é confiável por padrão. Cada ação recebe um token efêmero com duração de segundos, restrito exatamente ao recurso necessário e validado por um proxy determinístico fora do alcance do prompt.</p><h2>Defesa contra injeção indireta</h2><p>Mesmo que um documento externo tente enganar o modelo com instruções ocultas, a camada de políticas impede leitura de tabelas não autorizadas ou exfiltração de dados para domínios desconhecidos.</p><pre><code>// Política de escopo mínimo para execução de ferramenta\n{ \"action\": \"tickets.read\", \"ttl_seconds\": 30, \"egress_allowlist\": [\"api.interno.local\"] }</code></pre>",
+    "sources": [
+      {
+        "name": "CERT.br / NIC.br",
+        "topic": "Segregação de acessos e proteção de APIs corporativas",
+        "lang": "pt-BR",
+        "url": "https://www.cert.br"
+      },
+      {
+        "name": "NIST Cybersecurity",
+        "topic": "Princípios de arquitetura Zero Trust em sistemas automatizados",
+        "lang": "en"
+      },
+      {
+        "name": "Schneier on Security",
+        "topic": "Defesa contra injeção indireta e tokens efêmeros em agentes",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "slug": "rastreabilidade-padrao-c2pa-midia",
+    "title": "Rastreabilidade e marcas d'água criptográficas: o padrão C2PA na autenticação de mídia digital",
+    "summary": "Em vez de tentar adivinhar se uma imagem foi gerada por IA, câmeras e editores passam a assinar a origem e o histórico de edições direto no arquivo.",
+    "category": "cultura-digital",
+    "categoryLabel": "Cultura Digital",
+    "author": "CB",
+    "date": "05 dez 2026",
+    "isoDate": "2026-12-05",
+    "readTime": "5 min",
+    "image": "assets/img/rastreabilidade-padrao-c2pa-midia.jpg",
+    "imageAlt": "Lente de câmera fotográfica em detalhe macro preto e branco",
+    "imageCaption": "Credenciais de procedência registram se um arquivo nasceu em sensor óptico ou gerador sintético.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Detectores estatísticos que tentam adivinhar se uma foto ou áudio é sintético perdem precisão a cada nova geração de modelos visuais. A alternativa técnica mais sólida inverte a lógica: comprovar o que é autêntico na origem por meio de assinaturas criptográficas.</p><p>O padrão aberto C2PA (Coalition for Content Provenance and Authenticity) embute um manifesto assinado pelo fabricante da câmera ou pelo software de edição. Esse registro mostra se a imagem veio de um sensor físico, se sofreu apenas corte e ajuste de cor ou se foi sintetizada por algoritmo.</p><h2>Transparência sem bloquear criatividade</h2><p>Plataformas de publicação e bancos de imagem passam a exibir um selo discreto de procedência para o leitor verificar a cadeia de custódia do arquivo antes de compartilhar.</p><ul><li>Assinatura em hardware dificulta falsificação da captura original.</li><li>Histórico preservado diferencia edição leve de manipulação estrutural.</li><li>Padronização aberta evita dependência de um único fornecedor.</li></ul>",
+    "sources": [
+      {
+        "name": "MIT Technology Review Brasil",
+        "topic": "Autenticação de mídia digital e combate a conteúdo sintético enganoso",
+        "lang": "pt-BR",
+        "url": "https://mittechreview.com.br"
+      },
+      {
+        "name": "Ars Technica",
+        "topic": "Especificação aberta C2PA e assinaturas criptográficas de procedência",
+        "lang": "en"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "slug": "computacao-fotonica-e-clusters",
+    "title": "Computação fotônica e interconexões ópticas: como a luz promete destravar o gargalo de energia dos clusters",
+    "summary": "Substituir trilhas de cobre por guias de onda ópticos reduz aquecimento e acelera a troca de dados entre milhares de aceleradores de IA.",
+    "category": "futuro",
+    "categoryLabel": "Futuro",
+    "author": "CB",
+    "date": "05 dez 2026",
+    "isoDate": "2026-12-05",
+    "readTime": "6 min",
+    "image": "assets/img/computacao-fotonica-e-clusters.jpg",
+    "imageAlt": "Feixes de luz refratados em linhas geométricas sobre fundo escuro",
+    "imageCaption": "Fótons transportam grandes volumes de dados com menor perda térmica que sinais elétricos em cobre.",
+    "featured": false,
+    "editorialPick": false,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "content": "<p>Nos supercomputadores dedicados a treinar grandes modelos, grande parte da energia elétrica não é gasta fazendo contas, mas movimentando gigabytes de pesos e gradientes entre chips vizinhos através de conexões metálicas. Em altas frequências, o cobre esquenta e limita o alcance do sinal.</p><p>A fotônica integrada em silício resolve parte desse gargalo levando fibra e guias ópticos diretamente para a borda do encapsulamento do processador (co-packaged optics). Fótons viajam com atenuação mínima e permitem multiplexar dezenas de comprimentos de onda no mesmo canal.</p><h2>O próximo passo após as interconexões</h2><p>Além de transportar dados, startups e centros de pesquisa testam núcleos fotônicos especializados em multiplicações matriciais lineares — justamente a operação matemática mais repetida em redes neurais — operando com latência na escala de picossegundos.</p><blockquote>\"Mover bits com luz em vez de elétrons redefine quantos aceleradores podem trabalhar como um único sistema.\"</blockquote>",
+    "sources": [
+      {
+        "name": "Agência FAPESP",
+        "topic": "Fotônica integrada e eficiência energética em telecomunicações",
+        "lang": "pt-BR",
+        "url": "https://agencia.fapesp.br"
+      },
+      {
+        "name": "IEEE Spectrum",
+        "topic": "Interconexões ópticas co-empacotadas em clusters de IA",
+        "lang": "en"
+      },
+      {
+        "name": "Quanta Magazine",
+        "topic": "Núcleos fotônicos para multiplicação matricial em luz",
+        "lang": "en"
+      }
+    ]
+  }
+];
