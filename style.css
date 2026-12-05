@@ -284,9 +284,9 @@ input {
 
 .brand-logo {
   display: block;
-  height: 40px;
+  height: 48px;
   width: auto;
-  max-width: 190px;
+  max-width: 175px;
   object-fit: contain;
   transition: background-color var(--transition), padding var(--transition);
 }
@@ -297,10 +297,15 @@ input {
   padding: 4px 8px;
 }
 
+.site-footer .brand-logo {
+  height: 64px;
+  max-width: 210px;
+}
+
 @media (min-width: 900px) {
   .brand-logo {
-    height: 44px;
-    max-width: 210px;
+    height: 54px;
+    max-width: 195px;
   }
 }
 
