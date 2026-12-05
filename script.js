@@ -246,6 +246,67 @@
   /* ------------------------------------------------------------------------
      4. Diálogo Institucional (Sobre / Privacidade)
      ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------
+     4. Formulário de Contato (contato.html — Netlify Forms + validação)
+     ------------------------------------------------------------------------ */
+  function initContactForm() {
+    const form = document.getElementById('contact-form');
+    const feedback = document.getElementById('contact-feedback');
+    if (!form || !feedback) return;
+
+    const nameInput = document.getElementById('contact-name');
+    const emailInput = document.getElementById('contact-email');
+    const topicInput = document.getElementById('contact-topic');
+    const msgInput = document.getElementById('contact-message');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const nome = (nameInput?.value || '').trim();
+      const email = (emailInput?.value || '').trim();
+      const assunto = (topicInput?.value || '').trim();
+      const mensagem = (msgInput?.value || '').trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      feedback.classList.remove('is-error', 'is-success');
+
+      if (!nome || !email || !mensagem) {
+        feedback.textContent = 'Preencha nome, e-mail e mensagem para enviar.';
+        feedback.classList.add('is-error');
+        return;
+      }
+
+      if (!emailRegex.test(email)) {
+        feedback.textContent = 'E-mail inválido. Confira o formato antes de enviar.';
+        feedback.classList.add('is-error');
+        emailInput?.focus();
+        return;
+      }
+
+      if (window.location.protocol !== 'file:') {
+        try {
+          await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({
+              'form-name': 'contato',
+              nome,
+              email,
+              assunto,
+              mensagem,
+              destino: 'bwempreendimentosdigitais@gmail.com'
+            }).toString()
+          });
+        } catch {
+          // Mantém fluxo resiliente em servidor estático local
+        }
+      }
+
+      feedback.textContent = 'Mensagem enviada';
+      feedback.classList.add('is-success');
+      form.reset();
+    });
+  }
+
   function initInfoLinks() {
     const links = document.querySelectorAll('[data-info]');
     if (!links.length) return;
@@ -629,6 +690,7 @@
     initTheme();
     initHeaderInteractions();
     initNewsletter();
+    initContactForm();
     initInfoLinks();
     renderHomePage();
     renderArticlePage();

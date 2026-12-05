@@ -2,8 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://cerebrosbinarios.netlify.app/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cerebrosbinarios.netlify.app/sobre.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cerebrosbinarios.netlify.app/contato.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://cerebrosbinarios.netlify.app/privacidade.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://cerebrosbinarios.netlify.app/editorias/ia.html</loc>

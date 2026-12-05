@@ -197,16 +197,7 @@ function renderHeader(prefix = '') {
   return `  <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="${prefix}index.html" aria-label="Cérebros Binários — Página inicial">
-        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect width="40" height="40" fill="#0A0A0A"/>
-          <path d="M18 9C13 9 9.5 12.6 9.5 17.5C9.5 19.6 10.3 21.4 11.5 22.8C10.8 24 10.5 25.4 11 26.9C11.7 29.3 14.1 31 17 31H18.5V9H18Z" stroke="#FFFFFF" stroke-width="2.2"/>
-          <circle cx="14.5" cy="16" r="1.8" fill="#FF5A1F"/>
-          <circle cx="14.5" cy="24.5" r="1.8" fill="#FF5A1F"/>
-          <path d="M14.5 17.8V22.7" stroke="#FF5A1F" stroke-width="1.6"/>
-          <text x="23" y="18.5" fill="#FF5A1F" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">1</text>
-          <text x="23" y="30" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">0</text>
-        </svg>
-        <span class="brand-name">Cérebros <span>Binários</span></span>
+        <img class="brand-logo" src="${prefix}assets/img/logo-cerebros-binarios.jpg" alt="Cérebros Binários" width="180" height="44">
       </a>
 
       <nav class="main-nav" aria-label="Editorias principais">
@@ -275,18 +266,9 @@ function renderFooter(prefix = '', email = 'redacao@cerebrosbinarios.com.br') {
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="${prefix}index.html">
-            <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <rect width="40" height="40" fill="#1A1A1A"/>
-              <path d="M18 9C13 9 9.5 12.6 9.5 17.5C9.5 19.6 10.3 21.4 11.5 22.8C10.8 24 10.5 25.4 11 26.9C11.7 29.3 14.1 31 17 31H18.5V9H18Z" stroke="#FFFFFF" stroke-width="2.2"/>
-              <circle cx="14.5" cy="16" r="1.8" fill="#FF5A1F"/>
-              <circle cx="14.5" cy="24.5" r="1.8" fill="#FF5A1F"/>
-              <path d="M14.5 17.8V22.7" stroke="#FF5A1F" stroke-width="1.6"/>
-              <text x="23" y="18.5" fill="#FF5A1F" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">1</text>
-              <text x="23" y="30" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">0</text>
-            </svg>
-            <span class="brand-name">Cérebros <span>Binários</span></span>
-          </a>
+          <a class="brand" href="${prefix}index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="${prefix}assets/img/logo-cerebros-binarios.jpg" alt="Cérebros Binários" width="180" height="44">
+      </a>
           <p style="color: #BDBDBD; max-width: 34ch; margin-top: 1rem;">
             Radar contínuo de inteligência artificial, ciência aplicada e tecnologia para mentes que acompanham o futuro em tempo real.
           </p>
@@ -318,9 +300,9 @@ function renderFooter(prefix = '', email = 'redacao@cerebrosbinarios.com.br') {
         <div>
           <h3 class="footer-heading">Institucional</h3>
           <ul class="footer-links">
-            <li><a href="#sobre" data-info="sobre">Sobre o portal</a></li>
-            <li><a href="mailto:${escapeHtml(email)}">Contato</a></li>
-            <li><a href="#privacidade" data-info="privacidade">Política de Privacidade</a></li>
+            <li><a href="${prefix}sobre.html">Sobre o portal</a></li>
+            <li><a href="${prefix}contato.html">Contato</a></li>
+            <li><a href="${prefix}privacidade.html">Política de Privacidade</a></li>
           </ul>
         </div>
       </div>
@@ -594,7 +576,10 @@ ${renderFooter('../', data.site.email)}
 
 function generateSitemapAndRobots(data) {
   const urls = [
-    { loc: normalizeUrl(data.site.url, ''), lastmod: '2026-12-04', priority: '1.0' }
+    { loc: normalizeUrl(data.site.url, ''), lastmod: '2026-12-05', priority: '1.0' },
+    { loc: normalizeUrl(data.site.url, 'sobre.html'), lastmod: '2026-12-05', priority: '0.6' },
+    { loc: normalizeUrl(data.site.url, 'contato.html'), lastmod: '2026-12-05', priority: '0.6' },
+    { loc: normalizeUrl(data.site.url, 'privacidade.html'), lastmod: '2026-12-05', priority: '0.5' }
   ];
 
   for (const cat of Object.values(data.categories)) {
@@ -681,6 +666,39 @@ function main() {
       title: `Editoria — ${data.site.name}`,
       description: data.site.description,
       canonicalUrl: normalizeUrl(data.site.url, 'categoria.html'),
+      imageUrl: ogImage,
+      siteName: data.site.name
+    })
+  );
+
+  injectSeoBlock(
+    path.join(ROOT, 'sobre.html'),
+    buildSeoHeadBlock({
+      title: `Sobre o Portal — ${data.site.name}`,
+      description: `Conheça a proposta editorial, a autoria CB e as editorias do portal ${data.site.name}.`,
+      canonicalUrl: normalizeUrl(data.site.url, 'sobre.html'),
+      imageUrl: ogImage,
+      siteName: data.site.name
+    })
+  );
+
+  injectSeoBlock(
+    path.join(ROOT, 'contato.html'),
+    buildSeoHeadBlock({
+      title: `Contato — ${data.site.name}`,
+      description: `Canais oficiais de contato do portal ${data.site.name} com Davi Costa.`,
+      canonicalUrl: normalizeUrl(data.site.url, 'contato.html'),
+      imageUrl: ogImage,
+      siteName: data.site.name
+    })
+  );
+
+  injectSeoBlock(
+    path.join(ROOT, 'privacidade.html'),
+    buildSeoHeadBlock({
+      title: `Política de Privacidade — ${data.site.name}`,
+      description: `Política de Privacidade do portal ${data.site.name} em conformidade com a LGPD.`,
+      canonicalUrl: normalizeUrl(data.site.url, 'privacidade.html'),
       imageUrl: ogImage,
       siteName: data.site.name
     })
