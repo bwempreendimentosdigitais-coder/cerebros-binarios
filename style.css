@@ -38,7 +38,7 @@
   /* Layout e Movimento */
   --container-max: 1280px;
   --article-max: 70ch;
-  --header-height: 72px;
+  --header-height: 88px;
   --transition: 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -272,6 +272,7 @@ input {
   justify-content: space-between;
   gap: 1rem;
   min-height: var(--header-height);
+  padding-block: 0.35rem;
 }
 
 /* Logo Oficial */
@@ -284,9 +285,9 @@ input {
 
 .brand-logo {
   display: block;
-  height: 48px;
+  height: 62px;
   width: auto;
-  max-width: 175px;
+  max-width: 200px;
   object-fit: contain;
   transition: background-color var(--transition), padding var(--transition);
 }
@@ -294,18 +295,18 @@ input {
 [data-theme="dark"] .brand-logo,
 .site-footer .brand-logo {
   background-color: #FFFFFF;
-  padding: 4px 8px;
+  padding: 5px 10px;
 }
 
 .site-footer .brand-logo {
-  height: 64px;
-  max-width: 210px;
+  height: 92px;
+  max-width: 280px;
 }
 
 @media (min-width: 900px) {
   .brand-logo {
-    height: 54px;
-    max-width: 195px;
+    height: 76px;
+    max-width: 240px;
   }
 }
 
