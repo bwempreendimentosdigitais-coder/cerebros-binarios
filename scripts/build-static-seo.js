@@ -197,7 +197,11 @@ function renderHeader(prefix = '') {
   return `  <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="${prefix}index.html" aria-label="Cérebros Binários — Página inicial">
-        <img class="brand-logo" src="${prefix}assets/img/logo-cerebros-binarios.png" alt="Cérebros Binários" width="180" height="44">
+        <img class="brand-logo" src="${prefix}assets/img/logo-cerebros-binarios.png" alt="Logo Cérebros Binários" width="100" height="56">
+        <span class="brand-text">
+          <span class="brand-name">Cérebros <span>Binários</span></span>
+          <span class="brand-slogan">Inteligência Digital</span>
+        </span>
       </a>
 
       <nav class="main-nav" aria-label="Editorias principais">
@@ -267,7 +271,11 @@ function renderFooter(prefix = '', email = 'redacao@cerebrosbinarios.com.br') {
       <div class="footer-grid">
         <div>
           <a class="brand" href="${prefix}index.html" aria-label="Cérebros Binários — Página inicial">
-        <img class="brand-logo" src="${prefix}assets/img/logo-cerebros-binarios.png" alt="Cérebros Binários" width="180" height="44">
+        <img class="brand-logo" src="${prefix}assets/img/logo-cerebros-binarios.png" alt="Logo Cérebros Binários" width="100" height="56">
+        <span class="brand-text">
+          <span class="brand-name">Cérebros <span>Binários</span></span>
+          <span class="brand-slogan">Inteligência Digital</span>
+        </span>
       </a>
           <p style="color: #BDBDBD; max-width: 34ch; margin-top: 1rem;">
             Radar contínuo de inteligência artificial, ciência aplicada e tecnologia para mentes que acompanham o futuro em tempo real.
