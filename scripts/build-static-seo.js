@@ -494,9 +494,12 @@ function generateStaticCategoryPages(data) {
   for (const cat of Object.values(data.categories)) {
     const canonicalUrl = normalizeUrl(data.site.url, `editorias/${cat.slug}.html`);
     const imageUrl = normalizeUrl(data.site.url, data.site.defaultOgImage);
+    const sortedArticles = [...data.articles].sort(
+      (a, b) => (b.isoDate || '').localeCompare(a.isoDate || '') || Number(b.id) - Number(a.id)
+    );
     const items = cat.slug === 'entenda'
-      ? data.articles.filter((a) => a.isEntenda)
-      : data.articles.filter((a) => a.category === cat.slug);
+      ? sortedArticles.filter((a) => a.isEntenda)
+      : sortedArticles.filter((a) => a.category === cat.slug);
 
     const seoBlock = buildSeoHeadBlock({
       title: `${cat.label} — ${data.site.name}`,

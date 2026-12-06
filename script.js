@@ -9,6 +9,9 @@
 
   const customArticles = JSON.parse(localStorage.getItem('cb-custom-articles') || '[]');
   const ARTICLES = [...customArticles, ...(window.ARTICLES || [])];
+  const ARTICLES_BY_RECENCY = [...ARTICLES].sort(
+    (a, b) => (b.isoDate || '').localeCompare(a.isoDate || '') || Number(b.id) - Number(a.id)
+  );
   const CATEGORIES = window.CATEGORIES || {};
   const BASE_PREFIX = /\/(artigos|editorias)\//.test(window.location.pathname) ? '../' : '';
 
@@ -395,8 +398,9 @@
     }
 
     // 5.2 Seleção editorial (4 cartões menores)
+    // 5.2 Seleção editorial (4 cartões menores mais recentes)
     if (editorialGrid) {
-      const picks = ARTICLES.filter((a) => a.editorialPick && a.id !== hero?.id).slice(0, 4);
+      const picks = ARTICLES_BY_RECENCY.filter((a) => a.editorialPick && a.id !== hero?.id).slice(0, 4);
       editorialGrid.innerHTML = picks.map((a) => createArticleCard(a, { showExcerpt: false })).join('');
     }
 
@@ -430,7 +434,7 @@
       categoryContainer.innerHTML = orderedSlugs
         .map((slug) => {
           const cat = CATEGORIES[slug];
-          const items = ARTICLES.filter((a) => a.category === slug).slice(0, 3);
+          const items = ARTICLES_BY_RECENCY.filter((a) => a.category === slug).slice(0, 3);
           if (!cat || !items.length) return '';
           return `
             <section class="section" aria-labelledby="titulo-${slug}">
@@ -660,8 +664,8 @@
     `;
 
     const filtered = cat.slug === 'entenda'
-      ? ARTICLES.filter((a) => a.isEntenda)
-      : ARTICLES.filter((a) => a.category === cat.slug);
+      ? ARTICLES_BY_RECENCY.filter((a) => a.isEntenda)
+      : ARTICLES_BY_RECENCY.filter((a) => a.category === cat.slug);
 
     const PAGE_SIZE = 3;
     let visibleCount = PAGE_SIZE;
