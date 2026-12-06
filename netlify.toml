@@ -21,16 +21,16 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Cache moderado para CSS e JS estáticos
+# Revalidação imediata para CSS e JS estáticos após cada deploy
 [[headers]]
   for = "/*.css"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/*.js"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 # Cache curto para dados JSON editoriais
 [[headers]]
