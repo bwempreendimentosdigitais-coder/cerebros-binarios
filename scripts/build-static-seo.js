@@ -197,7 +197,7 @@ function renderHeader(prefix = '') {
   return `  <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="${prefix}index.html" aria-label="Cérebros Binários — Página inicial">
-        <img class="brand-logo" src="${prefix}assets/img/logo-cerebros-binarios.png" alt="Logo Cérebros Binários" width="100" height="56">
+        <img class="brand-logo" src="${prefix}assets/img/logo-mark.jpg" alt="Logo Cérebros Binários" width="60" height="42">
         <span class="brand-text">
           <span class="brand-name">Cérebros <span>Binários</span></span>
           <span class="brand-slogan">Inteligência Digital</span>
@@ -271,7 +271,7 @@ function renderFooter(prefix = '', email = 'redacao@cerebrosbinarios.com.br') {
       <div class="footer-grid">
         <div>
           <a class="brand" href="${prefix}index.html" aria-label="Cérebros Binários — Página inicial">
-        <img class="brand-logo" src="${prefix}assets/img/logo-cerebros-binarios.png" alt="Logo Cérebros Binários" width="100" height="56">
+        <img class="brand-logo" src="${prefix}assets/img/logo-mark.jpg" alt="Logo Cérebros Binários" width="60" height="42">
         <span class="brand-text">
           <span class="brand-name">Cérebros <span>Binários</span></span>
           <span class="brand-slogan">Inteligência Digital</span>
