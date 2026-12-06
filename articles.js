@@ -1022,5 +1022,42 @@ window.ARTICLES = [
       }
     ],
     "content": "<p>A transição para a criptografia pós-quântica deixou de ser um debate restrito a laboratórios de física e segurança para se tornar uma tarefa concreta de engenharia de infraestrutura. O objetivo central é proteger dados e comunicações contra ataques que no futuro possam explorar capacidade computacional quântica relevante.</p><h2>Por que começar a transição antes da ameaça madura</h2><p>Em segurança da informação, dados confidenciais interceptados hoje podem ser armazenados para descriptografia futura caso os algoritmos atuais se tornem vulneráveis. Informações de longo prazo — como registros sensíveis, segredos industriais, propriedade intelectual e comunicações estratégicas — exigem planejamento antecipado.</p><p>Além disso, trocar algoritmos criptográficos em sistemas em produção não é uma simples atualização de versão. Envolve bibliotecas, certificados, protocolos de rede, dispositivos embarcados e compatibilidade entre serviços antigos e novos.</p><h2>Abordagem híbrida e inventário criptográfico</h2><p>Antes de alterar configurações críticas, organizações e equipes técnicas precisam mapear onde a criptografia é usada em aplicações, bancos de dados, APIs e conexões externas. Sem inventário, é fácil deixar pontos expostos ou quebrar integrações essenciais.</p><ul><li><strong>Inventário de ativos criptográficos:</strong> identificar algoritmos, tamanhos de chave e pontos de renovação de certificados.</li><li><strong>Modo híbrido de transição:</strong> combinar algoritmos clássicos consolidados com padrões pós-quantísticos durante o período de adaptação.</li><li><strong>Teste de desempenho e compatibilidade:</strong> medir impacto em latência, tamanho de payloads e interoperabilidade em redes reais.</li></ul><h2>Impacto prático para quem mantém ou usa tecnologia</h2><p>Para usuários finais e desenvolvedores, a maior parte da mudança ocorrerá nos bastidores, por meio de navegadores, sistemas operacionais, servidores e bibliotecas atualizadas. A atenção redobrada cabe a quem administra sistemas críticos, mantém códigos legados ou lida com dados que precisam permanecer sigilosos por muitos anos.</p>"
+  },
+  {
+    "id": 29,
+    "slug": "eficiencia-energetica-gadgets-computacao-borda",
+    "title": "Eficiência energética na borda: por que o hardware portátil troca picos de velocidade por autonomia real",
+    "summary": "Rodar recursos inteligentes localmente exige equilibrar desempenho sustentado, dissipação térmica e consumo em repouso.",
+    "category": "gadgets",
+    "categoryLabel": "Gadgets",
+    "author": "CB",
+    "date": "05 dez 2026",
+    "isoDate": "2026-12-05",
+    "readTime": "5 min",
+    "image": "assets/img/eficiencia-energetica-gadgets-computacao-borda.jpg",
+    "imageAlt": "Chassi portátil em alumínio preto fosco com aberturas térmicas e linha luminosa laranja sobre concreto claro",
+    "imageCaption": "Integração entre silício, firmware e dissipação térmica define a autonomia real de dispositivos portáteis.",
+    "featured": false,
+    "editorialPick": true,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "sources": [
+      {
+        "name": "IEEE Spectrum",
+        "topic": "Engenharia de hardware de baixo consumo e computação na borda",
+        "lang": "en"
+      },
+      {
+        "name": "Ars Technica",
+        "topic": "Desempenho sustentado, eficiência térmica e silício portátil",
+        "lang": "en"
+      },
+      {
+        "name": "The Verge",
+        "topic": "Tendências em dispositivos conectados e tecnologia de consumo",
+        "lang": "en"
+      }
+    ],
+    "content": "<p>Nos novos dispositivos conectados e portáteis, a disputa mais decisiva já não acontece apenas na velocidade máxima de pico, mas na eficiência energética por tarefa executada. Rodar recursos inteligentes localmente, perto dos sensores e da tela, reduz dependência de rede e melhora a resposta imediata do aparelho.</p><h2>Computação na borda e autonomia real</h2><p>Enviar cada leitura de sensor ou comando para servidores remotos aumenta latência, gasta bateria com conectividade constante e levanta questões de privacidade. Quando parte do processamento ocorre no próprio dispositivo, o ganho aparece na agilidade e na previsibilidade de uso ao longo do dia.</p><p>Por outro lado, hardware compacto enfrenta restrições físicas severas: espaço reduzido, dissipação térmica limitada e baterias que precisam durar sem esquentar as mãos do usuário. Equilibrar desempenho sustentado e consumo exige integração estreita entre silício, firmware e sistema operacional.</p><h2>O que pesa mais na escolha de um novo gadget</h2><p>Na hora de avaliar hardware moderno, especificações isoladas no papel costumam dizer menos do que o comportamento sob carga contínua. Três fatores ajudam a separar evolução real de marketing:</p><ul><li><strong>Desempenho sustentado:</strong> como o chip se comporta após vários minutos de uso intenso, sem queda brusca por aquecimento.</li><li><strong>Eficiência em repouso e tarefas leves:</strong> consumo real durante notificações, captura de dados e uso intermitente.</li><li><strong>Suporte de software e longevidade:</strong> tempo de atualizações de segurança e estabilidade do sistema ao longo dos anos.</li></ul><h2>O que vem pela frente no hardware de consumo</h2><p>A tendência aponta para chips mais especializados, sensores de menor consumo e softwares mais econômicos em recursos. Para o consumidor e para quem acompanha lançamentos, entender o equilíbrio entre autonomia, refrigeração e utilidade prática evita compras guiadas apenas por números de pico.</p>"
   }
 ];
