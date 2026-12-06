@@ -979,5 +979,48 @@ window.ARTICLES = [
       }
     ],
     "content": "<p>Os sistemas de inteligência artificial estão deixando de responder apenas a comandos isolados para executar tarefas encadeadas em ambientes reais. Na prática, isso significa combinar modelos de linguagem com ferramentas externas, memória de contexto, regras de permissão e validação antes de qualquer ação irreversível.</p><h2>O que muda quando o modelo passa a agir</h2><p>Em uma interação tradicional de pergunta e resposta, o risco de erro fica concentrado no texto exibido na tela. Quando um agente lê arquivos, consulta APIs, altera registros ou dispara rotinas automatizadas, uma interpretação imprecisa pode gerar efeito cascata em segundos.</p><p>Por isso, arquiteturas maduras tratam o modelo como um componente de raciocínio e planejamento dentro de um pipeline controlado, e não como um operador sem supervisão. Limites claros de escopo, logs auditáveis e etapas de confirmação humana em ações sensíveis definem a diferença entre demonstração e operação confiável.</p><h2>Latência, custo e confiabilidade em cadeia</h2><p>Sistemas baseados em múltiplos passos consomem mais tokens e acumulam latência a cada chamada de ferramenta. Se um passo intermediário falha ou retorna dado ambíguo, repetir a cadeia inteira sem diagnóstico encarece o uso e degrada a experiência do usuário.</p><ul><li><strong>Controle de permissões:</strong> restringir acessos de leitura e escrita ao mínimo necessário para cada tarefa.</li><li><strong>Validação de saída:</strong> checar formatos, valores e regras de negócio antes de executar comandos externos.</li><li><strong>Observabilidade:</strong> registrar entradas, decisões intermediárias e falhas para depuração objetiva.</li></ul><h2>O que observar nos próximos ciclos</h2><p>A evolução mais relevante dos agentes de IA não está apenas em modelos maiores, mas em padrões de confiabilidade, recuperação precisa de informação e avaliação contínua em tarefas reais. Equipes técnicas e leitores atentos ao setor devem acompanhar menos o discurso de autonomia total e mais a capacidade de prever falhas e auditar resultados.</p>"
+  },
+  {
+    "id": 28,
+    "slug": "transicao-criptografia-pos-quantica-infraestrutura",
+    "title": "Transição para criptografia pós-quântica: inventário, modo híbrido e engenharia em produção",
+    "summary": "Proteger comunicações e dados de longo prazo exige mapear ativos criptográficos e combinar padrões clássicos e pós-quânticos sem quebrar sistemas.",
+    "category": "seguranca",
+    "categoryLabel": "Segurança",
+    "author": "CB",
+    "date": "05 dez 2026",
+    "isoDate": "2026-12-05",
+    "readTime": "6 min",
+    "image": "assets/img/transicao-criptografia-pos-quantica-infraestrutura.jpg",
+    "imageAlt": "Camadas de vidro fumê, prismas metálicos escuros e feixe óptico laranja sobre superfície preto e branco",
+    "imageCaption": "Camadas híbridas de proteção garantem continuidade criptográfica durante a transição de protocolos.",
+    "featured": false,
+    "editorialPick": true,
+    "mostReadRank": 0,
+    "isEntenda": false,
+    "sources": [
+      {
+        "name": "CERT.br / NIC.br",
+        "topic": "Segurança de infraestrutura e proteção criptográfica no Brasil",
+        "lang": "pt-BR",
+        "url": "https://www.cert.br"
+      },
+      {
+        "name": "NIST Cybersecurity",
+        "topic": "Padrões de criptografia pós-quântica",
+        "lang": "en"
+      },
+      {
+        "name": "Schneier on Security",
+        "topic": "Transição criptográfica e mitigação de coleta preventiva",
+        "lang": "en"
+      },
+      {
+        "name": "ACM Queue / CACM",
+        "topic": "Segurança aplicada e engenharia de protocolos",
+        "lang": "en"
+      }
+    ],
+    "content": "<p>A transição para a criptografia pós-quântica deixou de ser um debate restrito a laboratórios de física e segurança para se tornar uma tarefa concreta de engenharia de infraestrutura. O objetivo central é proteger dados e comunicações contra ataques que no futuro possam explorar capacidade computacional quântica relevante.</p><h2>Por que começar a transição antes da ameaça madura</h2><p>Em segurança da informação, dados confidenciais interceptados hoje podem ser armazenados para descriptografia futura caso os algoritmos atuais se tornem vulneráveis. Informações de longo prazo — como registros sensíveis, segredos industriais, propriedade intelectual e comunicações estratégicas — exigem planejamento antecipado.</p><p>Além disso, trocar algoritmos criptográficos em sistemas em produção não é uma simples atualização de versão. Envolve bibliotecas, certificados, protocolos de rede, dispositivos embarcados e compatibilidade entre serviços antigos e novos.</p><h2>Abordagem híbrida e inventário criptográfico</h2><p>Antes de alterar configurações críticas, organizações e equipes técnicas precisam mapear onde a criptografia é usada em aplicações, bancos de dados, APIs e conexões externas. Sem inventário, é fácil deixar pontos expostos ou quebrar integrações essenciais.</p><ul><li><strong>Inventário de ativos criptográficos:</strong> identificar algoritmos, tamanhos de chave e pontos de renovação de certificados.</li><li><strong>Modo híbrido de transição:</strong> combinar algoritmos clássicos consolidados com padrões pós-quantísticos durante o período de adaptação.</li><li><strong>Teste de desempenho e compatibilidade:</strong> medir impacto em latência, tamanho de payloads e interoperabilidade em redes reais.</li></ul><h2>Impacto prático para quem mantém ou usa tecnologia</h2><p>Para usuários finais e desenvolvedores, a maior parte da mudança ocorrerá nos bastidores, por meio de navegadores, sistemas operacionais, servidores e bibliotecas atualizadas. A atenção redobrada cabe a quem administra sistemas críticos, mantém códigos legados ou lida com dados que precisam permanecer sigilosos por muitos anos.</p>"
   }
 ];
