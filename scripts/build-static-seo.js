@@ -426,7 +426,7 @@ ${renderHeader('../')}
       </figure>
 
       <div class="article-body">
-        ${art.content}
+        ${art.content.replace(/href="(artigo\.html|categoria\.html|sobre\.html|contato\.html|privacidade\.html)/g, 'href="../$1')}
       </div>
 
 ${renderArticleSourcesHtml(art)}

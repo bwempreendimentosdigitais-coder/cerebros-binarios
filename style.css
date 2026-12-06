@@ -845,7 +845,8 @@ input {
   line-height: 1.4;
 }
 
-.article-body ul {
+.article-body ul,
+.article-body ol {
   margin: 0 0 1.5rem;
   padding-left: 1.4rem;
 }
