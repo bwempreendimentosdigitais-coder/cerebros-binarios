@@ -367,8 +367,8 @@
 
     if (!heroContainer) return;
 
-    // 5.1 Manchete principal
-    const hero = ARTICLES.find((a) => a.featured) || ARTICLES[0];
+    // 5.1 Manchete principal (prioriza destaque mais recente)
+    const hero = ARTICLES_BY_RECENCY.find((a) => a.featured) || ARTICLES_BY_RECENCY[0];
     if (hero) {
       heroContainer.innerHTML = `
         <article class="hero-card">
