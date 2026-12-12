@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alinhamento e Segurança Operacional em Agentes Autônomos — Cérebros Binários</title>
+  <meta name="description" content="Quando sistemas de IA ganham autonomia para encadear passos e acionar ferramentas externas, falhas deixam de ser apenas texto incorreto. Entenda como alinhamento, sandboxing e supervisão humana mantêm agentes sob controle.">
+  <!-- SEO_START -->
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cerebrosbinarios.netlify.app/artigos/alinhamento-seguranca-agentes-cognitivos.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cérebros Binários">
+  <meta property="og:title" content="Alinhamento e Segurança Operacional em Agentes Autônomos — Cérebros Binários">
+  <meta property="og:description" content="Quando sistemas de IA ganham autonomia para encadear passos e acionar ferramentas externas, falhas deixam de ser apenas texto incorreto. Entenda como alinhamento, sandboxing e supervisão humana mantêm agentes sob controle.">
+  <meta property="og:url" content="https://cerebrosbinarios.netlify.app/artigos/alinhamento-seguranca-agentes-cognitivos.html">
+  <meta property="og:image" content="https://cerebrosbinarios.netlify.app/assets/img/alinhamento-seguranca-agentes-cognitivos.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Alinhamento e Segurança Operacional em Agentes Autônomos — Cérebros Binários">
+  <meta name="twitter:description" content="Quando sistemas de IA ganham autonomia para encadear passos e acionar ferramentas externas, falhas deixam de ser apenas texto incorreto. Entenda como alinhamento, sandboxing e supervisão humana mantêm agentes sob controle.">
+  <meta name="twitter:image" content="https://cerebrosbinarios.netlify.app/assets/img/alinhamento-seguranca-agentes-cognitivos.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Alinhamento e Segurança Operacional em Agentes Autônomos","description":"Quando sistemas de IA ganham autonomia para encadear passos e acionar ferramentas externas, falhas deixam de ser apenas texto incorreto. Entenda como alinhamento, sandboxing e supervisão humana mantêm agentes sob controle.","image":["https://cerebrosbinarios.netlify.app/assets/img/alinhamento-seguranca-agentes-cognitivos.jpg"],"datePublished":"2026-12-11","author":[{"@type":"Organization","name":"CB"}],"publisher":{"@type":"Organization","name":"Cérebros Binários"}}</script>
+  <!-- SEO_END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Progresso de leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  <a class="skip-link" href="#conteudo-principal">Pular para o artigo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="../assets/img/logo-circular-laranja.jpg" alt="Cérebros Binários" width="96" height="96">
+      </a>
+
+      <nav class="main-nav" aria-label="Editorias principais">
+        <ul class="nav-list">
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ia">IA</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=futuro">Futuro</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=entenda">Entenda</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle" type="button" aria-expanded="false" aria-controls="search-drawer" aria-label="Abrir busca">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20L16.2 16.2"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+        </button>
+
+        <a class="btn btn-accent header-newsletter-btn" href="#newsletter">Newsletter</a>
+
+        <button class="icon-btn mobile-menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-drawer" id="search-drawer" hidden>
+      <div class="container">
+        <form class="search-form" role="search" onsubmit="return false;">
+          <label class="sr-only" for="search-input">Buscar artigos</label>
+          <input class="search-input" id="search-input" type="search" placeholder="Busque por IA, quântica, passkeys, NPU..." autocomplete="off">
+        </form>
+        <div class="search-results" id="search-results" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ia">IA</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=futuro">Futuro</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=entenda">Entenda</a></li>
+      </ul>
+      <a class="btn btn-accent" href="#newsletter">Assinar Newsletter</a>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <article class="container">
+      <header class="article-header">
+        <a class="tag" href="../categoria.html?c=futuro">Futuro</a>
+        <h1 class="article-title">Alinhamento e Segurança Operacional em Agentes Autônomos</h1>
+        <p class="article-deck">Quando sistemas de IA ganham autonomia para encadear passos e acionar ferramentas externas, falhas deixam de ser apenas texto incorreto. Entenda como alinhamento, sandboxing e supervisão humana mantêm agentes sob controle.</p>
+        <div class="meta-line">
+          <span>Por CB</span>
+          <span>·</span>
+          <span>11 dez 2026</span>
+          <span>·</span>
+          <span>8 min de leitura</span>
+        </div>
+      </header>
+
+      <figure class="article-cover">
+        <img src="../assets/img/alinhamento-seguranca-agentes-cognitivos.jpg" alt="Painel modular de controle técnico em metal escovado com seletores de precisão em iluminação limpa de estúdio" width="1200" height="675">
+        <figcaption class="media-caption">Autonomia útil exige fronteiras claras de permissão, isolamento de execução e pontos explícitos de aprovação humana.</figcaption>
+      </figure>
+
+      <div class="article-body">
+        <div class="article-summary-box">
+  <h3>Em Resumo</h3>
+  <ul>
+    <li><strong>Da resposta passiva à ação no mundo real:</strong> Quando um modelo deixa de apenas sugerir texto e passa a ler arquivos, chamar APIs, enviar mensagens ou alterar registros, cada erro ganha consequência operacional direta.</li>
+    <li><strong>Alinhamento e engenharia caminham juntos:</strong> Treinar modelos para seguir intenções seguras não basta; sistemas confiáveis exigem limites arquiteturais rígidos, isolamento de ambiente e privilégio mínimo.</li>
+    <li><strong>Autonomia graduada vence autonomia cega:</strong> Definir o que o agente pode fazer sozinho, o que exige confirmação humana e como interromper ou reverter ações é o que viabiliza o uso responsável em escala.</li>
+  </ul>
+</div>
+
+<p>Durante a primeira onda de adoção de modelos de linguagem, o impacto de uma falha costumava ficar contido na tela: uma resposta confusa, um resumo impreciso ou uma sugestão de código que precisava ser corrigida pelo usuário. O cenário muda de patamar quando esses modelos são integrados a <strong>agentes autônomos</strong> — sistemas capazes de decompor objetivos em etapas, manter memória de trabalho, consultar bases externas e executar chamadas reais em ferramentas, bancos de dados e APIs.</p>
+
+<p>Nessa transição, <strong>alinhamento</strong> e <strong>segurança operacional</strong> deixam de ser temas puramente teóricos ou filosóficos sobre o futuro distante e tornam-se requisitos concretos de engenharia para evitar ações indesejadas, vazamento de dados, loops de execução e decisões fora de escopo.</p>
+
+<h2>Onde nascem os riscos em sistemas agênticos</h2>
+<p>Mesmo sem qualquer intenção maliciosa, um agente autônomo combina componentes probabilísticos (o modelo de raciocínio) com efeitos determinísticos no ambiente externo (gravar dados, disparar e-mails, mover arquivos ou executar comandos). Essa combinação cria quatro vetores típicos de falha operacional:</p>
+
+<ul>
+  <li><strong>Ambiguidade de objetivo e especificação incompleta:</strong> ao receber uma instrução ampla como "limpe registros duplicados" ou "responda pendências urgentes", o agente pode interpretar critérios de forma mais agressiva do que o esperado se não houver regras explícitas.</li>
+  <li><strong>Injeção indireta de instruções (<em>indirect prompt injection</em>):</strong> quando o agente lê documentos, páginas web, e-mails ou tickets externos que contêm instruções ocultas ou maliciosas, ele pode confundir dados externos com comandos legítimos do operador.</li>
+  <li><strong>Acúmulo de erros em cadeias longas:</strong> em fluxos com dez ou quinze passos encadeados, uma interpretação ligeiramente errada na etapa dois pode contaminar todas as decisões seguintes até produzir uma ação final incorreta.</li>
+  <li><strong>Permissões excessivas nas integrações:</strong> conectar um agente a contas com acesso total de leitura e escrita amplia drasticamente o raio de impacto caso ocorra um erro de lógica ou manipulação de entrada.</li>
+</ul>
+
+<blockquote>Autonomia sem fronteiras técnicas transforma qualquer ambiguidade de linguagem em risco operacional; maturidade em agentes significa desenhar sistemas que continuam seguros mesmo quando o modelo erra.</blockquote>
+
+<h2>Camadas de alinhamento e contenção arquitetural</h2>
+<p>Para operar agentes autônomos com previsibilidade, equipes de engenharia combinam técnicas de alinhamento no nível do modelo com barreiras determinísticas na infraestrutura ao redor dele:</p>
+
+<ul>
+  <li><strong>Privilégio mínimo e escopos granulares:</strong> cada ferramenta conectada ao agente recebe apenas as permissões estritamente necessárias para a tarefa (por exemplo, leitura restrita a uma pasta específica em vez de acesso irrestrito ao sistema), seguindo os mesmos fundamentos de <a href="../artigo.html?id=38">Arquitetura Zero Trust na Prática</a>.</li>
+  <li><strong>Isolamento de execução (<em>sandboxing</em>):</strong> códigos, scripts ou navegações automatizadas rodam em ambientes isolados e efêmeros, sem acesso direto à rede interna sensível ou a credenciais permanentes.</li>
+  <li><strong>Separação entre dados não confiáveis e controle:</strong> conteúdos vindos de fontes externas são tratados como dados delimitados e validados antes de influenciarem chamadas críticas de ferramentas.</li>
+  <li><strong>Humano no circuito (<em>human-in-the-loop</em>) para ações irreversíveis:</strong> operações de leitura e rascunho podem rodar com fluidez, mas ações com impacto financeiro, externo ou destrutivo exigem confirmação explícita antes da execução.</li>
+</ul>
+
+<h2>Comparativo: níveis de autonomia e controles recomendados</h2>
+<p>Nem todo fluxo precisa do mesmo grau de liberdade. Ajustar o nível de autonomia ao risco da operação evita tanto travamentos desnecessários quanto exposição indevida:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nível de Operação</th>
+      <th>O Que o Agente Faz</th>
+      <th>Risco Operacional</th>
+      <th>Controle Obrigatório</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Nível 1 — Copiloto / Sugestão</strong></td>
+      <td>Analisa contexto, redige rascunhos e propõe próximos passos</td>
+      <td>Baixo (sem efeito colateral direto)</td>
+      <td>Revisão humana antes de aplicar qualquer mudança</td>
+    </tr>
+    <tr>
+      <td><strong>Nível 2 — Execução Somente Leitura</strong></td>
+      <td>Consulta APIs, busca documentos e consolida diagnósticos</td>
+      <td>Baixo a moderado (exposição de dados se mal escopado)</td>
+      <td>Escopos de leitura restritos e mascaramento de dados sensíveis</td>
+    </tr>
+    <tr>
+      <td><strong>Nível 3 — Ações Reversíveis Supervisionadas</strong></td>
+      <td>Cria rascunhos, atualiza registros internos ou organiza filas</td>
+      <td>Moderado (alteração de estado interno)</td>
+      <td>Logs auditáveis, limites de taxa, trilhas de rollback e alertas</td>
+    </tr>
+    <tr>
+      <td><strong>Nível 4 — Ações Externas ou Críticas</strong></td>
+      <td>Envia comunicações externas, altera produção ou movimenta recursos</td>
+      <td>Alto (impacto direto e difícil reversão)</td>
+      <td>Aprovação humana explícita (<em>checkpoint</em>) e validação determinística</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Na Prática: 5 regras para implantar agentes com segurança</h2>
+<p>Antes de colocar um fluxo agêntico em operação contínua — seja em atendimento, desenvolvimento, análise documental ou automação interna — vale aplicar cinco salvaguardas objetivas:</p>
+
+<ol>
+  <li><strong>Defina orçamentos rígidos de passos, tempo e custo:</strong> estabeleça limite máximo de iterações, timeout por ferramenta e teto de consumo para impedir loops infinitos ou gastos inesperados.</li>
+  <li><strong>Separe planejamento de execução crítica:</strong> deixe o modelo planejar e preparar os parâmetros estruturados, mas valide esses parâmetros com regras determinísticas de código (schemas, listas permitidas e limites numéricos) antes de disparar a ação.</li>
+  <li><strong>Mantenha trilha completa de auditoria (<em>observability</em>):</strong> registre cada entrada, trecho recuperado, chamada de ferramenta, resposta recebida e decisão tomada para permitir diagnóstico rápido se algo sair do esperado — tema aprofundado em <a href="../artigo.html?id=30">Agentes de IA Autônomos: Arquitetura, Governança e Confiabilidade em Produção</a>.</li>
+  <li><strong>Ancore consultas factuais em bases verificadas:</strong> reduza improvisos combinando o agente com mecanismos de recuperação estruturada, conforme explicamos em <a href="../artigo.html?id=35">Entenda o que é RAG (Geração Aumentada por Recuperação)</a>.</li>
+  <li><strong>Garanta botão de parada e reversão rápida:</strong> toda automação autônoma precisa de mecanismo simples para pausar execuções, revogar tokens de integração e desfazer alterações recentes.</li>
+</ol>
+
+<h2>Limites da evidência e desafios abertos</h2>
+<p>Mesmo com avanços consistentes em alinhamento pós-treinamento e avaliações de segurança, nenhum modelo atual é imune a falhas de raciocínio sob contextos adversariais ou instruções ambíguas. Benchmarks controlados ajudam a comparar comportamentos, mas não cobrem todas as combinações imprevistas que surgem quando um agente interage com sistemas reais em produção.</p>
+
+<p>Por isso, a recomendação técnica consolidada entre pesquisadores e engenheiros de sistemas é tratar o alinhamento do modelo como uma camada importante, mas nunca como a única linha de defesa: a segurança real vem da arquitetura ao redor do modelo.</p>
+
+<h2>Perguntas Frequentes (Mini-FAQ)</h2>
+<h3>Alinhamento de IA é apenas impedir respostas ofensivas?</h3>
+<p>Não. Em sistemas modernos e especialmente em agentes autônomos, alinhamento envolve garantir que o sistema compreenda e respeite a intenção real do operador, siga restrições operacionais, não invente fatos e não execute efeitos colaterais indesejados.</p>
+
+<h3>Por que agentes precisam de regras determinísticas fora do modelo?</h3>
+<p>Porque modelos de linguagem operam por probabilidade e contexto, enquanto permissões de acesso, limites financeiros, validação de formato e bloqueios de segurança exigem garantias rígidas e previsíveis aplicadas pelo código da plataforma.</p>
+
+<h3>É seguro dar acesso de escrita em bancos ou e-mails para um agente?</h3>
+<p>Somente com escopo bem delimitado, isolamento de ambiente, validação dos parâmetros e, para ações de maior impacto ou comunicação externa, aprovação humana explícita antes do disparo final.</p>
+
+<h3>Como começar a usar agentes sem assumir riscos altos logo no início?</h3>
+<p>Comece nos níveis 1 e 2 (triagem, consulta, síntese e preparação de rascunhos revisados por humanos), meça taxa de acerto e falhas em casos reais e só amplie a autonomia gradualmente onde houver controles auditáveis.</p>
+      </div>
+
+      <aside class="article-sources" aria-labelledby="titulo-fontes">
+        <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
+        <p class="article-sources-lead">Conteúdo original produzido pelo portal <strong>Cérebros Binários (CB)</strong> a partir das seguintes referências técnicas e científicas:</p>
+        <ul class="article-sources-list">
+          <li><strong>Stanford HAI — Pesquisa sobre Alinhamento, Governança e Sistemas Agênticos</strong> (referência internacional) —  (<a class="animated-link" href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>NIST — Inteligência Artificial, Gestão de Riscos e Confiabilidade</strong> (referência internacional) —  (<a class="animated-link" href="https://www.nist.gov/artificial-intelligence" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>MIT Technology Review — Cobertura sobre Agentes de IA, Segurança e Sociedade</strong> (referência internacional) —  (<a class="animated-link" href="https://www.technologyreview.com/topic/artificial-intelligence/" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>ACM Queue — Confiabilidade de Sistemas Distribuídos e Arquitetura de Software</strong> (referência internacional) —  (<a class="animated-link" href="https://queue.acm.org/" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>Schneier on Security — Segurança Operacional, Controle e Defesa de Sistemas</strong> (referência internacional) —  (<a class="animated-link" href="https://www.schneier.com/" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+        </ul>
+      </aside>
+
+      <div class="share-bar" aria-label="Compartilhar artigo">
+        <span class="share-label">Compartilhar:</span>
+        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+        <a class="btn btn-outline" href="https://wa.me/?text=Alinhamento%20e%20Seguran%C3%A7a%20Operacional%20em%20Agentes%20Aut%C3%B4nomos%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Falinhamento-seguranca-agentes-cognitivos.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Alinhamento%20e%20Seguran%C3%A7a%20Operacional%20em%20Agentes%20Aut%C3%B4nomos&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Falinhamento-seguranca-agentes-cognitivos.html" target="_blank" rel="noopener noreferrer">X</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Falinhamento-seguranca-agentes-cognitivos.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+      </div>
+    </article>
+
+    <section class="section" aria-labelledby="titulo-leia-tambem">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="titulo-leia-tambem">Leia também</h2>
+          <a class="section-link animated-link" href="../categoria.html?c=futuro">Mais em Futuro</a>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <a href="../artigo.html?id=17" class="card-media" aria-label="Energia para IA: como data centers estão redesenhando redes elétricas e apostando em calor reaproveitado">
+              <img src="../assets/img/energia-para-ia-data-centers.jpg" alt="Torres de transmissão elétrica recortadas contra céu limpo ao entardecer" loading="lazy" width="600" height="375">
+              <span class="tag">Futuro</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=17">Energia para IA: como data centers estão redesenhando redes elétricas e apostando em calor reaproveitado</a>
+              </h3>
+              <p class="card-excerpt">O apetite energético da computação acelerada impulsiona contratos de energia limpa, armazenamento em baterias e aquecimento urbano.</p>
+              <div class="card-meta">23 nov 2026 · 6 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=18" class="card-media" aria-label="O que é uma NPU? O guia direto para entender o terceiro cérebro do seu computador">
+              <img src="../assets/img/o-que-e-uma-npu.jpg" alt="Detalhe macro de placa minimalista escura com iluminação geométrica" loading="lazy" width="600" height="375">
+              <span class="tag">Futuro</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=18">O que é uma NPU? O guia direto para entender o terceiro cérebro do seu computador</a>
+              </h3>
+              <p class="card-excerpt">Saiba o que diferencia CPU, GPU e Unidade de Processamento Neural na prática e quando isso faz diferença na compra de um aparelho.</p>
+              <div class="card-meta">16 nov 2026 · 4 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=19" class="card-media" aria-label="Cidades com gêmeos digitais: simulações em tempo real ajudam a prever enchentes e ajustar semáforos">
+              <img src="../assets/img/cidades-gemeos-digitais.jpg" alt="Vista aérea geométrica de cruzamento urbano moderno em alto contraste" loading="lazy" width="600" height="375">
+              <span class="tag">Futuro</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=19">Cidades com gêmeos digitais: simulações em tempo real ajudam a prever enchentes e ajustar semáforos</a>
+              </h3>
+              <p class="card-excerpt">Prefeituras combinam sensores climáticos, mapas 3D e modelos preditivos para testar políticas urbanas antes de obras caras.</p>
+              <div class="card-meta">10 nov 2026 · 6 min</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter-section" id="newsletter" aria-labelledby="titulo-newsletter">
+      <div class="container newsletter-box">
+        <div>
+          <span class="tag">Edição Semanal</span>
+          <h2 class="newsletter-title" id="titulo-newsletter">Tecnologia sem ruído direto na sua caixa de entrada.</h2>
+          <p class="newsletter-desc">Toda terça-feira, uma curadoria direta sobre inteligência artificial, ciência aplicada e cultura digital. Zero spam.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="newsletter">
+          <input type="hidden" name="destino" value="bwempreendimentosdigitais@gmail.com">
+          <p class="sr-only"><label>Não preencha: <input name="bot-field"></label></p>
+          <label class="sr-only" for="newsletter-email">Seu melhor e-mail</label>
+          <div class="newsletter-input-row">
+            <input class="newsletter-input" id="newsletter-email" name="email" type="email" placeholder="voce@exemplo.com.br" required>
+            <button class="btn btn-accent" type="submit">Assinar grátis</button>
+          </div>
+          <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="../assets/img/logo-circular-laranja.jpg" alt="Cérebros Binários" width="96" height="96">
+      </a>
+          <p style="color: #BDBDBD; max-width: 34ch; margin-top: 1rem;">
+            Radar contínuo de inteligência artificial, ciência aplicada e tecnologia para mentes que acompanham o futuro em tempo real.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Editorias</h3>
+          <ul class="footer-links">
+            <li><a href="../categoria.html?c=ia">IA</a></li>
+            <li><a href="../categoria.html?c=ciencia">Ciência</a></li>
+            <li><a href="../categoria.html?c=gadgets">Gadgets</a></li>
+            <li><a href="../categoria.html?c=seguranca">Segurança</a></li>
+            <li><a href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+            <li><a href="../categoria.html?c=futuro">Futuro</a></li>
+            <li><a href="../categoria.html?c=entenda">Entenda</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Redes Sociais</h3>
+          <ul class="footer-links">
+            <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Institucional</h3>
+          <ul class="footer-links">
+            <li><a href="../sobre.html">Sobre o portal</a></li>
+            <li><a href="../contato.html">Contato</a></li>
+            <li><a href="../privacidade.html">Política de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Cérebros Binários. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../articles.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>
