@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Padrões Pós-Quânticos do NIST: Guia de Migração Criptográfica — Cérebros Binários</title>
+  <meta name="description" content="Algoritmos criptográficos clássicos como RSA e curvas elípticas enfrentam o horizonte da computação quântica. Entenda os padrões pós-quânticos do NIST e como planejar uma migração segura sem quebrar sistemas em produção.">
+  <!-- SEO_START -->
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cerebrosbinarios.netlify.app/artigos/nist-padroes-criptografia-pos-quantica.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cérebros Binários">
+  <meta property="og:title" content="Padrões Pós-Quânticos do NIST: Guia de Migração Criptográfica — Cérebros Binários">
+  <meta property="og:description" content="Algoritmos criptográficos clássicos como RSA e curvas elípticas enfrentam o horizonte da computação quântica. Entenda os padrões pós-quânticos do NIST e como planejar uma migração segura sem quebrar sistemas em produção.">
+  <meta property="og:url" content="https://cerebrosbinarios.netlify.app/artigos/nist-padroes-criptografia-pos-quantica.html">
+  <meta property="og:image" content="https://cerebrosbinarios.netlify.app/assets/img/nist-padroes-criptografia-pos-quantica.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Padrões Pós-Quânticos do NIST: Guia de Migração Criptográfica — Cérebros Binários">
+  <meta name="twitter:description" content="Algoritmos criptográficos clássicos como RSA e curvas elípticas enfrentam o horizonte da computação quântica. Entenda os padrões pós-quânticos do NIST e como planejar uma migração segura sem quebrar sistemas em produção.">
+  <meta name="twitter:image" content="https://cerebrosbinarios.netlify.app/assets/img/nist-padroes-criptografia-pos-quantica.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Padrões Pós-Quânticos do NIST: Guia de Migração Criptográfica","description":"Algoritmos criptográficos clássicos como RSA e curvas elípticas enfrentam o horizonte da computação quântica. Entenda os padrões pós-quânticos do NIST e como planejar uma migração segura sem quebrar sistemas em produção.","image":["https://cerebrosbinarios.netlify.app/assets/img/nist-padroes-criptografia-pos-quantica.jpg"],"datePublished":"2026-12-11","author":[{"@type":"Organization","name":"CB"}],"publisher":{"@type":"Organization","name":"Cérebros Binários"}}</script>
+  <!-- SEO_END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Progresso de leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  <a class="skip-link" href="#conteudo-principal">Pular para o artigo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="../assets/img/logo-circular-laranja.jpg" alt="Cérebros Binários" width="96" height="96">
+      </a>
+
+      <nav class="main-nav" aria-label="Editorias principais">
+        <ul class="nav-list">
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ia">IA</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=futuro">Futuro</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=entenda">Entenda</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle" type="button" aria-expanded="false" aria-controls="search-drawer" aria-label="Abrir busca">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20L16.2 16.2"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+        </button>
+
+        <a class="btn btn-accent header-newsletter-btn" href="#newsletter">Newsletter</a>
+
+        <button class="icon-btn mobile-menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-drawer" id="search-drawer" hidden>
+      <div class="container">
+        <form class="search-form" role="search" onsubmit="return false;">
+          <label class="sr-only" for="search-input">Buscar artigos</label>
+          <input class="search-input" id="search-input" type="search" placeholder="Busque por IA, quântica, passkeys, NPU..." autocomplete="off">
+        </form>
+        <div class="search-results" id="search-results" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ia">IA</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=futuro">Futuro</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=entenda">Entenda</a></li>
+      </ul>
+      <a class="btn btn-accent" href="#newsletter">Assinar Newsletter</a>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <article class="container">
+      <header class="article-header">
+        <a class="tag" href="../categoria.html?c=seguranca">Segurança</a>
+        <h1 class="article-title">Padrões Pós-Quânticos do NIST: Guia de Migração Criptográfica</h1>
+        <p class="article-deck">Algoritmos criptográficos clássicos como RSA e curvas elípticas enfrentam o horizonte da computação quântica. Entenda os padrões pós-quânticos do NIST e como planejar uma migração segura sem quebrar sistemas em produção.</p>
+        <div class="meta-line">
+          <span>Por CB</span>
+          <span>·</span>
+          <span>11 dez 2026</span>
+          <span>·</span>
+          <span>8 min de leitura</span>
+        </div>
+      </header>
+
+      <figure class="article-cover">
+        <img src="../assets/img/nist-padroes-criptografia-pos-quantica.jpg" alt="Módulo de hardware criptográfico em metal fosco com geometria limpa em iluminação de laboratório" width="1200" height="675">
+        <figcaption class="media-caption">A criptografia pós-quântica (PQC) prepara protocolos de troca de chaves e assinaturas digitais para cenários de longo prazo.</figcaption>
+      </figure>
+
+      <div class="article-body">
+        <div class="article-summary-box">
+  <h3>Em Resumo</h3>
+  <ul>
+    <li><strong>Por que migrar antes do prazo:</strong> Criptografia de chave pública baseada em fatoração inteira e logaritmo discreto será vulnerável a computadores quânticos tolerantes a falhas em escala suficiente, e dados sensíveis interceptados hoje podem ser armazenados para decifragem futura ("colher agora, decifrar depois").</li>
+    <li><strong>Famílias de algoritmos padronizados:</strong> O ecossistema de criptografia pós-quântica (PQC) do NIST consolida esquemas de encapsulamento de chave (como ML-KEM / FIPS 203) e assinaturas digitais (como ML-DSA / FIPS 204 e SLH-DSA / FIPS 205) baseados em problemas matemáticos distintos dos atuais.</li>
+    <li><strong>Criptografia híbrida é a ponte mais segura:</strong> Combinar algoritmos clássicos consolidados com algoritmos pós-quânticos durante a transição reduz riscos de imaturidade de implementação sem abrir mão da proteção de longo prazo.</li>
+  </ul>
+</div>
+
+<p>Grande parte da confiança que sustenta a internet moderna — conexões HTTPS/TLS, certificados digitais, assinaturas de software, VPNs, autenticação de serviços e trocas seguras de chaves — depende de problemas matemáticos considerados difíceis para computadores clássicos, como a fatoração de números primos grandes (RSA) e o logaritmo discreto em curvas elípticas (ECC).</p>
+
+<p>Embora computadores quânticos tolerantes a falhas com capacidade suficiente para quebrar esses esquemas de chave pública ainda exijam avanços significativos de engenharia e escala física — tema que exploramos em <a href="../artigo.html?id=33">Computação Quântica com Correção de Erros</a> —, o planejamento de transição já começou. Em segurança da informação, esperar uma ameaça se tornar imediata antes de inventariar e atualizar dependências criptográficas costuma levar a migrações apressadas e falhas operacionais.</p>
+
+<h2>O risco "colher agora, decifrar depois" e o ciclo de vida dos dados</h2>
+<p>Um dos motivos centrais para iniciar a preparação agora é o chamado ataque de <strong>"colher agora, decifrar depois" (<em>harvest now, decrypt later</em>)</strong>. Adversários podem capturar e armazenar tráfego cifrado ou arquivos sensíveis hoje, apostando que no futuro terão capacidade computacional para quebrar a chave de troca ou de assinatura e ler informações que precisam permanecer sigilosas por muitos anos (como segredos industriais, registros governamentais, dados sensíveis ou propriedade intelectual).</p>
+
+<p>Mesmo quando um dado não tem validade de décadas, atualizar sistemas distribuídos, bibliotecas, firmwares de dispositivos e cadeias de certificados leva tempo. Em ambientes corporativos e de infraestrutura crítica, a criptografia raramente está concentrada em um único lugar: ela aparece em balanceadores de carga, APIs, bancos de dados, backups, tokens, contêineres e integrações com terceiros.</p>
+
+<blockquote>Migração criptográfica bem-sucedida não acontece de uma semana para outra: começa com visibilidade do inventário, passa por testes híbridos e exige agilidade criptográfica para trocar algoritmos sem reescrever o sistema inteiro.</blockquote>
+
+<h2>Como funcionam os padrões pós-quânticos do NIST</h2>
+<p>A <strong>criptografia pós-quântica (PQC — <em>Post-Quantum Cryptography</em>)</strong> desenvolve algoritmos criptográficos projetados para rodar em computadores clássicos atuais, mas baseados em famílias matemáticas que resistem melhor a ataques quânticos conhecidos (como o algoritmo de Shor).</p>
+
+<ul>
+  <li><strong>Encapsulamento de chave (KEM — ex.: ML-KEM / FIPS 203):</strong> focado no estabelecimento seguro de chaves simétricas compartilhadas (como em sessões TLS), substituindo funções de troca de chaves baseadas em RSA ou Diffie-Hellman/ECDH por estruturas baseadas em reticulados modulares (<em>module lattices</em>).</li>
+  <li><strong>Assinaturas digitais de propósito geral (ex.: ML-DSA / FIPS 204):</strong> voltadas à autenticação de identidade, documentos, pacotes e atualizações de código, também fundamentadas em reticulados modulares com foco em desempenho e tamanho de chaves/assinaturas.</li>
+  <li><strong>Assinaturas baseadas em funções hash (ex.: SLH-DSA / FIPS 205):</strong> oferecem uma alternativa conservadora apoiada em premissas de funções hash bem estudadas, útil como opção de diversificação matemática quando o perfil de latência e tamanho de assinatura for compatível com a aplicação.</li>
+</ul>
+
+<h2>Comparativo: criptografia clássica vs. padrões pós-quânticos</h2>
+<p>A migração para PQC não é um simples "troca-troca" invisível em todos os protocolos. Chaves públicas, textos cifrados de encapsulamento e assinaturas podem ter tamanhos diferentes e impor ajustes em buffers de rede, cabeçalhos, HSMs e timeouts:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Aspecto Técnico</th>
+      <th>Criptografia Clássica (RSA / ECC)</th>
+      <th>Criptografia Pós-Quântica (PQC)</th>
+      <th>Efeito na Engenharia</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Base Matemática</strong></td>
+      <td>Fatoração inteira e logaritmo discreto / curvas elípticas</td>
+      <td>Reticulados (lattices), funções hash e outras famílias resistentes a ataques quânticos</td>
+      <td>Exige revisão de bibliotecas, testes de compatibilidade e validação</td>
+    </tr>
+    <tr>
+      <td><strong>Tamanho de Chaves e Assinaturas</strong></td>
+      <td>Compactas (especialmente em curvas elípticas)</td>
+      <td>Frequentemente maiores conforme algoritmo e nível de segurança</td>
+      <td>Pode exigir atenção a MTU/fragmentação, armazenamento e serialização</td>
+    </tr>
+    <tr>
+      <td><strong>Transição Recomendada</strong></td>
+      <td>Em uso amplo hoje, mas com horizonte de risco quântico</td>
+      <td>Adoção gradual e frequentemente em modo híbrido com algoritmos clássicos</td>
+      <td>Evita ponto único de falha durante a maturação das implementações</td>
+    </tr>
+    <tr>
+      <td><strong>Criptografia Simétrica (ex.: AES)</strong></td>
+      <td>Chaves maiores (ex.: AES-256) aumentam margem contra busca quântica (Grover)</td>
+      <td>Continua essencial para cifragem de dados em repouso e em trânsito</td>
+      <td>Priorizar chaves robustas e gestão madura de chaves</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Na Prática: plano de migração em 5 etapas</h2>
+<p>Para conduzir a transição com método e sem interromper serviços essenciais, equipes técnicas podem estruturar o trabalho em cinco frentes progressivas:</p>
+
+<ol>
+  <li><strong>Construa o inventário criptográfico completo:</strong> mapeie onde a criptografia é usada em aplicações, APIs, gateways, bancos de dados, certificados, VPNs e dependências de terceiros — incluindo o inventário de APIs e identidades tratado em <a href="../artigo.html?id=38">Arquitetura Zero Trust na Prática</a>.</li>
+  <li><strong>Classifique ativos por sensibilidade e longevidade do sigilo:</strong> priorize dados que precisam permanecer confidenciais por muitos anos e sistemas de alta exposição externa ou difícil atualização em campo.</li>
+  <li><strong>Promova agilidade criptográfica (<em>crypto-agility</em>):</strong> abstraia a escolha de algoritmos em configurações e camadas de segurança em vez de chumbá-los no código rígido, facilitando trocas futuras sem grandes refatorações.</li>
+  <li><strong>Teste modos híbridos em ambientes controlados:</strong> valide o comportamento de TLS, certificados, tokens e latência com combinação de algoritmos clássicos e pós-quânticos antes de expandir para produção.</li>
+  <li><strong>Acompanhe fornecedores e atualizações de pilha:</strong> verifique o suporte a PQC em sistemas operacionais, runtimes, servidores web, bibliotecas criptográficas e provedores de nuvem ou HSM.</li>
+</ol>
+
+<h2>Limites da evidência e cuidados de implementação</h2>
+<p>Embora os padrões pós-quânticos representem um avanço sólido e necessário, a transição traz desafios reais que não devem ser subestimados. Implementar criptografia é notoriamente sensível a detalhes: erros de implementação, vazamento de canal lateral (<em>side-channel</em>), geração fraca de aleatoriedade ou configurações inadequadas de certificados podem criar vulnerabilidades práticas muito antes de qualquer ameaça quântica existir.</p>
+
+<p>Além disso, os cronogramas de amadurecimento de computadores quânticos criptograficamente relevantes ainda comportam incertezas científicas e de engenharia. Por isso, o equilíbrio técnico recomendado é evitar o pânico desordenado e também evitar a inércia: trabalhar com prioridades claras, testes reais e margem de tempo suficiente para migrar com calma e segurança.</p>
+
+<h2>Perguntas Frequentes (Mini-FAQ)</h2>
+<h3>A criptografia pós-quântica já está disponível hoje?</h3>
+<p>Sim. Os padrões do NIST já existem e diversas bibliotecas, navegadores, servidores e serviços vêm adicionando suporte e testes híbridos de forma gradual. A adoção completa em todo o ecossistema, porém, acontece em ondas ao longo dos próximos anos.</p>
+
+<h3>Preciso migrar tudo imediatamente, inclusive sistemas simples?</h3>
+<p>Não necessariamente tudo no mesmo dia. A prioridade costuma recair sobre dados de longa retenção sigilosa, sistemas críticos de autenticação/assinatura e infraestruturas com ciclo de atualização lento, seguindo uma ordem baseada em risco e esforço técnico.</p>
+
+<h3>O que é criptografia híbrida na transição pós-quântica?</h3>
+<p>É a combinação de um algoritmo clássico conhecido com um algoritmo pós-quântico no mesmo processo de troca de chaves ou assinatura. Assim, a segurança se beneficia da proteção pós-quântica sem perder a maturidade e a interoperabilidade do mecanismo clássico durante o período de transição.</p>
+
+<h3>Senhas e criptografia simétrica também precisam ser trocadas por PQC?</h3>
+<p>Senhas devem continuar protegidas por funções de derivação/hash modernas e resistentes (como Argon2 ou bcrypt, nunca hashes rápidos simples) e autenticadores fortes como passkeys. Já na criptografia simétrica (como AES), o aumento de tamanho de chave (ex.: 256 bits) é a resposta clássica padrão frente a ganhos algorítmicos quânticos.</p>
+      </div>
+
+      <aside class="article-sources" aria-labelledby="titulo-fontes">
+        <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
+        <p class="article-sources-lead">Conteúdo original produzido pelo portal <strong>Cérebros Binários (CB)</strong> a partir das seguintes referências técnicas e científicas:</p>
+        <ul class="article-sources-list">
+          <li><strong>NIST — Post-Quantum Cryptography Project (CSRC)</strong> (referência internacional) —  (<a class="animated-link" href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>Schneier on Security — Criptografia, Transição Pós-Quântica e Segurança Aplicada</strong> (referência internacional) —  (<a class="animated-link" href="https://www.schneier.com/" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>ACM Queue — Engenharia de Sistemas, Protocolos e Segurança</strong> (referência internacional) —  (<a class="animated-link" href="https://queue.acm.org/" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>Ars Technica — Cobertura de Cibersegurança e Padrões Criptográficos</strong> (referência internacional) —  (<a class="animated-link" href="https://arstechnica.com/security/" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>MIT Technology Review — Tecnologia, Segurança Digital e Computação</strong> (referência internacional) —  (<a class="animated-link" href="https://www.technologyreview.com/" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+        </ul>
+      </aside>
+
+      <div class="share-bar" aria-label="Compartilhar artigo">
+        <span class="share-label">Compartilhar:</span>
+        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+        <a class="btn btn-outline" href="https://wa.me/?text=Padr%C3%B5es%20P%C3%B3s-Qu%C3%A2nticos%20do%20NIST%3A%20Guia%20de%20Migra%C3%A7%C3%A3o%20Criptogr%C3%A1fica%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fnist-padroes-criptografia-pos-quantica.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Padr%C3%B5es%20P%C3%B3s-Qu%C3%A2nticos%20do%20NIST%3A%20Guia%20de%20Migra%C3%A7%C3%A3o%20Criptogr%C3%A1fica&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fnist-padroes-criptografia-pos-quantica.html" target="_blank" rel="noopener noreferrer">X</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fnist-padroes-criptografia-pos-quantica.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+      </div>
+    </article>
+
+    <section class="section" aria-labelledby="titulo-leia-tambem">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="titulo-leia-tambem">Leia também</h2>
+          <a class="section-link animated-link" href="../categoria.html?c=seguranca">Mais em Segurança</a>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <a href="../artigo.html?id=11" class="card-media" aria-label="Criptografia pós-quântica deixa de ser teoria e entra na lista obrigatória de bancos e governos">
+              <img src="../assets/img/criptografia-pos-quantica.jpg" alt="Grade geométrica metálica em alto contraste preto e branco" loading="lazy" width="600" height="375">
+              <span class="tag">Segurança</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=11">Criptografia pós-quântica deixa de ser teoria e entra na lista obrigatória de bancos e governos</a>
+              </h3>
+              <p class="card-excerpt">Novos padrões matemáticos substituem algoritmos clássicos antes que computadores quânticos consigam quebrar chaves atuais.</p>
+              <div class="card-meta">26 nov 2026 · 7 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=12" class="card-media" aria-label="Phishing hiperpersonalizado com IA exige que empresas troquem senhas por passkeys de vez">
+              <img src="../assets/img/phishing-ia-e-passkeys.jpg" alt="Chave metálica minimalista sobre superfície escura fosca" loading="lazy" width="600" height="375">
+              <span class="tag">Segurança</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=12">Phishing hiperpersonalizado com IA exige que empresas troquem senhas por passkeys de vez</a>
+              </h3>
+              <p class="card-excerpt">E-mails fraudulentos sem erros de português e clonagem de voz tornam defesas baseadas apenas em atenção humana insuficientes.</p>
+              <div class="card-meta">19 nov 2026 · 6 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=13" class="card-media" aria-label="Auditorias automatizadas de código encontram falhas antigas, mas criam nova corrida armamentista">
+              <img src="../assets/img/auditorias-automatizadas-codigo.jpg" alt="Tela escura com linhas limpas de código-fonte em monitor" loading="lazy" width="600" height="375">
+              <span class="tag">Segurança</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=13">Auditorias automatizadas de código encontram falhas antigas, mas criam nova corrida armamentista</a>
+              </h3>
+              <p class="card-excerpt">Ferramentas capazes de vasculhar repositórios inteiros ajudam defensores a corrigir bugs, mas também aceleram descoberta de exploits.</p>
+              <div class="card-meta">14 nov 2026 · 5 min</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter-section" id="newsletter" aria-labelledby="titulo-newsletter">
+      <div class="container newsletter-box">
+        <div>
+          <span class="tag">Edição Semanal</span>
+          <h2 class="newsletter-title" id="titulo-newsletter">Tecnologia sem ruído direto na sua caixa de entrada.</h2>
+          <p class="newsletter-desc">Toda terça-feira, uma curadoria direta sobre inteligência artificial, ciência aplicada e cultura digital. Zero spam.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="newsletter">
+          <input type="hidden" name="destino" value="bwempreendimentosdigitais@gmail.com">
+          <p class="sr-only"><label>Não preencha: <input name="bot-field"></label></p>
+          <label class="sr-only" for="newsletter-email">Seu melhor e-mail</label>
+          <div class="newsletter-input-row">
+            <input class="newsletter-input" id="newsletter-email" name="email" type="email" placeholder="voce@exemplo.com.br" required>
+            <button class="btn btn-accent" type="submit">Assinar grátis</button>
+          </div>
+          <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="../assets/img/logo-circular-laranja.jpg" alt="Cérebros Binários" width="96" height="96">
+      </a>
+          <p style="color: #BDBDBD; max-width: 34ch; margin-top: 1rem;">
+            Radar contínuo de inteligência artificial, ciência aplicada e tecnologia para mentes que acompanham o futuro em tempo real.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Editorias</h3>
+          <ul class="footer-links">
+            <li><a href="../categoria.html?c=ia">IA</a></li>
+            <li><a href="../categoria.html?c=ciencia">Ciência</a></li>
+            <li><a href="../categoria.html?c=gadgets">Gadgets</a></li>
+            <li><a href="../categoria.html?c=seguranca">Segurança</a></li>
+            <li><a href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+            <li><a href="../categoria.html?c=futuro">Futuro</a></li>
+            <li><a href="../categoria.html?c=entenda">Entenda</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Redes Sociais</h3>
+          <ul class="footer-links">
+            <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Institucional</h3>
+          <ul class="footer-links">
+            <li><a href="../sobre.html">Sobre o portal</a></li>
+            <li><a href="../contato.html">Contato</a></li>
+            <li><a href="../privacidade.html">Política de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Cérebros Binários. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../articles.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>
