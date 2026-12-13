@@ -116,6 +116,10 @@ input {
   border: 0;
 }
 
+.honeypot-field {
+  display: none !important;
+}
+
 .skip-link {
   position: absolute;
   top: -100%;
