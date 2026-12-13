@@ -429,13 +429,15 @@
           <article class="hero-card hero-col-center">
             <div>
               <a class="hero-media" href="artigo.html?id=${hero.id}" aria-label="${escapeHtml(hero.title)}">
-                <span class="tag media-tag">${escapeHtml(hero.categoryLabel)}</span>
                 <img src="${escapeHtml(hero.image)}" alt="${escapeHtml(hero.imageAlt)}" width="1200" height="675">
               </a>
               <p class="media-caption">${escapeHtml(hero.imageCaption)}</p>
             </div>
             <div>
-              <span class="tag">Manchete</span>
+              <div class="hero-kicker">
+                <span class="tag">Manchete</span>
+                <span class="hero-category-label">${escapeHtml(hero.categoryLabel)}</span>
+              </div>
               <h1 class="hero-title">
                 <a class="animated-link" href="artigo.html?id=${hero.id}">${escapeHtml(hero.title)}</a>
               </h1>

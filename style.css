@@ -614,6 +614,26 @@ input {
   z-index: 2;
 }
 
+.hero-media .media-tag {
+  display: none;
+}
+
+.hero-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hero-category-label {
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
 .media-caption {
   margin-top: 0.5rem;
   font-size: 0.8rem;
