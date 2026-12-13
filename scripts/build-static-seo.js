@@ -161,6 +161,7 @@ function syncArticlesJs(data) {
 function buildSeoHeadBlock({ title, description, canonicalUrl, imageUrl, type = 'website', siteName, robots = 'index, follow', jsonLd = null }) {
   const lines = [
     '  <!-- SEO_START -->',
+    '  <meta name="google-site-verification" content="E3MhPeAOnoSvMvtfs7tzJWgLgCm9q9fCzk8M3m51i50" />',
     `  <meta name="robots" content="${escapeHtml(robots)}">`,
     `  <link rel="canonical" href="${escapeHtml(canonicalUrl)}">`,
     `  <meta property="og:locale" content="pt_BR">`,
