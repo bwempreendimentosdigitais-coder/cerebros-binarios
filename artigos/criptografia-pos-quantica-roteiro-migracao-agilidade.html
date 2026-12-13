@@ -98,27 +98,29 @@
 
   <main id="conteudo-principal">
     <article class="container">
-      <header class="article-header">
-        <a class="tag" href="../categoria.html?c=seguranca">Segurança</a>
-        <h1 class="article-title">Criptografia Pós-Quântica (PQC): roteiro de migração, agilidade criptográfica e modo híbrido</h1>
-        <p class="article-deck">Como inventariar ativos, lidar com chaves maiores e adotar agilidade criptográfica antes que computadores quânticos quebrem esquemas atuais.</p>
-        <div class="meta-line">
-          <span>Por CB</span>
-          <span>·</span>
-          <span>05 dez 2026</span>
-          <span>·</span>
-          <span>7 min de leitura</span>
-        </div>
-      </header>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=seguranca">Segurança</a>
+            <h1 class="article-title">Criptografia Pós-Quântica (PQC): roteiro de migração, agilidade criptográfica e modo híbrido</h1>
+            <p class="article-deck">Como inventariar ativos, lidar com chaves maiores e adotar agilidade criptográfica antes que computadores quânticos quebrem esquemas atuais.</p>
+            <div class="meta-line">
+              <span>Por CB</span>
+              <span>·</span>
+              <span>05 dez 2026</span>
+              <span>·</span>
+              <span>7 min de leitura</span>
+            </div>
+          </header>
 
-      <figure class="article-cover">
-        <img src="../assets/img/criptografia-pos-quantica-roteiro-migracao-agilidade.jpg" alt="Reticulado tridimensional em cubos de aço escuro e quartzo fosco atravessado por feixe luminoso laranja" width="1200" height="675">
-        <figcaption class="media-caption">Estruturas matemáticas baseadas em reticulados e agilidade criptográfica formam a base da migração pós-quântica.</figcaption>
-      </figure>
+          <figure class="article-cover">
+            <img src="../assets/img/criptografia-pos-quantica-roteiro-migracao-agilidade.jpg" alt="Reticulado tridimensional em cubos de aço escuro e quartzo fosco atravessado por feixe luminoso laranja" width="1200" height="675">
+            <figcaption class="media-caption">Estruturas matemáticas baseadas em reticulados e agilidade criptográfica formam a base da migração pós-quântica.</figcaption>
+          </figure>
 
-      <div class="article-body">
-        <p>A transição para a criptografia pós-quântica (PQC, na sigla em inglês) deixou de ser um exercício teórico restrito a centros de pesquisa em física e matemática para se tornar uma frente concreta de engenharia de infraestrutura digital. O objetivo é substituir ou reforçar algoritmos de chave pública hoje amplamente utilizados antes que computadores quânticos com correção de erros atinjam escala suficiente para quebrar esses mecanismos.</p><p>Para organizações, desenvolvedores e administradores de serviços digitais, o ponto crítico não é apenas a data em que um computador quântico criptograficamente relevante estará disponível, mas o tempo necessário para inventariar, testar e atualizar sistemas complexos sem interromper operações essenciais.</p><h2>O risco silencioso de "capturar agora para decifrar depois"</h2><p>Grande parte da proteção atual da internet — incluindo conexões TLS, assinaturas digitais, VPNs e troca de chaves — apoia-se em problemas matemáticos como fatoração de números inteiros grandes e logaritmos discretos (base de esquemas como RSA e curvas elípticas). Algoritmos quânticos como o algoritmo de Shor demonstram teoricamente que máquinas quânticas suficientemente estáveis conseguirão resolver esses problemas em tempo muito inferior ao exigido pelos supercomputadores clássicos.</p><blockquote>Mesmo que a quebra prática de chaves públicas ainda dependa da evolução do hardware quântico, dados sensíveis interceptados e armazenados hoje podem ser decifrados no futuro caso precisem permanecer confidenciais por muitos anos.</blockquote><p>Esse cenário afeta diretamente registros financeiros, prontuários médicos, propriedade intelectual, contratos de longo prazo, segredos industriais e comunicações governamentais. Nessas categorias, a janela de sigilo exigida ultrapassa facilmente uma década, tornando o adiamento da migração um risco estratégico concreto.</p><h2>Por que a migração exige engenharia cuidadosa</h2><p>Atualizar algoritmos criptográficos não equivale a instalar um pacote comum de software. Os novos padrões pós-quânticos — baseados em estruturas matemáticas como reticulados (lattices) e funções hash — apresentam características operacionais distintas das chaves tradicionais.</p><ul><li><strong>Chaves e assinaturas maiores:</strong> vários esquemas pós-quânticos exigem payloads maiores durante o aperto de mão (handshake) de rede, impactando largura de banda e fragmentação de pacotes em redes restritas.</li><li><strong>Impacto em dispositivos embarcados e IoT:</strong> sensores, roteadores antigos e hardwares industriais com pouca memória RAM ou processamento limitado podem enfrentar gargalos ou exigir substituição física.</li><li><strong>Dependências ocultas em bibliotecas e certificados:</strong> sistemas legados frequentemente embutem algoritmos fixos em código-fonte, módulos de segurança de hardware (HSMs) e cadeias de certificação de terceiros.</li></ul><h2>Roteiro prático em quatro etapas para equipes técnicas</h2><p>Especialistas em segurança e órgãos de padronização recomendam uma transição gradual e estruturada, evitando trocas abruptas em ambiente de produção:</p><ol><li><strong>Inventário criptográfico completo:</strong> mapear onde chaves, certificados, bibliotecas TLS, assinaturas de software e túneis de rede são utilizados em toda a infraestrutura, priorizando ativos que protegem dados de longa duração.</li><li><strong>Adoção de agilidade criptográfica (crypto-agility):</strong> desacoplar a lógica das aplicações dos algoritmos específicos, permitindo atualizar parâmetros e padrões por configuração sem reescrever sistemas inteiros.</li><li><strong>Implementação em modo híbrido:</strong> combinar um algoritmo clássico consolidado com um algoritmo pós-quântico padronizado durante a fase de transição, preservando proteção mesmo que uma das camadas apresente falha inesperada.</li><li><strong>Homologação de desempenho e interoperabilidade:</strong> testar latência, consumo de CPU, tamanho de certificados e compatibilidade com navegadores, APIs externas e dispositivos móveis antes da virada ampla.</li></ol><h2>O que muda na prática para o ecossistema digital</h2><p>Para o usuário comum, a maior parte dessa evolução acontecerá de forma transparente por meio de atualizações em navegadores, sistemas operacionais, provedores de nuvem e aplicativos de mensagens. Já para quem projeta infraestruturas conectadas ou trabalha com dispositivos de borda — assunto aprofundado em <a class="animated-link" href="../artigo.html?id=29">Eficiência energética na borda: por que o hardware portátil troca picos de velocidade por autonomia real</a> —, considerar desde já capacidade de atualização criptográfica evita obsolescência prematura e reduz custos futuros de conformidade.</p>
-      </div>
+          <div class="article-body">
+            <p>A transição para a criptografia pós-quântica (PQC, na sigla em inglês) deixou de ser um exercício teórico restrito a centros de pesquisa em física e matemática para se tornar uma frente concreta de engenharia de infraestrutura digital. O objetivo é substituir ou reforçar algoritmos de chave pública hoje amplamente utilizados antes que computadores quânticos com correção de erros atinjam escala suficiente para quebrar esses mecanismos.</p><p>Para organizações, desenvolvedores e administradores de serviços digitais, o ponto crítico não é apenas a data em que um computador quântico criptograficamente relevante estará disponível, mas o tempo necessário para inventariar, testar e atualizar sistemas complexos sem interromper operações essenciais.</p><h2 id="secao-1">O risco silencioso de "capturar agora para decifrar depois"</h2><p>Grande parte da proteção atual da internet — incluindo conexões TLS, assinaturas digitais, VPNs e troca de chaves — apoia-se em problemas matemáticos como fatoração de números inteiros grandes e logaritmos discretos (base de esquemas como RSA e curvas elípticas). Algoritmos quânticos como o algoritmo de Shor demonstram teoricamente que máquinas quânticas suficientemente estáveis conseguirão resolver esses problemas em tempo muito inferior ao exigido pelos supercomputadores clássicos.</p><blockquote>Mesmo que a quebra prática de chaves públicas ainda dependa da evolução do hardware quântico, dados sensíveis interceptados e armazenados hoje podem ser decifrados no futuro caso precisem permanecer confidenciais por muitos anos.</blockquote><p>Esse cenário afeta diretamente registros financeiros, prontuários médicos, propriedade intelectual, contratos de longo prazo, segredos industriais e comunicações governamentais. Nessas categorias, a janela de sigilo exigida ultrapassa facilmente uma década, tornando o adiamento da migração um risco estratégico concreto.</p><h2 id="secao-2">Por que a migração exige engenharia cuidadosa</h2><p>Atualizar algoritmos criptográficos não equivale a instalar um pacote comum de software. Os novos padrões pós-quânticos — baseados em estruturas matemáticas como reticulados (lattices) e funções hash — apresentam características operacionais distintas das chaves tradicionais.</p><ul><li><strong>Chaves e assinaturas maiores:</strong> vários esquemas pós-quânticos exigem payloads maiores durante o aperto de mão (handshake) de rede, impactando largura de banda e fragmentação de pacotes em redes restritas.</li><li><strong>Impacto em dispositivos embarcados e IoT:</strong> sensores, roteadores antigos e hardwares industriais com pouca memória RAM ou processamento limitado podem enfrentar gargalos ou exigir substituição física.</li><li><strong>Dependências ocultas em bibliotecas e certificados:</strong> sistemas legados frequentemente embutem algoritmos fixos em código-fonte, módulos de segurança de hardware (HSMs) e cadeias de certificação de terceiros.</li></ul><h2 id="secao-3">Roteiro prático em quatro etapas para equipes técnicas</h2><p>Especialistas em segurança e órgãos de padronização recomendam uma transição gradual e estruturada, evitando trocas abruptas em ambiente de produção:</p><ol><li><strong>Inventário criptográfico completo:</strong> mapear onde chaves, certificados, bibliotecas TLS, assinaturas de software e túneis de rede são utilizados em toda a infraestrutura, priorizando ativos que protegem dados de longa duração.</li><li><strong>Adoção de agilidade criptográfica (crypto-agility):</strong> desacoplar a lógica das aplicações dos algoritmos específicos, permitindo atualizar parâmetros e padrões por configuração sem reescrever sistemas inteiros.</li><li><strong>Implementação em modo híbrido:</strong> combinar um algoritmo clássico consolidado com um algoritmo pós-quântico padronizado durante a fase de transição, preservando proteção mesmo que uma das camadas apresente falha inesperada.</li><li><strong>Homologação de desempenho e interoperabilidade:</strong> testar latência, consumo de CPU, tamanho de certificados e compatibilidade com navegadores, APIs externas e dispositivos móveis antes da virada ampla.</li></ol><h2 id="secao-4">O que muda na prática para o ecossistema digital</h2><p>Para o usuário comum, a maior parte dessa evolução acontecerá de forma transparente por meio de atualizações em navegadores, sistemas operacionais, provedores de nuvem e aplicativos de mensagens. Já para quem projeta infraestruturas conectadas ou trabalha com dispositivos de borda — assunto aprofundado em <a class="animated-link" href="../artigo.html?id=29">Eficiência energética na borda: por que o hardware portátil troca picos de velocidade por autonomia real</a> —, considerar desde já capacidade de atualização criptográfica evita obsolescência prematura e reduz custos futuros de conformidade.</p>
+          </div>
 
       <aside class="article-sources" aria-labelledby="titulo-fontes">
         <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
@@ -130,13 +132,54 @@
         </ul>
       </aside>
 
-      <div class="share-bar" aria-label="Compartilhar artigo">
-        <span class="share-label">Compartilhar:</span>
-        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
-        <a class="btn btn-outline" href="https://wa.me/?text=Criptografia%20P%C3%B3s-Qu%C3%A2ntica%20(PQC)%3A%20roteiro%20de%20migra%C3%A7%C3%A3o%2C%20agilidade%20criptogr%C3%A1fica%20e%20modo%20h%C3%ADbrido%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcriptografia-pos-quantica-roteiro-migracao-agilidade.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Criptografia%20P%C3%B3s-Qu%C3%A2ntica%20(PQC)%3A%20roteiro%20de%20migra%C3%A7%C3%A3o%2C%20agilidade%20criptogr%C3%A1fica%20e%20modo%20h%C3%ADbrido&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcriptografia-pos-quantica-roteiro-migracao-agilidade.html" target="_blank" rel="noopener noreferrer">X</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcriptografia-pos-quantica-roteiro-migracao-agilidade.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=Criptografia%20P%C3%B3s-Qu%C3%A2ntica%20(PQC)%3A%20roteiro%20de%20migra%C3%A7%C3%A3o%2C%20agilidade%20criptogr%C3%A1fica%20e%20modo%20h%C3%ADbrido%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcriptografia-pos-quantica-roteiro-migracao-agilidade.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Criptografia%20P%C3%B3s-Qu%C3%A2ntica%20(PQC)%3A%20roteiro%20de%20migra%C3%A7%C3%A3o%2C%20agilidade%20criptogr%C3%A1fica%20e%20modo%20h%C3%ADbrido&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcriptografia-pos-quantica-roteiro-migracao-agilidade.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcriptografia-pos-quantica-roteiro-migracao-agilidade.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+          <div class="sidebar-panel sidebar-panel--accent" id="article-toc-panel">
+            <h2 class="sidebar-heading">Neste artigo</h2>
+            <ol class="article-toc-list" id="article-toc-list">
+              <li><a class="article-toc-link" href="#secao-1"><span class="article-toc-num">01</span><span>O risco silencioso de &quot;capturar agora para decifrar depois&quot;</span></a></li>
+              <li><a class="article-toc-link" href="#secao-2"><span class="article-toc-num">02</span><span>Por que a migração exige engenharia cuidadosa</span></a></li>
+              <li><a class="article-toc-link" href="#secao-3"><span class="article-toc-num">03</span><span>Roteiro prático em quatro etapas para equipes técnicas</span></a></li>
+              <li><a class="article-toc-link" href="#secao-4"><span class="article-toc-num">04</span><span>O que muda na prática para o ecossistema digital</span></a></li>
+            </ol>
+          </div>
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">Segurança</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=11">Criptografia pós-quântica deixa de ser teoria e entra na lista obrigatória de bancos e governos</a></h3>
+                <div class="card-meta">7 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Segurança</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=12">Phishing hiperpersonalizado com IA exige que empresas troquem senhas por passkeys de vez</a></h3>
+                <div class="card-meta">6 min · 19 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a></h3>
+                <div class="card-meta">5 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=4">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</a></h3>
+                <div class="card-meta">6 min · 21 nov 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
       </div>
     </article>
 
@@ -149,7 +192,7 @@
         <div class="grid-3">
           <article class="card">
             <a href="../artigo.html?id=11" class="card-media" aria-label="Criptografia pós-quântica deixa de ser teoria e entra na lista obrigatória de bancos e governos">
-              <img src="../assets/img/criptografia-pos-quantica.jpg" alt="Grade geométrica metálica em alto contraste preto e branco" loading="lazy" width="600" height="375">
+              <img src="../assets/img/criptografia-pos-quantica.jpg" alt="Grade geométrica metálica em alto contraste preto e branco" loading="lazy" width="640" height="360">
               <span class="tag">Segurança</span>
             </a>
             <div class="card-body">
@@ -162,7 +205,7 @@
           </article>
           <article class="card">
             <a href="../artigo.html?id=12" class="card-media" aria-label="Phishing hiperpersonalizado com IA exige que empresas troquem senhas por passkeys de vez">
-              <img src="../assets/img/phishing-ia-e-passkeys.jpg" alt="Chave metálica minimalista sobre superfície escura fosca" loading="lazy" width="600" height="375">
+              <img src="../assets/img/phishing-ia-e-passkeys.jpg" alt="Chave metálica minimalista sobre superfície escura fosca" loading="lazy" width="640" height="360">
               <span class="tag">Segurança</span>
             </a>
             <div class="card-body">
@@ -175,7 +218,7 @@
           </article>
           <article class="card">
             <a href="../artigo.html?id=13" class="card-media" aria-label="Auditorias automatizadas de código encontram falhas antigas, mas criam nova corrida armamentista">
-              <img src="../assets/img/auditorias-automatizadas-codigo.jpg" alt="Tela escura com linhas limpas de código-fonte em monitor" loading="lazy" width="600" height="375">
+              <img src="../assets/img/auditorias-automatizadas-codigo.jpg" alt="Tela escura com linhas limpas de código-fonte em monitor" loading="lazy" width="640" height="360">
               <span class="tag">Segurança</span>
             </a>
             <div class="card-body">

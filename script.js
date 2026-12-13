@@ -44,7 +44,7 @@
     return `
       <article class="card">
         <a href="${url}" class="card-media" aria-label="${escapeHtml(article.title)}">
-          <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(article.imageAlt)}" loading="lazy" width="600" height="375">
+          <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(article.imageAlt)}" loading="lazy" width="640" height="360">
           <span class="tag">${escapeHtml(article.categoryLabel)}</span>
         </a>
         <div class="card-body">
@@ -367,50 +367,109 @@
 
     if (!heroContainer) return;
 
-    // 5.1 Manchete principal (prioriza destaque mais recente)
+    // 5.1 Capa editorial 3 colunas (Wired-inspired): Curadoria + Manchete + Mais Lidas
     const hero = ARTICLES_BY_RECENCY.find((a) => a.featured) || ARTICLES_BY_RECENCY[0];
+    const picks = ARTICLES_BY_RECENCY.filter((a) => a.editorialPick && a.id !== hero?.id).slice(0, 3);
+    const mostRead = ARTICLES
+      .filter((a) => a.mostReadRank > 0)
+      .sort((a, b) => a.mostReadRank - b.mostReadRank || Number(b.id) - Number(a.id))
+      .slice(0, 5);
+
     if (hero) {
+      const picksHtml = picks
+        .map(
+          (a, idx) => `
+            <article class="hero-pick-item">
+              ${
+                idx === 0
+                  ? `<a class="hero-pick-media" href="artigo.html?id=${a.id}" aria-label="${escapeHtml(a.title)}">
+                      <img src="${escapeHtml(resolveAsset(a.image))}" alt="${escapeHtml(a.imageAlt)}" width="480" height="270">
+                    </a>`
+                  : ''
+              }
+              <span class="tag">${escapeHtml(a.categoryLabel)}</span>
+              <h3 class="hero-pick-title">
+                <a class="animated-link" href="artigo.html?id=${a.id}">${escapeHtml(a.title)}</a>
+              </h3>
+              <div class="card-meta">${escapeHtml(a.date)} · ${escapeHtml(a.readTime)}</div>
+            </article>
+          `
+        )
+        .join('');
+
+      const mostReadHtml = mostRead
+        .map(
+          (a, idx) => `
+            <li class="hero-most-read-item">
+              <span class="most-read-num">0${idx + 1}</span>
+              <div>
+                <span class="tag">${escapeHtml(a.categoryLabel)}</span>
+                <h3 class="most-read-title">
+                  <a class="animated-link" href="artigo.html?id=${a.id}">${escapeHtml(a.title)}</a>
+                </h3>
+                <div class="card-meta">${escapeHtml(a.readTime)} · ${escapeHtml(a.author)}</div>
+              </div>
+            </li>
+          `
+        )
+        .join('');
+
       heroContainer.innerHTML = `
-        <article class="hero-card">
-          <div>
-            <a class="hero-media" href="artigo.html?id=${hero.id}" aria-label="${escapeHtml(hero.title)}">
-              <span class="tag media-tag">${escapeHtml(hero.categoryLabel)}</span>
-              <img src="${escapeHtml(hero.image)}" alt="${escapeHtml(hero.imageAlt)}" width="1200" height="750">
-            </a>
-            <p class="media-caption">${escapeHtml(hero.imageCaption)}</p>
-          </div>
-          <div>
-            <span class="tag">Manchete</span>
-            <h1 class="hero-title">
-              <a class="animated-link" href="artigo.html?id=${hero.id}">${escapeHtml(hero.title)}</a>
-            </h1>
-            <p class="hero-deck">${escapeHtml(hero.summary)}</p>
-            <div class="meta-line">
-              <span>Por ${escapeHtml(hero.author)}</span>
-              <span>·</span>
-              <span>${escapeHtml(hero.date)}</span>
-              <span>·</span>
-              <span>${escapeHtml(hero.readTime)} de leitura</span>
+        <div class="hero-editorial-grid">
+          <aside class="hero-col-left" aria-label="Seleção Editorial">
+            <div class="hero-col-header">
+              <h2 class="hero-col-heading">Seleção Editorial</h2>
+              <a class="hero-col-link animated-link" href="categoria.html?c=ia">Explorar</a>
             </div>
-          </div>
-        </article>
+            <div class="hero-picks-stack">
+              ${picksHtml}
+            </div>
+          </aside>
+
+          <article class="hero-card hero-col-center">
+            <div>
+              <a class="hero-media" href="artigo.html?id=${hero.id}" aria-label="${escapeHtml(hero.title)}">
+                <span class="tag media-tag">${escapeHtml(hero.categoryLabel)}</span>
+                <img src="${escapeHtml(hero.image)}" alt="${escapeHtml(hero.imageAlt)}" width="1200" height="675">
+              </a>
+              <p class="media-caption">${escapeHtml(hero.imageCaption)}</p>
+            </div>
+            <div>
+              <span class="tag">Manchete</span>
+              <h1 class="hero-title">
+                <a class="animated-link" href="artigo.html?id=${hero.id}">${escapeHtml(hero.title)}</a>
+              </h1>
+              <p class="hero-deck">${escapeHtml(hero.summary)}</p>
+              <div class="meta-line">
+                <span>Por ${escapeHtml(hero.author)}</span>
+                <span>·</span>
+                <span>${escapeHtml(hero.date)}</span>
+                <span>·</span>
+                <span>${escapeHtml(hero.readTime)} de leitura</span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="hero-col-right" aria-label="Mais Lidas e Em Alta">
+            <div class="hero-col-header">
+              <h2 class="hero-col-heading">Mais Lidas · Em Alta</h2>
+            </div>
+            <ol class="hero-most-read-list">
+              ${mostReadHtml}
+            </ol>
+          </aside>
+        </div>
       `;
     }
 
-    // 5.2 Seleção editorial (4 cartões menores)
-    // 5.2 Seleção editorial (4 cartões menores mais recentes)
+    // 5.2 Seleção editorial (caso exista grade dedicada)
     if (editorialGrid) {
-      const picks = ARTICLES_BY_RECENCY.filter((a) => a.editorialPick && a.id !== hero?.id).slice(0, 4);
-      editorialGrid.innerHTML = picks.map((a) => createArticleCard(a, { showExcerpt: false })).join('');
+      const morePicks = ARTICLES_BY_RECENCY.filter((a) => a.editorialPick && a.id !== hero?.id).slice(0, 4);
+      editorialGrid.innerHTML = morePicks.map((a) => createArticleCard(a, { showExcerpt: false })).join('');
     }
 
-    // 5.3 Mais lidas (5 itens numerados)
+    // 5.3 Mais lidas (caso exista lista dedicada)
     if (mostReadList) {
-      const mostRead = ARTICLES
-        .filter((a) => a.mostReadRank > 0)
-        .sort((a, b) => a.mostReadRank - b.mostReadRank)
-        .slice(0, 5);
-
       mostReadList.innerHTML = mostRead
         .map(
           (a, idx) => `
@@ -524,39 +583,107 @@
     const shareTitle = encodeURIComponent(article.title);
 
     container.innerHTML = `
-      <header class="article-header">
-        <a class="tag" href="categoria.html?c=${escapeHtml(article.category)}">${escapeHtml(article.categoryLabel)}</a>
-        <h1 class="article-title">${escapeHtml(article.title)}</h1>
-        <p class="article-deck">${escapeHtml(article.summary)}</p>
-        <div class="meta-line">
-          <span>Por ${escapeHtml(article.author)}</span>
-          <span>·</span>
-          <span>${escapeHtml(article.date)}</span>
-          <span>·</span>
-          <span>${escapeHtml(article.readTime)} de leitura</span>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="categoria.html?c=${escapeHtml(article.category)}">${escapeHtml(article.categoryLabel)}</a>
+            <h1 class="article-title">${escapeHtml(article.title)}</h1>
+            <p class="article-deck">${escapeHtml(article.summary)}</p>
+            <div class="meta-line">
+              <span>Por ${escapeHtml(article.author)}</span>
+              <span>·</span>
+              <span>${escapeHtml(article.date)}</span>
+              <span>·</span>
+              <span>${escapeHtml(article.readTime)} de leitura</span>
+            </div>
+          </header>
+
+          <figure class="article-cover">
+            <img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt)}" width="1200" height="675">
+            <figcaption class="media-caption">${escapeHtml(article.imageCaption)}</figcaption>
+          </figure>
+
+          <div class="article-body">
+            ${article.content}
+          </div>
+
+          ${renderArticleSources(article)}
+
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=${shareTitle}%20${shareUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrl}" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
         </div>
-      </header>
 
-      <figure class="article-cover">
-        <img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt)}" width="1200" height="675">
-        <figcaption class="media-caption">${escapeHtml(article.imageCaption)}</figcaption>
-      </figure>
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+          <div class="sidebar-panel sidebar-panel--accent" id="article-toc-panel" hidden>
+            <h2 class="sidebar-heading">Neste artigo</h2>
+            <ol class="article-toc-list" id="article-toc-list"></ol>
+          </div>
 
-      <div class="article-body">
-        ${article.content}
-      </div>
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list"></ul>
+          </div>
 
-      ${renderArticleSources(article)}
-
-      <div class="share-bar" aria-label="Compartilhar artigo">
-        <span class="share-label">Compartilhar:</span>
-        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
-        <a class="btn btn-outline" href="https://wa.me/?text=${shareTitle}%20${shareUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrl}" target="_blank" rel="noopener noreferrer">X</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
       </div>
     `;
+
+    // Montar índice de seções a partir dos subtítulos H2
+    const bodyEl = container.querySelector('.article-body');
+    const tocPanel = document.getElementById('article-toc-panel');
+    const tocList = document.getElementById('article-toc-list');
+    if (bodyEl && tocPanel && tocList) {
+      const headings = Array.from(bodyEl.querySelectorAll('h2'));
+      if (headings.length >= 2) {
+        tocList.innerHTML = headings
+          .map((h, idx) => {
+            if (!h.id) h.id = `secao-${idx + 1}`;
+            return `
+              <li>
+                <a class="article-toc-link" href="#${escapeHtml(h.id)}">
+                  <span class="article-toc-num">0${idx + 1}</span>
+                  <span>${escapeHtml(h.textContent.trim())}</span>
+                </a>
+              </li>
+            `;
+          })
+          .join('');
+        tocPanel.hidden = false;
+      }
+    }
+
+    // Apoio editorial lateral: mesma editoria + guias Entenda
+    const sidebarRelatedList = document.getElementById('sidebar-related-list');
+    if (sidebarRelatedList) {
+      const sameCategoryLateral = ARTICLES_BY_RECENCY.filter(
+        (a) => a.category === article.category && a.id !== article.id
+      ).slice(0, 2);
+      const entendaGuides = ARTICLES_BY_RECENCY.filter(
+        (a) => a.isEntenda && a.id !== article.id && !sameCategoryLateral.some((s) => s.id === a.id)
+      ).slice(0, 2);
+      const lateralItems = [...sameCategoryLateral, ...entendaGuides].slice(0, 4);
+
+      sidebarRelatedList.innerHTML = lateralItems
+        .map(
+          (item) => `
+            <li class="sidebar-related-item">
+              <span class="tag">${item.isEntenda ? 'Entenda' : escapeHtml(item.categoryLabel)}</span>
+              <h3 class="sidebar-related-title">
+                <a class="animated-link" href="artigo.html?id=${item.id}">${escapeHtml(item.title)}</a>
+              </h3>
+              <div class="card-meta">${escapeHtml(item.readTime)} · ${escapeHtml(item.date)}</div>
+            </li>
+          `
+        )
+        .join('');
+    }
 
     // Botão copiar link
     const copyBtn = document.getElementById('copy-link-btn');

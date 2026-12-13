@@ -98,33 +98,35 @@
 
   <main id="conteudo-principal">
     <article class="container">
-      <header class="article-header">
-        <a class="tag" href="../categoria.html?c=gadgets">Gadgets</a>
-        <h1 class="article-title">Mini PCs com memória unificada viram estação favorita de desenvolvedores de IA caseira</h1>
-        <p class="article-deck">Compactos e silenciosos, desktops do tamanho de um livro agora acomodam dezenas de gigabytes acessíveis diretamente pela GPU.</p>
-        <div class="meta-line">
-          <span>Por CB</span>
-          <span>·</span>
-          <span>15 nov 2026</span>
-          <span>·</span>
-          <span>5 min de leitura</span>
-        </div>
-      </header>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=gadgets">Gadgets</a>
+            <h1 class="article-title">Mini PCs com memória unificada viram estação favorita de desenvolvedores de IA caseira</h1>
+            <p class="article-deck">Compactos e silenciosos, desktops do tamanho de um livro agora acomodam dezenas de gigabytes acessíveis diretamente pela GPU.</p>
+            <div class="meta-line">
+              <span>Por CB</span>
+              <span>·</span>
+              <span>15 nov 2026</span>
+              <span>·</span>
+              <span>5 min de leitura</span>
+            </div>
+          </header>
 
-      <figure class="article-cover">
-        <img src="../assets/img/mini-pcs-memoria-unificada.jpg" alt="Mesa de trabalho limpa com monitor e computador compacto escuro" width="1200" height="675">
-        <figcaption class="media-caption">Memória compartilhada elimina gargalo clássico de placas de vídeo tradicionais.</figcaption>
-      </figure>
+          <figure class="article-cover">
+            <img src="../assets/img/mini-pcs-memoria-unificada.jpg" alt="Mesa de trabalho limpa com monitor e computador compacto escuro" width="1200" height="675">
+            <figcaption class="media-caption">Memória compartilhada elimina gargalo clássico de placas de vídeo tradicionais.</figcaption>
+          </figure>
 
-      <div class="article-body">
-        <p>Montar uma máquina para rodar modelos de código aberto costumava exigir gabinetes enormes, fontes barulhentas e placas de vídeo caríssimas limitadas a 16 GB ou 24 GB de VRAM. Para modelos maiores, o custo disparava.</p>
+          <div class="article-body">
+            <p>Montar uma máquina para rodar modelos de código aberto costumava exigir gabinetes enormes, fontes barulhentas e placas de vídeo caríssimas limitadas a 16 GB ou 24 GB de VRAM. Para modelos maiores, o custo disparava.</p>
       <p>A popularização de arquiteturas com memória unificada de alta largura de banda mudou esse jogo. Em um bloco compacto e praticamente inaudível, CPU e acelerador gráfico compartilham 64 GB ou 128 GB de memória rápida.</p>
-      <h2>Laboratório silencioso no escritório</h2>
+      <h2 id="secao-1">Laboratório silencioso no escritório</h2>
       <p>Programadores e pequenos estúdios passaram a usar essas caixinhas como servidores locais de inferência, ambientes de teste e automação privada sem depender de faturas imprevisíveis em dólar.</p>
       <pre><code># Monitorando uso de memória unificada durante inferência
 watch -n 1 "memory_stats --gpu-pool"</code></pre>
       <p>Nem tudo é perfeito: o treinamento pesado continua sendo território de clusters dedicados. Mas para experimentar, prototipar e servir equipes pequenas, o mini PC redefiniu o custo-benefício.</p>
-      </div>
+          </div>
 
       <aside class="article-sources" aria-labelledby="titulo-fontes">
         <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
@@ -135,13 +137,46 @@ watch -n 1 "memory_stats --gpu-pool"</code></pre>
         </ul>
       </aside>
 
-      <div class="share-bar" aria-label="Compartilhar artigo">
-        <span class="share-label">Compartilhar:</span>
-        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
-        <a class="btn btn-outline" href="https://wa.me/?text=Mini%20PCs%20com%20mem%C3%B3ria%20unificada%20viram%20esta%C3%A7%C3%A3o%20favorita%20de%20desenvolvedores%20de%20IA%20caseira%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fmini-pcs-memoria-unificada.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Mini%20PCs%20com%20mem%C3%B3ria%20unificada%20viram%20esta%C3%A7%C3%A3o%20favorita%20de%20desenvolvedores%20de%20IA%20caseira&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fmini-pcs-memoria-unificada.html" target="_blank" rel="noopener noreferrer">X</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fmini-pcs-memoria-unificada.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=Mini%20PCs%20com%20mem%C3%B3ria%20unificada%20viram%20esta%C3%A7%C3%A3o%20favorita%20de%20desenvolvedores%20de%20IA%20caseira%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fmini-pcs-memoria-unificada.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Mini%20PCs%20com%20mem%C3%B3ria%20unificada%20viram%20esta%C3%A7%C3%A3o%20favorita%20de%20desenvolvedores%20de%20IA%20caseira&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fmini-pcs-memoria-unificada.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fmini-pcs-memoria-unificada.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">Gadgets</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=8">Hardware minimalista: a nova onda de aparelhos sem notificações que querem devolver sua atenção</a></h3>
+                <div class="card-meta">5 min · 25 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Gadgets</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=9">Óculos leves com áudio direcional e tradução simultânea finalmente parecem óculos comuns</a></h3>
+                <div class="card-meta">6 min · 20 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a></h3>
+                <div class="card-meta">5 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=4">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</a></h3>
+                <div class="card-meta">6 min · 21 nov 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
       </div>
     </article>
 
@@ -154,7 +189,7 @@ watch -n 1 "memory_stats --gpu-pool"</code></pre>
         <div class="grid-3">
           <article class="card">
             <a href="../artigo.html?id=8" class="card-media" aria-label="Hardware minimalista: a nova onda de aparelhos sem notificações que querem devolver sua atenção">
-              <img src="../assets/img/hardware-minimalista-sem-notificacoes.jpg" alt="Objeto eletrônico minimalista sobre superfície de concreto claro" loading="lazy" width="600" height="375">
+              <img src="../assets/img/hardware-minimalista-sem-notificacoes.jpg" alt="Objeto eletrônico minimalista sobre superfície de concreto claro" loading="lazy" width="640" height="360">
               <span class="tag">Gadgets</span>
             </a>
             <div class="card-body">
@@ -167,7 +202,7 @@ watch -n 1 "memory_stats --gpu-pool"</code></pre>
           </article>
           <article class="card">
             <a href="../artigo.html?id=9" class="card-media" aria-label="Óculos leves com áudio direcional e tradução simultânea finalmente parecem óculos comuns">
-              <img src="../assets/img/oculos-leves-traducao-simultanea.jpg" alt="Armação moderna de óculos apoiada sobre livro aberto" loading="lazy" width="600" height="375">
+              <img src="../assets/img/oculos-leves-traducao-simultanea.jpg" alt="Armação moderna de óculos apoiada sobre livro aberto" loading="lazy" width="640" height="360">
               <span class="tag">Gadgets</span>
             </a>
             <div class="card-body">
@@ -180,7 +215,7 @@ watch -n 1 "memory_stats --gpu-pool"</code></pre>
           </article>
           <article class="card">
             <a href="../artigo.html?id=23" class="card-media" aria-label="Áudio espacial computacional e fones com cancelamento adaptativo local sem latência de nuvem">
-              <img src="../assets/img/audio-espacial-computacional-local.jpg" alt="Fones de ouvido minimalistas escuros sobre superfície fosca" loading="lazy" width="600" height="375">
+              <img src="../assets/img/audio-espacial-computacional-local.jpg" alt="Fones de ouvido minimalistas escuros sobre superfície fosca" loading="lazy" width="640" height="360">
               <span class="tag">Gadgets</span>
             </a>
             <div class="card-body">

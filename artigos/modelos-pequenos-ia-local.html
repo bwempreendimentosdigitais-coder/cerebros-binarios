@@ -98,28 +98,30 @@
 
   <main id="conteudo-principal">
     <article class="container">
-      <header class="article-header">
-        <a class="tag" href="../categoria.html?c=ia">IA</a>
-        <h1 class="article-title">Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade</h1>
-        <p class="article-deck">Com NPUs mais eficientes e quantização agressiva, executar assistentes inteligentes offline deixou de ser experimento de laboratório.</p>
-        <div class="meta-line">
-          <span>Por CB</span>
-          <span>·</span>
-          <span>28 nov 2026</span>
-          <span>·</span>
-          <span>6 min de leitura</span>
-        </div>
-      </header>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=ia">IA</a>
+            <h1 class="article-title">Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade</h1>
+            <p class="article-deck">Com NPUs mais eficientes e quantização agressiva, executar assistentes inteligentes offline deixou de ser experimento de laboratório.</p>
+            <div class="meta-line">
+              <span>Por CB</span>
+              <span>·</span>
+              <span>28 nov 2026</span>
+              <span>·</span>
+              <span>6 min de leitura</span>
+            </div>
+          </header>
 
-      <figure class="article-cover">
-        <img src="../assets/img/modelos-pequenos-ia-local.jpg" alt="Notebook aberto sobre mesa minimalista com luz natural lateral" width="1200" height="675">
-        <figcaption class="media-caption">Inferência local reduz latência e elimina o envio constante de dados sensíveis para servidores externos.</figcaption>
-      </figure>
+          <figure class="article-cover">
+            <img src="../assets/img/modelos-pequenos-ia-local.jpg" alt="Notebook aberto sobre mesa minimalista com luz natural lateral" width="1200" height="675">
+            <figcaption class="media-caption">Inferência local reduz latência e elimina o envio constante de dados sensíveis para servidores externos.</figcaption>
+          </figure>
 
-      <div class="article-body">
-        <p>Durante anos, a regra da inteligência artificial parecia imutável: quanto maior o modelo e mais distante o data center, melhor a resposta. Essa lógica começou a rachar quando fabricantes de processadores passaram a dedicar áreas generosas de silício exclusivamente para operações matriciais em baixa precisão.</p>
+          <div class="article-body">
+            <p>Durante anos, a regra da inteligência artificial parecia imutável: quanto maior o modelo e mais distante o data center, melhor a resposta. Essa lógica começou a rachar quando fabricantes de processadores passaram a dedicar áreas generosas de silício exclusivamente para operações matriciais em baixa precisão.</p>
       <p>Hoje, modelos entre 3 bilhões e 9 bilhões de parâmetros rodam com folga em notebooks intermediários e smartphones topo de linha. Para tarefas cotidianas — resumir documentos, classificar e-mails, traduzir trechos técnicos ou revisar código — a diferença de qualidade para modelos gigantes encolheu drasticamente.</p>
-      <h2>O fim da espera pela rede</h2>
+      <h2 id="secao-1">O fim da espera pela rede</h2>
       <p>Sem viagens de ida e volta até um servidor distante, o primeiro token aparece na tela em milissegundos. Mais importante ainda: contratos jurídicos, prontuários e rascunhos estratégicos permanecem fisicamente no aparelho do usuário.</p>
       <blockquote>"Privacidade deixou de ser um recurso caro de conformidade; virou vantagem arquitetural de quem processa dados na borda."</blockquote>
       <ul>
@@ -130,7 +132,7 @@
       <pre><code># Exemplo de execução local com quantização de 4 bits
 ollama run qwen-local:4bit "Resuma os riscos técnicos deste relatório"</code></pre>
       <p>A nuvem não vai desaparecer, especialmente para raciocínio complexo em múltiplas etapas. Mas o equilíbrio mudou: o futuro imediato pertence a arquiteturas híbridas que decidem, em silêncio, o que fica no seu bolso e o que realmente precisa cruzar o oceano.</p>
-      </div>
+          </div>
 
       <aside class="article-sources" aria-labelledby="titulo-fontes">
         <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
@@ -141,13 +143,46 @@ ollama run qwen-local:4bit "Resuma os riscos técnicos deste relatório"</code><
         </ul>
       </aside>
 
-      <div class="share-bar" aria-label="Compartilhar artigo">
-        <span class="share-label">Compartilhar:</span>
-        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
-        <a class="btn btn-outline" href="https://wa.me/?text=Modelos%20pequenos%20no%20bolso%3A%20por%20que%20a%20IA%20local%20est%C3%A1%20vencendo%20a%20nuvem%20em%20velocidade%20e%20privacidade%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fmodelos-pequenos-ia-local.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Modelos%20pequenos%20no%20bolso%3A%20por%20que%20a%20IA%20local%20est%C3%A1%20vencendo%20a%20nuvem%20em%20velocidade%20e%20privacidade&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fmodelos-pequenos-ia-local.html" target="_blank" rel="noopener noreferrer">X</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fmodelos-pequenos-ia-local.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=Modelos%20pequenos%20no%20bolso%3A%20por%20que%20a%20IA%20local%20est%C3%A1%20vencendo%20a%20nuvem%20em%20velocidade%20e%20privacidade%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fmodelos-pequenos-ia-local.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Modelos%20pequenos%20no%20bolso%3A%20por%20que%20a%20IA%20local%20est%C3%A1%20vencendo%20a%20nuvem%20em%20velocidade%20e%20privacidade&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fmodelos-pequenos-ia-local.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fmodelos-pequenos-ia-local.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a></h3>
+                <div class="card-meta">5 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">IA</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=3">Agentes autônomos saem do chat e assumem fluxos inteiros de engenharia e atendimento</a></h3>
+                <div class="card-meta">7 min · 24 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=4">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</a></h3>
+                <div class="card-meta">6 min · 21 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=18">O que é uma NPU? O guia direto para entender o terceiro cérebro do seu computador</a></h3>
+                <div class="card-meta">4 min · 16 nov 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
       </div>
     </article>
 
@@ -160,7 +195,7 @@ ollama run qwen-local:4bit "Resuma os riscos técnicos deste relatório"</code><
         <div class="grid-3">
           <article class="card">
             <a href="../artigo.html?id=2" class="card-media" aria-label="Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos">
-              <img src="../assets/img/como-funciona-um-transformer.jpg" alt="Padrão geométrico arquitetônico em preto e branco com sombras marcadas" loading="lazy" width="600" height="375">
+              <img src="../assets/img/como-funciona-um-transformer.jpg" alt="Padrão geométrico arquitetônico em preto e branco com sombras marcadas" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">
@@ -173,7 +208,7 @@ ollama run qwen-local:4bit "Resuma os riscos técnicos deste relatório"</code><
           </article>
           <article class="card">
             <a href="../artigo.html?id=3" class="card-media" aria-label="Agentes autônomos saem do chat e assumem fluxos inteiros de engenharia e atendimento">
-              <img src="../assets/img/agentes-autonomos-engenharia.jpg" alt="Estrutura metálica modular fotografada de baixo para cima contra céu claro" loading="lazy" width="600" height="375">
+              <img src="../assets/img/agentes-autonomos-engenharia.jpg" alt="Estrutura metálica modular fotografada de baixo para cima contra céu claro" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">
@@ -186,7 +221,7 @@ ollama run qwen-local:4bit "Resuma os riscos técnicos deste relatório"</code><
           </article>
           <article class="card">
             <a href="../artigo.html?id=4" class="card-media" aria-label="RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos">
-              <img src="../assets/img/rag-vs-fine-tuning.jpg" alt="Prateleiras de arquivo organizadas em perspectiva linear" loading="lazy" width="600" height="375">
+              <img src="../assets/img/rag-vs-fine-tuning.jpg" alt="Prateleiras de arquivo organizadas em perspectiva linear" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">

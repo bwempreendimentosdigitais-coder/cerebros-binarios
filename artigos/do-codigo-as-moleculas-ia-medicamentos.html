@@ -98,32 +98,34 @@
 
   <main id="conteudo-principal">
     <article class="container">
-      <header class="article-header">
-        <a class="tag" href="../categoria.html?c=ciencia">Ciência</a>
-        <h1 class="article-title">Do código às moléculas: como a Inteligência Artificial está encurtando o caminho até novos medicamentos</h1>
-        <p class="article-deck">Modelos estruturais de proteínas, triagem virtual em escala e desenho generativo de fármacos transformam descobertas médicas que antes levavam décadas em ciclos de meses.</p>
-        <div class="meta-line">
-          <span>Por CB</span>
-          <span>·</span>
-          <span>28 nov 2026</span>
-          <span>·</span>
-          <span>7 min de leitura</span>
-        </div>
-      </header>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=ciencia">Ciência</a>
+            <h1 class="article-title">Do código às moléculas: como a Inteligência Artificial está encurtando o caminho até novos medicamentos</h1>
+            <p class="article-deck">Modelos estruturais de proteínas, triagem virtual em escala e desenho generativo de fármacos transformam descobertas médicas que antes levavam décadas em ciclos de meses.</p>
+            <div class="meta-line">
+              <span>Por CB</span>
+              <span>·</span>
+              <span>28 nov 2026</span>
+              <span>·</span>
+              <span>7 min de leitura</span>
+            </div>
+          </header>
 
-      <figure class="article-cover">
-        <img src="../assets/img/do-codigo-as-moleculas-ia-medicamentos.jpg" alt="Estruturas geométricas translúcidas iluminadas sobre superfície escura em laboratório de pesquisa" width="1200" height="675">
-        <figcaption class="media-caption">Modelos preditivos mapeiam dobras proteicas e interações moleculares antes mesmo dos primeiros testes em bancada.</figcaption>
-      </figure>
+          <figure class="article-cover">
+            <img src="../assets/img/do-codigo-as-moleculas-ia-medicamentos.jpg" alt="Estruturas geométricas translúcidas iluminadas sobre superfície escura em laboratório de pesquisa" width="1200" height="675">
+            <figcaption class="media-caption">Modelos preditivos mapeiam dobras proteicas e interações moleculares antes mesmo dos primeiros testes em bancada.</figcaption>
+          </figure>
 
-      <div class="article-body">
-        <p>Descobrir um medicamento novo sempre foi uma das tarefas mais lentas e caras da ciência moderna. Entre identificar o alvo biológico de uma doença, testar milhares de compostos químicos em bancada e atravessar fases clínicas em humanos, o processo tradicional facilmente ultrapassa uma década — com a maioria absoluta dos candidatos falhando no meio do caminho.</p>
+          <div class="article-body">
+            <p>Descobrir um medicamento novo sempre foi uma das tarefas mais lentas e caras da ciência moderna. Entre identificar o alvo biológico de uma doença, testar milhares de compostos químicos em bancada e atravessar fases clínicas em humanos, o processo tradicional facilmente ultrapassa uma década — com a maioria absoluta dos candidatos falhando no meio do caminho.</p>
       <p>A entrada de modelos avançados de Inteligência Artificial na biologia computacional não significa apertar um botão e obter uma "cura instantânea", mas muda radicalmente onde os cientistas gastam tempo e dinheiro: em vez de procurar agulhas no palheiro às cegas, algoritmos agora desenham as próprias chaves moleculares sob medida.</p>
-      <h2>Decifrando a arquitetura das proteínas</h2>
+      <h2 id="secao-1">Decifrando a arquitetura das proteínas</h2>
       <p>Quase todas as funções celulares — e muitas doenças genéticas, autoimunes e infecciosas — dependem do formato tridimensional de proteínas. Saber apenas a sequência genética não basta; a forma como essa cadeia se dobra define onde um remédio consegue se encaixar para bloquear ou ativar um processo no organismo.</p>
       <p>Arquiteturas de aprendizado profundo como a família AlphaFold resolveram um gargalo histórico de meio século ao prever, em minutos, estruturas proteicas que antes exigiam anos de cristalografia de raios X. Com esse mapa estrutural aberto à comunidade científica, laboratórios passaram a enxergar bolsões de ligação antes invisíveis em alvos ligados a cânceres agressivos, infecções resistentes e doenças neurodegenerativas.</p>
       <blockquote>"A Inteligência Artificial não substitui o ensaio clínico nem a bancada úmida, mas elimina anos de tentativa e erro antes da primeira pipeta ser tocada."</blockquote>
-      <h2>Triagem virtual e desenho generativo de fármacos</h2>
+      <h2 id="secao-2">Triagem virtual e desenho generativo de fármacos</h2>
       <p>Com o alvo mapeado, entra a segunda etapa: encontrar ou criar moléculas capazes de interagir com ele sem causar toxicidade grave em tecidos saudáveis. Modelos generativos treinados em química medicinal agora propõem compostos inéditos já otimizados para solubilidade, absorção e baixa toxicidade hepática.</p>
       <ul>
         <li><strong>Triagem em silício:</strong> simulações avaliam bilhões de candidatos virtuais antes de sintetizar apenas algumas dezenas em laboratório.</li>
@@ -132,10 +134,10 @@
       </ul>
       <pre><code>// Pipeline simplificado de descoberta computacional
 alvo_proteico → predicao_estrutura_3D() → geracao_ligantes() → filtro_toxicidade_ADMET() → sintese_bancada()</code></pre>
-      <h2>O que ainda depende da ciência humana</h2>
+      <h2 id="secao-3">O que ainda depende da ciência humana</h2>
       <p>Mesmo com candidatos desenhados por algoritmos avançando para testes clínicos em humanos, a biologia continua complexa e imprevisível. Modelos aprendem a partir de dados experimentais existentes; quando exploram mecanismos inéditos no corpo humano, apenas testes controlados e rigorosos confirmam segurança e eficácia real.</p>
       <p>O verdadeiro salto não é substituir médicos ou bioquímicos por código, mas transformar a medicina em uma disciplina cada vez mais preditiva — capaz de responder a doenças negligenciadas e resistentes em uma fração do tempo histórico.</p>
-      </div>
+          </div>
 
       <aside class="article-sources" aria-labelledby="titulo-fontes">
         <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
@@ -147,13 +149,53 @@ alvo_proteico → predicao_estrutura_3D() → geracao_ligantes() → filtro_toxi
         </ul>
       </aside>
 
-      <div class="share-bar" aria-label="Compartilhar artigo">
-        <span class="share-label">Compartilhar:</span>
-        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
-        <a class="btn btn-outline" href="https://wa.me/?text=Do%20c%C3%B3digo%20%C3%A0s%20mol%C3%A9culas%3A%20como%20a%20Intelig%C3%AAncia%20Artificial%20est%C3%A1%20encurtando%20o%20caminho%20at%C3%A9%20novos%20medicamentos%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fdo-codigo-as-moleculas-ia-medicamentos.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Do%20c%C3%B3digo%20%C3%A0s%20mol%C3%A9culas%3A%20como%20a%20Intelig%C3%AAncia%20Artificial%20est%C3%A1%20encurtando%20o%20caminho%20at%C3%A9%20novos%20medicamentos&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fdo-codigo-as-moleculas-ia-medicamentos.html" target="_blank" rel="noopener noreferrer">X</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fdo-codigo-as-moleculas-ia-medicamentos.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=Do%20c%C3%B3digo%20%C3%A0s%20mol%C3%A9culas%3A%20como%20a%20Intelig%C3%AAncia%20Artificial%20est%C3%A1%20encurtando%20o%20caminho%20at%C3%A9%20novos%20medicamentos%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fdo-codigo-as-moleculas-ia-medicamentos.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Do%20c%C3%B3digo%20%C3%A0s%20mol%C3%A9culas%3A%20como%20a%20Intelig%C3%AAncia%20Artificial%20est%C3%A1%20encurtando%20o%20caminho%20at%C3%A9%20novos%20medicamentos&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fdo-codigo-as-moleculas-ia-medicamentos.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fdo-codigo-as-moleculas-ia-medicamentos.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+          <div class="sidebar-panel sidebar-panel--accent" id="article-toc-panel">
+            <h2 class="sidebar-heading">Neste artigo</h2>
+            <ol class="article-toc-list" id="article-toc-list">
+              <li><a class="article-toc-link" href="#secao-1"><span class="article-toc-num">01</span><span>Decifrando a arquitetura das proteínas</span></a></li>
+              <li><a class="article-toc-link" href="#secao-2"><span class="article-toc-num">02</span><span>Triagem virtual e desenho generativo de fármacos</span></a></li>
+              <li><a class="article-toc-link" href="#secao-3"><span class="article-toc-num">03</span><span>O que ainda depende da ciência humana</span></a></li>
+            </ol>
+          </div>
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">Ciência</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=5">Correção de erros quânticos atinge marco inédito e aproxima máquinas úteis da indústria</a></h3>
+                <div class="card-meta">7 min · 27 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Ciência</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=6">Interfaces cérebro-computador não invasivas ganham precisão com leitura por ultrassom funcional</a></h3>
+                <div class="card-meta">6 min · 22 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a></h3>
+                <div class="card-meta">5 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=4">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</a></h3>
+                <div class="card-meta">6 min · 21 nov 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
       </div>
     </article>
 
@@ -166,7 +208,7 @@ alvo_proteico → predicao_estrutura_3D() → geracao_ligantes() → filtro_toxi
         <div class="grid-3">
           <article class="card">
             <a href="../artigo.html?id=5" class="card-media" aria-label="Correção de erros quânticos atinge marco inédito e aproxima máquinas úteis da indústria">
-              <img src="../assets/img/correcao-erros-quanticos.jpg" alt="Reflexos prismáticos de luz sobre superfície metálica escura" loading="lazy" width="600" height="375">
+              <img src="../assets/img/correcao-erros-quanticos.jpg" alt="Reflexos prismáticos de luz sobre superfície metálica escura" loading="lazy" width="640" height="360">
               <span class="tag">Ciência</span>
             </a>
             <div class="card-body">
@@ -179,7 +221,7 @@ alvo_proteico → predicao_estrutura_3D() → geracao_ligantes() → filtro_toxi
           </article>
           <article class="card">
             <a href="../artigo.html?id=6" class="card-media" aria-label="Interfaces cérebro-computador não invasivas ganham precisão com leitura por ultrassom funcional">
-              <img src="../assets/img/interfaces-cerebro-computador.jpg" alt="Ondas luminosas suaves em laboratório com fundo escuro" loading="lazy" width="600" height="375">
+              <img src="../assets/img/interfaces-cerebro-computador.jpg" alt="Ondas luminosas suaves em laboratório com fundo escuro" loading="lazy" width="640" height="360">
               <span class="tag">Ciência</span>
             </a>
             <div class="card-body">
@@ -192,7 +234,7 @@ alvo_proteico → predicao_estrutura_3D() → geracao_ligantes() → filtro_toxi
           </article>
           <article class="card">
             <a href="../artigo.html?id=7" class="card-media" aria-label="Biocomputação com organoides: por que cientistas testam tecido vivo para tarefas de baixo consumo">
-              <img src="../assets/img/biocomputacao-com-organoides.jpg" alt="Textura orgânica microscópica em tons neutros contrastantes" loading="lazy" width="600" height="375">
+              <img src="../assets/img/biocomputacao-com-organoides.jpg" alt="Textura orgânica microscópica em tons neutros contrastantes" loading="lazy" width="640" height="360">
               <span class="tag">Ciência</span>
             </a>
             <div class="card-body">

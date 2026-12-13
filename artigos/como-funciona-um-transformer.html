@@ -98,28 +98,30 @@
 
   <main id="conteudo-principal">
     <article class="container">
-      <header class="article-header">
-        <a class="tag" href="../categoria.html?c=ia">IA</a>
-        <h1 class="article-title">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</h1>
-        <p class="article-deck">Entenda por que a arquitetura lançada em 2017 mudou a computação moderna ao trocar leitura sequencial por relações de contexto.</p>
-        <div class="meta-line">
-          <span>Por CB</span>
-          <span>·</span>
-          <span>26 nov 2026</span>
-          <span>·</span>
-          <span>5 min de leitura</span>
-        </div>
-      </header>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=ia">IA</a>
+            <h1 class="article-title">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</h1>
+            <p class="article-deck">Entenda por que a arquitetura lançada em 2017 mudou a computação moderna ao trocar leitura sequencial por relações de contexto.</p>
+            <div class="meta-line">
+              <span>Por CB</span>
+              <span>·</span>
+              <span>26 nov 2026</span>
+              <span>·</span>
+              <span>5 min de leitura</span>
+            </div>
+          </header>
 
-      <figure class="article-cover">
-        <img src="../assets/img/como-funciona-um-transformer.jpg" alt="Padrão geométrico arquitetônico em preto e branco com sombras marcadas" width="1200" height="675">
-        <figcaption class="media-caption">Mecanismos de atenção conectam palavras distantes na mesma frase em paralelo.</figcaption>
-      </figure>
+          <figure class="article-cover">
+            <img src="../assets/img/como-funciona-um-transformer.jpg" alt="Padrão geométrico arquitetônico em preto e branco com sombras marcadas" width="1200" height="675">
+            <figcaption class="media-caption">Mecanismos de atenção conectam palavras distantes na mesma frase em paralelo.</figcaption>
+          </figure>
 
-      <div class="article-body">
-        <p>Antes dos Transformers, redes neurais liam texto como uma pessoa acompanhando uma linha com o dedo: uma palavra por vez, tentando lembrar do início da frase até chegar ao ponto final. Em textos longos, a memória se perdia no caminho.</p>
+          <div class="article-body">
+            <p>Antes dos Transformers, redes neurais liam texto como uma pessoa acompanhando uma linha com o dedo: uma palavra por vez, tentando lembrar do início da frase até chegar ao ponto final. Em textos longos, a memória se perdia no caminho.</p>
       <p>A grande virada do mecanismo de autoatenção foi olhar para todas as palavras da janela de contexto ao mesmo tempo, calculando pesos de relevância entre elas. Quando você lê "o banco fechou porque o rio subiu", seu cérebro usa o contexto "rio" para definir o significado de "banco".</p>
-      <h2>Tokens, vetores e probabilidade</h2>
+      <h2 id="secao-1">Tokens, vetores e probabilidade</h2>
       <p>Um modelo de linguagem não enxerga letras como nós; ele fatia o texto em blocos chamados tokens e converte cada bloco em listas numéricas chamadas embeddings. Quanto mais próximos dois conceitos aparecem em textos reais, mais próximos ficam seus vetores.</p>
       <blockquote>"Prever a próxima palavra com precisão estatística exige construir, por dentro, um mapa surpreendentemente fiel de como o mundo funciona."</blockquote>
       <ul>
@@ -130,7 +132,7 @@
       <pre><code>// Intuição simplificada do peso de atenção
 score(Q, K) = softmax((Q * K^T) / sqrt(d_k)) * V</code></pre>
       <p>Dominar essa base ajuda a entender por que prompts claros funcionam melhor: você não está "conversando com uma mente", e sim guiando uma distribuição de probabilidades condicionada ao contexto fornecido.</p>
-      </div>
+          </div>
 
       <aside class="article-sources" aria-labelledby="titulo-fontes">
         <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
@@ -141,13 +143,46 @@ score(Q, K) = softmax((Q * K^T) / sqrt(d_k)) * V</code></pre>
         </ul>
       </aside>
 
-      <div class="share-bar" aria-label="Compartilhar artigo">
-        <span class="share-label">Compartilhar:</span>
-        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
-        <a class="btn btn-outline" href="https://wa.me/?text=Como%20funciona%20um%20Transformer%20sem%20mist%C3%A9rio%3A%20a%20mec%C3%A2nica%20da%20aten%C3%A7%C3%A3o%20explicada%20em%20cinco%20minutos%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcomo-funciona-um-transformer.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Como%20funciona%20um%20Transformer%20sem%20mist%C3%A9rio%3A%20a%20mec%C3%A2nica%20da%20aten%C3%A7%C3%A3o%20explicada%20em%20cinco%20minutos&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcomo-funciona-um-transformer.html" target="_blank" rel="noopener noreferrer">X</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcomo-funciona-um-transformer.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=Como%20funciona%20um%20Transformer%20sem%20mist%C3%A9rio%3A%20a%20mec%C3%A2nica%20da%20aten%C3%A7%C3%A3o%20explicada%20em%20cinco%20minutos%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcomo-funciona-um-transformer.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Como%20funciona%20um%20Transformer%20sem%20mist%C3%A9rio%3A%20a%20mec%C3%A2nica%20da%20aten%C3%A7%C3%A3o%20explicada%20em%20cinco%20minutos&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcomo-funciona-um-transformer.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcomo-funciona-um-transformer.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">IA</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=1">Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade</a></h3>
+                <div class="card-meta">6 min · 28 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">IA</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=3">Agentes autônomos saem do chat e assumem fluxos inteiros de engenharia e atendimento</a></h3>
+                <div class="card-meta">7 min · 24 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=4">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</a></h3>
+                <div class="card-meta">6 min · 21 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=18">O que é uma NPU? O guia direto para entender o terceiro cérebro do seu computador</a></h3>
+                <div class="card-meta">4 min · 16 nov 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
       </div>
     </article>
 
@@ -160,7 +195,7 @@ score(Q, K) = softmax((Q * K^T) / sqrt(d_k)) * V</code></pre>
         <div class="grid-3">
           <article class="card">
             <a href="../artigo.html?id=1" class="card-media" aria-label="Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade">
-              <img src="../assets/img/modelos-pequenos-ia-local.jpg" alt="Notebook aberto sobre mesa minimalista com luz natural lateral" loading="lazy" width="600" height="375">
+              <img src="../assets/img/modelos-pequenos-ia-local.jpg" alt="Notebook aberto sobre mesa minimalista com luz natural lateral" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">
@@ -173,7 +208,7 @@ score(Q, K) = softmax((Q * K^T) / sqrt(d_k)) * V</code></pre>
           </article>
           <article class="card">
             <a href="../artigo.html?id=3" class="card-media" aria-label="Agentes autônomos saem do chat e assumem fluxos inteiros de engenharia e atendimento">
-              <img src="../assets/img/agentes-autonomos-engenharia.jpg" alt="Estrutura metálica modular fotografada de baixo para cima contra céu claro" loading="lazy" width="600" height="375">
+              <img src="../assets/img/agentes-autonomos-engenharia.jpg" alt="Estrutura metálica modular fotografada de baixo para cima contra céu claro" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">
@@ -186,7 +221,7 @@ score(Q, K) = softmax((Q * K^T) / sqrt(d_k)) * V</code></pre>
           </article>
           <article class="card">
             <a href="../artigo.html?id=4" class="card-media" aria-label="RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos">
-              <img src="../assets/img/rag-vs-fine-tuning.jpg" alt="Prateleiras de arquivo organizadas em perspectiva linear" loading="lazy" width="600" height="375">
+              <img src="../assets/img/rag-vs-fine-tuning.jpg" alt="Prateleiras de arquivo organizadas em perspectiva linear" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">

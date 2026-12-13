@@ -98,26 +98,28 @@
 
   <main id="conteudo-principal">
     <article class="container">
-      <header class="article-header">
-        <a class="tag" href="../categoria.html?c=futuro">Futuro</a>
-        <h1 class="article-title">Alinhamento e Segurança Operacional em Agentes Autônomos</h1>
-        <p class="article-deck">Quando sistemas de IA ganham autonomia para encadear passos e acionar ferramentas externas, falhas deixam de ser apenas texto incorreto. Entenda como alinhamento, sandboxing e supervisão humana mantêm agentes sob controle.</p>
-        <div class="meta-line">
-          <span>Por CB</span>
-          <span>·</span>
-          <span>11 dez 2026</span>
-          <span>·</span>
-          <span>8 min de leitura</span>
-        </div>
-      </header>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=futuro">Futuro</a>
+            <h1 class="article-title">Alinhamento e Segurança Operacional em Agentes Autônomos</h1>
+            <p class="article-deck">Quando sistemas de IA ganham autonomia para encadear passos e acionar ferramentas externas, falhas deixam de ser apenas texto incorreto. Entenda como alinhamento, sandboxing e supervisão humana mantêm agentes sob controle.</p>
+            <div class="meta-line">
+              <span>Por CB</span>
+              <span>·</span>
+              <span>11 dez 2026</span>
+              <span>·</span>
+              <span>8 min de leitura</span>
+            </div>
+          </header>
 
-      <figure class="article-cover">
-        <img src="../assets/img/alinhamento-seguranca-agentes-cognitivos.jpg" alt="Painel modular de controle técnico em metal escovado com seletores de precisão em iluminação limpa de estúdio" width="1200" height="675">
-        <figcaption class="media-caption">Autonomia útil exige fronteiras claras de permissão, isolamento de execução e pontos explícitos de aprovação humana.</figcaption>
-      </figure>
+          <figure class="article-cover">
+            <img src="../assets/img/alinhamento-seguranca-agentes-cognitivos.jpg" alt="Painel modular de controle técnico em metal escovado com seletores de precisão em iluminação limpa de estúdio" width="1200" height="675">
+            <figcaption class="media-caption">Autonomia útil exige fronteiras claras de permissão, isolamento de execução e pontos explícitos de aprovação humana.</figcaption>
+          </figure>
 
-      <div class="article-body">
-        <div class="article-summary-box">
+          <div class="article-body">
+            <div class="article-summary-box">
   <h3>Em Resumo</h3>
   <ul>
     <li><strong>Da resposta passiva à ação no mundo real:</strong> Quando um modelo deixa de apenas sugerir texto e passa a ler arquivos, chamar APIs, enviar mensagens ou alterar registros, cada erro ganha consequência operacional direta.</li>
@@ -130,7 +132,7 @@
 
 <p>Nessa transição, <strong>alinhamento</strong> e <strong>segurança operacional</strong> deixam de ser temas puramente teóricos ou filosóficos sobre o futuro distante e tornam-se requisitos concretos de engenharia para evitar ações indesejadas, vazamento de dados, loops de execução e decisões fora de escopo.</p>
 
-<h2>Onde nascem os riscos em sistemas agênticos</h2>
+<h2 id="secao-1">Onde nascem os riscos em sistemas agênticos</h2>
 <p>Mesmo sem qualquer intenção maliciosa, um agente autônomo combina componentes probabilísticos (o modelo de raciocínio) com efeitos determinísticos no ambiente externo (gravar dados, disparar e-mails, mover arquivos ou executar comandos). Essa combinação cria quatro vetores típicos de falha operacional:</p>
 
 <ul>
@@ -142,7 +144,7 @@
 
 <blockquote>Autonomia sem fronteiras técnicas transforma qualquer ambiguidade de linguagem em risco operacional; maturidade em agentes significa desenhar sistemas que continuam seguros mesmo quando o modelo erra.</blockquote>
 
-<h2>Camadas de alinhamento e contenção arquitetural</h2>
+<h2 id="secao-2">Camadas de alinhamento e contenção arquitetural</h2>
 <p>Para operar agentes autônomos com previsibilidade, equipes de engenharia combinam técnicas de alinhamento no nível do modelo com barreiras determinísticas na infraestrutura ao redor dele:</p>
 
 <ul>
@@ -152,7 +154,7 @@
   <li><strong>Humano no circuito (<em>human-in-the-loop</em>) para ações irreversíveis:</strong> operações de leitura e rascunho podem rodar com fluidez, mas ações com impacto financeiro, externo ou destrutivo exigem confirmação explícita antes da execução.</li>
 </ul>
 
-<h2>Comparativo: níveis de autonomia e controles recomendados</h2>
+<h2 id="secao-3">Comparativo: níveis de autonomia e controles recomendados</h2>
 <p>Nem todo fluxo precisa do mesmo grau de liberdade. Ajustar o nível de autonomia ao risco da operação evita tanto travamentos desnecessários quanto exposição indevida:</p>
 
 <table>
@@ -192,7 +194,7 @@
   </tbody>
 </table>
 
-<h2>Na Prática: 5 regras para implantar agentes com segurança</h2>
+<h2 id="secao-4">Na Prática: 5 regras para implantar agentes com segurança</h2>
 <p>Antes de colocar um fluxo agêntico em operação contínua — seja em atendimento, desenvolvimento, análise documental ou automação interna — vale aplicar cinco salvaguardas objetivas:</p>
 
 <ol>
@@ -203,12 +205,12 @@
   <li><strong>Garanta botão de parada e reversão rápida:</strong> toda automação autônoma precisa de mecanismo simples para pausar execuções, revogar tokens de integração e desfazer alterações recentes.</li>
 </ol>
 
-<h2>Limites da evidência e desafios abertos</h2>
+<h2 id="secao-5">Limites da evidência e desafios abertos</h2>
 <p>Mesmo com avanços consistentes em alinhamento pós-treinamento e avaliações de segurança, nenhum modelo atual é imune a falhas de raciocínio sob contextos adversariais ou instruções ambíguas. Benchmarks controlados ajudam a comparar comportamentos, mas não cobrem todas as combinações imprevistas que surgem quando um agente interage com sistemas reais em produção.</p>
 
 <p>Por isso, a recomendação técnica consolidada entre pesquisadores e engenheiros de sistemas é tratar o alinhamento do modelo como uma camada importante, mas nunca como a única linha de defesa: a segurança real vem da arquitetura ao redor do modelo.</p>
 
-<h2>Perguntas Frequentes (Mini-FAQ)</h2>
+<h2 id="secao-6">Perguntas Frequentes (Mini-FAQ)</h2>
 <h3>Alinhamento de IA é apenas impedir respostas ofensivas?</h3>
 <p>Não. Em sistemas modernos e especialmente em agentes autônomos, alinhamento envolve garantir que o sistema compreenda e respeite a intenção real do operador, siga restrições operacionais, não invente fatos e não execute efeitos colaterais indesejados.</p>
 
@@ -220,7 +222,7 @@
 
 <h3>Como começar a usar agentes sem assumir riscos altos logo no início?</h3>
 <p>Comece nos níveis 1 e 2 (triagem, consulta, síntese e preparação de rascunhos revisados por humanos), meça taxa de acerto e falhas em casos reais e só amplie a autonomia gradualmente onde houver controles auditáveis.</p>
-      </div>
+          </div>
 
       <aside class="article-sources" aria-labelledby="titulo-fontes">
         <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
@@ -234,13 +236,56 @@
         </ul>
       </aside>
 
-      <div class="share-bar" aria-label="Compartilhar artigo">
-        <span class="share-label">Compartilhar:</span>
-        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
-        <a class="btn btn-outline" href="https://wa.me/?text=Alinhamento%20e%20Seguran%C3%A7a%20Operacional%20em%20Agentes%20Aut%C3%B4nomos%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Falinhamento-seguranca-agentes-cognitivos.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Alinhamento%20e%20Seguran%C3%A7a%20Operacional%20em%20Agentes%20Aut%C3%B4nomos&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Falinhamento-seguranca-agentes-cognitivos.html" target="_blank" rel="noopener noreferrer">X</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Falinhamento-seguranca-agentes-cognitivos.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=Alinhamento%20e%20Seguran%C3%A7a%20Operacional%20em%20Agentes%20Aut%C3%B4nomos%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Falinhamento-seguranca-agentes-cognitivos.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Alinhamento%20e%20Seguran%C3%A7a%20Operacional%20em%20Agentes%20Aut%C3%B4nomos&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Falinhamento-seguranca-agentes-cognitivos.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Falinhamento-seguranca-agentes-cognitivos.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+          <div class="sidebar-panel sidebar-panel--accent" id="article-toc-panel">
+            <h2 class="sidebar-heading">Neste artigo</h2>
+            <ol class="article-toc-list" id="article-toc-list">
+              <li><a class="article-toc-link" href="#secao-1"><span class="article-toc-num">01</span><span>Onde nascem os riscos em sistemas agênticos</span></a></li>
+              <li><a class="article-toc-link" href="#secao-2"><span class="article-toc-num">02</span><span>Camadas de alinhamento e contenção arquitetural</span></a></li>
+              <li><a class="article-toc-link" href="#secao-3"><span class="article-toc-num">03</span><span>Comparativo: níveis de autonomia e controles recomendados</span></a></li>
+              <li><a class="article-toc-link" href="#secao-4"><span class="article-toc-num">04</span><span>Na Prática: 5 regras para implantar agentes com segurança</span></a></li>
+              <li><a class="article-toc-link" href="#secao-5"><span class="article-toc-num">05</span><span>Limites da evidência e desafios abertos</span></a></li>
+              <li><a class="article-toc-link" href="#secao-6"><span class="article-toc-num">06</span><span>Perguntas Frequentes (Mini-FAQ)</span></a></li>
+            </ol>
+          </div>
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">Futuro</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=17">Energia para IA: como data centers estão redesenhando redes elétricas e apostando em calor reaproveitado</a></h3>
+                <div class="card-meta">6 min · 23 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=18">O que é uma NPU? O guia direto para entender o terceiro cérebro do seu computador</a></h3>
+                <div class="card-meta">4 min · 16 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a></h3>
+                <div class="card-meta">5 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=4">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</a></h3>
+                <div class="card-meta">6 min · 21 nov 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
       </div>
     </article>
 
@@ -253,7 +298,7 @@
         <div class="grid-3">
           <article class="card">
             <a href="../artigo.html?id=17" class="card-media" aria-label="Energia para IA: como data centers estão redesenhando redes elétricas e apostando em calor reaproveitado">
-              <img src="../assets/img/energia-para-ia-data-centers.jpg" alt="Torres de transmissão elétrica recortadas contra céu limpo ao entardecer" loading="lazy" width="600" height="375">
+              <img src="../assets/img/energia-para-ia-data-centers.jpg" alt="Torres de transmissão elétrica recortadas contra céu limpo ao entardecer" loading="lazy" width="640" height="360">
               <span class="tag">Futuro</span>
             </a>
             <div class="card-body">
@@ -266,7 +311,7 @@
           </article>
           <article class="card">
             <a href="../artigo.html?id=18" class="card-media" aria-label="O que é uma NPU? O guia direto para entender o terceiro cérebro do seu computador">
-              <img src="../assets/img/o-que-e-uma-npu.jpg" alt="Detalhe macro de placa minimalista escura com iluminação geométrica" loading="lazy" width="600" height="375">
+              <img src="../assets/img/o-que-e-uma-npu.jpg" alt="Detalhe macro de placa minimalista escura com iluminação geométrica" loading="lazy" width="640" height="360">
               <span class="tag">Futuro</span>
             </a>
             <div class="card-body">
@@ -279,7 +324,7 @@
           </article>
           <article class="card">
             <a href="../artigo.html?id=19" class="card-media" aria-label="Cidades com gêmeos digitais: simulações em tempo real ajudam a prever enchentes e ajustar semáforos">
-              <img src="../assets/img/cidades-gemeos-digitais.jpg" alt="Vista aérea geométrica de cruzamento urbano moderno em alto contraste" loading="lazy" width="600" height="375">
+              <img src="../assets/img/cidades-gemeos-digitais.jpg" alt="Vista aérea geométrica de cruzamento urbano moderno em alto contraste" loading="lazy" width="640" height="360">
               <span class="tag">Futuro</span>
             </a>
             <div class="card-body">

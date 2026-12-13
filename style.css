@@ -475,27 +475,118 @@ input {
 }
 
 /* --------------------------------------------------------------------------
-   6. MANCHETE PRINCIPAL (HERO)
+   6. CAPA EDITORIAL 3 COLUNAS (WIRED-INSPIRED) E MANCHETE PRINCIPAL
    -------------------------------------------------------------------------- */
 .hero-section {
-  padding-block: 2rem 3rem;
+  padding-block: 1.75rem 2.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.hero-col-center {
+  order: -1;
+}
+
+.hero-col-left,
+.hero-col-right {
+  border-top: 3px solid var(--border-strong);
+  padding-top: 0.85rem;
+}
+
+.hero-col-right {
+  border-top-color: var(--accent);
+}
+
+.hero-col-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.hero-col-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hero-col-link {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-text);
+}
+
+.hero-picks-stack {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.hero-pick-item {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-pick-item:last-child {
+  padding-bottom: 0.5rem;
+  border-bottom: 0;
+}
+
+.hero-pick-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.hero-pick-media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.hero-pick-item:hover .hero-pick-media img {
+  transform: scale(1.03);
+}
+
+.hero-pick-title {
+  margin: 0.45rem 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.015em;
 }
 
 .hero-card {
-  display: grid;
-  gap: 1.5rem;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
 }
 
 .hero-media {
   position: relative;
+  display: block;
   overflow: hidden;
   background-color: var(--bg-secondary);
 }
 
 .hero-media img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   transition: transform 350ms ease;
 }
@@ -518,19 +609,50 @@ input {
 }
 
 .hero-title {
-  margin: 0.5rem 0 1rem;
+  margin: 0.35rem 0 0.5rem;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-size: clamp(1.4rem, 2vw, 1.85rem);
   font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 
 .hero-deck {
-  margin: 0 0 1.25rem;
-  font-size: 1.15rem;
-  line-height: 1.55;
+  margin: 0 0 0.75rem;
+  font-size: 0.96rem;
+  line-height: 1.45;
   color: var(--text-secondary);
+}
+
+.hero-most-read-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.hero-most-read-item {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-most-read-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.hero-most-read-item .most-read-num {
+  font-size: 1.45rem;
+  min-width: 2rem;
+}
+
+.hero-most-read-item .most-read-title {
+  font-size: 0.96rem;
+  line-height: 1.25;
 }
 
 .meta-line {
@@ -563,6 +685,7 @@ input {
 .card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   background-color: var(--bg-secondary);
   border: 1px solid transparent;
   transition: transform var(--transition), border-color var(--transition);
@@ -581,7 +704,7 @@ input {
 
 .card-media img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   transition: transform 300ms ease;
 }
@@ -600,15 +723,15 @@ input {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 1.15rem;
+  padding: 1.15rem 1.15rem 1.35rem;
 }
 
 .card-title {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.75rem;
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.24;
   letter-spacing: -0.02em;
 }
 
@@ -621,6 +744,7 @@ input {
 
 .card-meta {
   margin-top: auto;
+  padding-top: 0.75rem;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--text-secondary);
@@ -782,30 +906,32 @@ input {
    11. PÁGINA DE ARTIGO (LEITURA LIMPA E CONFORTÁVEL)
    -------------------------------------------------------------------------- */
 .article-header {
-  padding-block: 2.5rem 1.5rem;
-  max-width: 900px;
-  margin-inline: auto;
+  padding-block: 0.25rem 1rem;
+  max-width: 100%;
+  margin-inline: 0;
 }
 
 .article-title {
-  margin: 0.75rem 0 1rem;
+  margin: 0.35rem 0 0.5rem;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 100%;
 }
 
 .article-deck {
-  margin: 0 0 1.5rem;
-  font-size: 1.25rem;
-  line-height: 1.5;
+  margin: 0 0 0.6rem;
+  font-size: 1.04rem;
+  line-height: 1.45;
   color: var(--text-secondary);
+  max-width: 100%;
 }
 
 .article-cover {
-  max-width: 1020px;
-  margin: 0 auto 2.5rem;
+  max-width: 100%;
+  margin: 0 0 1.4rem;
 }
 
 .article-cover img {
@@ -814,16 +940,31 @@ input {
   object-fit: cover;
 }
 
-.article-body {
-  max-width: var(--article-max);
+.article-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  max-width: 1240px;
   margin-inline: auto;
+  padding-top: 1.5rem;
+  align-items: start;
+}
+
+.article-main {
+  min-width: 0;
+}
+
+.article-body {
+  max-width: 100%;
+  margin-inline: 0;
   font-family: var(--font-body);
   font-size: 18px;
   line-height: 1.7;
+  overflow-wrap: break-word;
 }
 
 .article-body p {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.45rem;
 }
 
 .article-body h2 {
@@ -832,6 +973,7 @@ input {
   font-size: 1.65rem;
   line-height: 1.2;
   letter-spacing: -0.02em;
+  scroll-margin-top: 96px;
 }
 
 .article-body h3 {
@@ -839,6 +981,98 @@ input {
   font-family: var(--font-display);
   font-size: 1.22rem;
   line-height: 1.25;
+  scroll-margin-top: 96px;
+}
+
+.article-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sidebar-panel {
+  background-color: var(--bg-secondary);
+  border-top: 3px solid var(--border-strong);
+  padding: 1.15rem 1.25rem;
+}
+
+.sidebar-panel--accent {
+  border-top-color: var(--accent);
+}
+
+.sidebar-heading {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.article-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.article-toc-link {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  font-size: 0.88rem;
+  line-height: 1.38;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.article-toc-link:hover,
+.article-toc-link:focus-visible {
+  color: var(--accent-text);
+}
+
+.article-toc-num {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.sidebar-related-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.sidebar-related-item {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sidebar-related-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.sidebar-related-title {
+  margin: 0.35rem 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.ad-slot-editorial:empty {
+  display: none;
+}
+
+.ad-slot-editorial {
+  width: 100%;
+  min-height: 250px;
 }
 
 .article-body code {
@@ -857,8 +1091,8 @@ input {
 }
 
 .article-summary-box {
-  margin: 0 0 2rem;
-  padding: 1.25rem 1.5rem;
+  margin: 0 0 1.35rem;
+  padding: 1rem 1.25rem;
   background-color: var(--bg-secondary);
   border-left: 5px solid var(--accent);
 }
@@ -877,7 +1111,7 @@ input {
 .article-body table {
   width: 100%;
   border-collapse: collapse;
-  margin: 2rem 0;
+  margin: 1.5rem 0;
   font-family: var(--font-ui);
   font-size: 0.92rem;
   line-height: 1.45;
@@ -908,19 +1142,19 @@ input {
 }
 
 .article-body blockquote {
-  margin: 2rem 0;
-  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  padding: 1.2rem 1.45rem;
   background-color: var(--bg-secondary);
   border-left: 5px solid var(--accent);
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.42;
 }
 
 .article-body ul,
 .article-body ol {
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.45rem;
   padding-left: 1.4rem;
 }
 
@@ -929,7 +1163,7 @@ input {
 }
 
 .article-body pre {
-  margin: 1.75rem 0;
+  margin: 1.5rem 0;
   padding: 1.25rem;
   background-color: var(--bg-code);
   color: #F5F5F5;
@@ -941,8 +1175,8 @@ input {
 }
 
 .article-sources {
-  max-width: var(--article-max);
-  margin: 2.5rem auto 0;
+  max-width: 100%;
+  margin: 2.25rem 0 0;
   padding: 1.35rem 1.5rem;
   background-color: var(--bg-secondary);
   border-left: 4px solid var(--accent);
@@ -971,8 +1205,8 @@ input {
 }
 
 .share-bar {
-  max-width: var(--article-max);
-  margin: 3rem auto 0;
+  max-width: 100%;
+  margin: 2.5rem 0 0;
   padding-top: 1.5rem;
   border-top: 2px solid var(--border-strong);
   display: flex;
@@ -1164,11 +1398,6 @@ input {
 }
 
 @media (min-width: 900px) {
-  .hero-card {
-    grid-template-columns: 1.25fr 1fr;
-    gap: 2.5rem;
-  }
-
   .grid-3 {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1187,6 +1416,27 @@ input {
 
   .footer-grid {
     grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-editorial-grid {
+    grid-template-columns: minmax(230px, 0.95fr) minmax(0, 1.9fr) minmax(230px, 0.95fr);
+    gap: 2rem;
+  }
+
+  .hero-col-center {
+    order: 0;
+  }
+
+  .article-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 2.5rem;
+  }
+
+  .article-sidebar {
+    position: sticky;
+    top: 96px;
   }
 }
 

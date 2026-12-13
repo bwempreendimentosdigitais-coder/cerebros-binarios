@@ -98,28 +98,30 @@
 
   <main id="conteudo-principal">
     <article class="container">
-      <header class="article-header">
-        <a class="tag" href="../categoria.html?c=seguranca">Segurança</a>
-        <h1 class="article-title">Arquitetura Zero Trust em APIs de agentes: como isolar chaves e permissões em fluxos automatizados</h1>
-        <p class="article-deck">Quando sistemas autônomos chamam ferramentas externas, credenciais amplas viram risco crítico; tokens efêmeros e escopo mínimo tornam-se regra básica.</p>
-        <div class="meta-line">
-          <span>Por CB</span>
-          <span>·</span>
-          <span>05 dez 2026</span>
-          <span>·</span>
-          <span>6 min de leitura</span>
-        </div>
-      </header>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=seguranca">Segurança</a>
+            <h1 class="article-title">Arquitetura Zero Trust em APIs de agentes: como isolar chaves e permissões em fluxos automatizados</h1>
+            <p class="article-deck">Quando sistemas autônomos chamam ferramentas externas, credenciais amplas viram risco crítico; tokens efêmeros e escopo mínimo tornam-se regra básica.</p>
+            <div class="meta-line">
+              <span>Por CB</span>
+              <span>·</span>
+              <span>05 dez 2026</span>
+              <span>·</span>
+              <span>6 min de leitura</span>
+            </div>
+          </header>
 
-      <figure class="article-cover">
-        <img src="../assets/img/zero-trust-em-apis-de-agentes.jpg" alt="Estrutura metálica geométrica em preto e branco simbolizando camadas de isolamento" width="1200" height="675">
-        <figcaption class="media-caption">Credenciais temporárias e validação de contexto limitam o raio de impacto de falhas em agentes.</figcaption>
-      </figure>
+          <figure class="article-cover">
+            <img src="../assets/img/zero-trust-em-apis-de-agentes.jpg" alt="Estrutura metálica geométrica em preto e branco simbolizando camadas de isolamento" width="1200" height="675">
+            <figcaption class="media-caption">Credenciais temporárias e validação de contexto limitam o raio de impacto de falhas em agentes.</figcaption>
+          </figure>
 
-      <div class="article-body">
-        <p>Conectar modelos de linguagem a bancos de dados, repositórios e APIs corporativas multiplicou a superfície de ataque de aplicações modernas. O erro mais comum em protótipos iniciais é entregar uma chave estática de administrador para o agente executar tarefas simples.</p><p>Em arquiteturas maduras baseadas em Zero Trust, nenhuma chamada de ferramenta é confiável por padrão. Cada ação recebe um token efêmero com duração de segundos, restrito exatamente ao recurso necessário e validado por um proxy determinístico fora do alcance do prompt.</p><h2>Defesa contra injeção indireta</h2><p>Mesmo que um documento externo tente enganar o modelo com instruções ocultas, a camada de políticas impede leitura de tabelas não autorizadas ou exfiltração de dados para domínios desconhecidos.</p><pre><code>// Política de escopo mínimo para execução de ferramenta
+          <div class="article-body">
+            <p>Conectar modelos de linguagem a bancos de dados, repositórios e APIs corporativas multiplicou a superfície de ataque de aplicações modernas. O erro mais comum em protótipos iniciais é entregar uma chave estática de administrador para o agente executar tarefas simples.</p><p>Em arquiteturas maduras baseadas em Zero Trust, nenhuma chamada de ferramenta é confiável por padrão. Cada ação recebe um token efêmero com duração de segundos, restrito exatamente ao recurso necessário e validado por um proxy determinístico fora do alcance do prompt.</p><h2 id="secao-1">Defesa contra injeção indireta</h2><p>Mesmo que um documento externo tente enganar o modelo com instruções ocultas, a camada de políticas impede leitura de tabelas não autorizadas ou exfiltração de dados para domínios desconhecidos.</p><pre><code>// Política de escopo mínimo para execução de ferramenta
 { "action": "tickets.read", "ttl_seconds": 30, "egress_allowlist": ["api.interno.local"] }</code></pre>
-      </div>
+          </div>
 
       <aside class="article-sources" aria-labelledby="titulo-fontes">
         <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
@@ -131,13 +133,46 @@
         </ul>
       </aside>
 
-      <div class="share-bar" aria-label="Compartilhar artigo">
-        <span class="share-label">Compartilhar:</span>
-        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
-        <a class="btn btn-outline" href="https://wa.me/?text=Arquitetura%20Zero%20Trust%20em%20APIs%20de%20agentes%3A%20como%20isolar%20chaves%20e%20permiss%C3%B5es%20em%20fluxos%20automatizados%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fzero-trust-em-apis-de-agentes.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Arquitetura%20Zero%20Trust%20em%20APIs%20de%20agentes%3A%20como%20isolar%20chaves%20e%20permiss%C3%B5es%20em%20fluxos%20automatizados&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fzero-trust-em-apis-de-agentes.html" target="_blank" rel="noopener noreferrer">X</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fzero-trust-em-apis-de-agentes.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=Arquitetura%20Zero%20Trust%20em%20APIs%20de%20agentes%3A%20como%20isolar%20chaves%20e%20permiss%C3%B5es%20em%20fluxos%20automatizados%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fzero-trust-em-apis-de-agentes.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Arquitetura%20Zero%20Trust%20em%20APIs%20de%20agentes%3A%20como%20isolar%20chaves%20e%20permiss%C3%B5es%20em%20fluxos%20automatizados&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fzero-trust-em-apis-de-agentes.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fzero-trust-em-apis-de-agentes.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">Segurança</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=11">Criptografia pós-quântica deixa de ser teoria e entra na lista obrigatória de bancos e governos</a></h3>
+                <div class="card-meta">7 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Segurança</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=12">Phishing hiperpersonalizado com IA exige que empresas troquem senhas por passkeys de vez</a></h3>
+                <div class="card-meta">6 min · 19 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a></h3>
+                <div class="card-meta">5 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=4">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</a></h3>
+                <div class="card-meta">6 min · 21 nov 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
       </div>
     </article>
 
@@ -150,7 +185,7 @@
         <div class="grid-3">
           <article class="card">
             <a href="../artigo.html?id=11" class="card-media" aria-label="Criptografia pós-quântica deixa de ser teoria e entra na lista obrigatória de bancos e governos">
-              <img src="../assets/img/criptografia-pos-quantica.jpg" alt="Grade geométrica metálica em alto contraste preto e branco" loading="lazy" width="600" height="375">
+              <img src="../assets/img/criptografia-pos-quantica.jpg" alt="Grade geométrica metálica em alto contraste preto e branco" loading="lazy" width="640" height="360">
               <span class="tag">Segurança</span>
             </a>
             <div class="card-body">
@@ -163,7 +198,7 @@
           </article>
           <article class="card">
             <a href="../artigo.html?id=12" class="card-media" aria-label="Phishing hiperpersonalizado com IA exige que empresas troquem senhas por passkeys de vez">
-              <img src="../assets/img/phishing-ia-e-passkeys.jpg" alt="Chave metálica minimalista sobre superfície escura fosca" loading="lazy" width="600" height="375">
+              <img src="../assets/img/phishing-ia-e-passkeys.jpg" alt="Chave metálica minimalista sobre superfície escura fosca" loading="lazy" width="640" height="360">
               <span class="tag">Segurança</span>
             </a>
             <div class="card-body">
@@ -176,7 +211,7 @@
           </article>
           <article class="card">
             <a href="../artigo.html?id=13" class="card-media" aria-label="Auditorias automatizadas de código encontram falhas antigas, mas criam nova corrida armamentista">
-              <img src="../assets/img/auditorias-automatizadas-codigo.jpg" alt="Tela escura com linhas limpas de código-fonte em monitor" loading="lazy" width="600" height="375">
+              <img src="../assets/img/auditorias-automatizadas-codigo.jpg" alt="Tela escura com linhas limpas de código-fonte em monitor" loading="lazy" width="640" height="360">
               <span class="tag">Segurança</span>
             </a>
             <div class="card-body">

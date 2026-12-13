@@ -98,27 +98,29 @@
 
   <main id="conteudo-principal">
     <article class="container">
-      <header class="article-header">
-        <a class="tag" href="../categoria.html?c=ia">IA</a>
-        <h1 class="article-title">Agentes de IA em ambientes reais: por que permissões e validação importam mais que autonomia total</h1>
-        <p class="article-deck">Combinar modelos de linguagem com ferramentas externas exige limites de escopo, observabilidade e controle de custos em cada etapa.</p>
-        <div class="meta-line">
-          <span>Por CB</span>
-          <span>·</span>
-          <span>05 dez 2026</span>
-          <span>·</span>
-          <span>6 min de leitura</span>
-        </div>
-      </header>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=ia">IA</a>
+            <h1 class="article-title">Agentes de IA em ambientes reais: por que permissões e validação importam mais que autonomia total</h1>
+            <p class="article-deck">Combinar modelos de linguagem com ferramentas externas exige limites de escopo, observabilidade e controle de custos em cada etapa.</p>
+            <div class="meta-line">
+              <span>Por CB</span>
+              <span>·</span>
+              <span>05 dez 2026</span>
+              <span>·</span>
+              <span>6 min de leitura</span>
+            </div>
+          </header>
 
-      <figure class="article-cover">
-        <img src="../assets/img/agentes-ia-tarefas-encadeadas-confiabilidade.jpg" alt="Estrutura arquitetônica geométrica em alto contraste preto e branco" width="1200" height="675">
-        <figcaption class="media-caption">Pipelines controlados transformam modelos de linguagem em operadores auditáveis.</figcaption>
-      </figure>
+          <figure class="article-cover">
+            <img src="../assets/img/agentes-ia-tarefas-encadeadas-confiabilidade.jpg" alt="Estrutura arquitetônica geométrica em alto contraste preto e branco" width="1200" height="675">
+            <figcaption class="media-caption">Pipelines controlados transformam modelos de linguagem em operadores auditáveis.</figcaption>
+          </figure>
 
-      <div class="article-body">
-        <p>Os sistemas de inteligência artificial estão deixando de responder apenas a comandos isolados para executar tarefas encadeadas em ambientes reais. Na prática, isso significa combinar modelos de linguagem com ferramentas externas, memória de contexto, regras de permissão e validação antes de qualquer ação irreversível.</p><h2>O que muda quando o modelo passa a agir</h2><p>Em uma interação tradicional de pergunta e resposta, o risco de erro fica concentrado no texto exibido na tela. Quando um agente lê arquivos, consulta APIs, altera registros ou dispara rotinas automatizadas, uma interpretação imprecisa pode gerar efeito cascata em segundos.</p><p>Por isso, arquiteturas maduras tratam o modelo como um componente de raciocínio e planejamento dentro de um pipeline controlado, e não como um operador sem supervisão. Limites claros de escopo, logs auditáveis e etapas de confirmação humana em ações sensíveis definem a diferença entre demonstração e operação confiável.</p><h2>Latência, custo e confiabilidade em cadeia</h2><p>Sistemas baseados em múltiplos passos consomem mais tokens e acumulam latência a cada chamada de ferramenta. Se um passo intermediário falha ou retorna dado ambíguo, repetir a cadeia inteira sem diagnóstico encarece o uso e degrada a experiência do usuário.</p><ul><li><strong>Controle de permissões:</strong> restringir acessos de leitura e escrita ao mínimo necessário para cada tarefa.</li><li><strong>Validação de saída:</strong> checar formatos, valores e regras de negócio antes de executar comandos externos.</li><li><strong>Observabilidade:</strong> registrar entradas, decisões intermediárias e falhas para depuração objetiva.</li></ul><h2>O que observar nos próximos ciclos</h2><p>A evolução mais relevante dos agentes de IA não está apenas em modelos maiores, mas em padrões de confiabilidade, recuperação precisa de informação e avaliação contínua em tarefas reais. Equipes técnicas e leitores atentos ao setor devem acompanhar menos o discurso de autonomia total e mais a capacidade de prever falhas e auditar resultados.</p>
-      </div>
+          <div class="article-body">
+            <p>Os sistemas de inteligência artificial estão deixando de responder apenas a comandos isolados para executar tarefas encadeadas em ambientes reais. Na prática, isso significa combinar modelos de linguagem com ferramentas externas, memória de contexto, regras de permissão e validação antes de qualquer ação irreversível.</p><h2 id="secao-1">O que muda quando o modelo passa a agir</h2><p>Em uma interação tradicional de pergunta e resposta, o risco de erro fica concentrado no texto exibido na tela. Quando um agente lê arquivos, consulta APIs, altera registros ou dispara rotinas automatizadas, uma interpretação imprecisa pode gerar efeito cascata em segundos.</p><p>Por isso, arquiteturas maduras tratam o modelo como um componente de raciocínio e planejamento dentro de um pipeline controlado, e não como um operador sem supervisão. Limites claros de escopo, logs auditáveis e etapas de confirmação humana em ações sensíveis definem a diferença entre demonstração e operação confiável.</p><h2 id="secao-2">Latência, custo e confiabilidade em cadeia</h2><p>Sistemas baseados em múltiplos passos consomem mais tokens e acumulam latência a cada chamada de ferramenta. Se um passo intermediário falha ou retorna dado ambíguo, repetir a cadeia inteira sem diagnóstico encarece o uso e degrada a experiência do usuário.</p><ul><li><strong>Controle de permissões:</strong> restringir acessos de leitura e escrita ao mínimo necessário para cada tarefa.</li><li><strong>Validação de saída:</strong> checar formatos, valores e regras de negócio antes de executar comandos externos.</li><li><strong>Observabilidade:</strong> registrar entradas, decisões intermediárias e falhas para depuração objetiva.</li></ul><h2 id="secao-3">O que observar nos próximos ciclos</h2><p>A evolução mais relevante dos agentes de IA não está apenas em modelos maiores, mas em padrões de confiabilidade, recuperação precisa de informação e avaliação contínua em tarefas reais. Equipes técnicas e leitores atentos ao setor devem acompanhar menos o discurso de autonomia total e mais a capacidade de prever falhas e auditar resultados.</p>
+          </div>
 
       <aside class="article-sources" aria-labelledby="titulo-fontes">
         <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
@@ -130,13 +132,53 @@
         </ul>
       </aside>
 
-      <div class="share-bar" aria-label="Compartilhar artigo">
-        <span class="share-label">Compartilhar:</span>
-        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
-        <a class="btn btn-outline" href="https://wa.me/?text=Agentes%20de%20IA%20em%20ambientes%20reais%3A%20por%20que%20permiss%C3%B5es%20e%20valida%C3%A7%C3%A3o%20importam%20mais%20que%20autonomia%20total%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-ia-tarefas-encadeadas-confiabilidade.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Agentes%20de%20IA%20em%20ambientes%20reais%3A%20por%20que%20permiss%C3%B5es%20e%20valida%C3%A7%C3%A3o%20importam%20mais%20que%20autonomia%20total&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-ia-tarefas-encadeadas-confiabilidade.html" target="_blank" rel="noopener noreferrer">X</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-ia-tarefas-encadeadas-confiabilidade.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=Agentes%20de%20IA%20em%20ambientes%20reais%3A%20por%20que%20permiss%C3%B5es%20e%20valida%C3%A7%C3%A3o%20importam%20mais%20que%20autonomia%20total%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-ia-tarefas-encadeadas-confiabilidade.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Agentes%20de%20IA%20em%20ambientes%20reais%3A%20por%20que%20permiss%C3%B5es%20e%20valida%C3%A7%C3%A3o%20importam%20mais%20que%20autonomia%20total&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-ia-tarefas-encadeadas-confiabilidade.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-ia-tarefas-encadeadas-confiabilidade.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+          <div class="sidebar-panel sidebar-panel--accent" id="article-toc-panel">
+            <h2 class="sidebar-heading">Neste artigo</h2>
+            <ol class="article-toc-list" id="article-toc-list">
+              <li><a class="article-toc-link" href="#secao-1"><span class="article-toc-num">01</span><span>O que muda quando o modelo passa a agir</span></a></li>
+              <li><a class="article-toc-link" href="#secao-2"><span class="article-toc-num">02</span><span>Latência, custo e confiabilidade em cadeia</span></a></li>
+              <li><a class="article-toc-link" href="#secao-3"><span class="article-toc-num">03</span><span>O que observar nos próximos ciclos</span></a></li>
+            </ol>
+          </div>
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">IA</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=1">Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade</a></h3>
+                <div class="card-meta">6 min · 28 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a></h3>
+                <div class="card-meta">5 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=4">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</a></h3>
+                <div class="card-meta">6 min · 21 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=18">O que é uma NPU? O guia direto para entender o terceiro cérebro do seu computador</a></h3>
+                <div class="card-meta">4 min · 16 nov 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
       </div>
     </article>
 
@@ -149,7 +191,7 @@
         <div class="grid-3">
           <article class="card">
             <a href="../artigo.html?id=1" class="card-media" aria-label="Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade">
-              <img src="../assets/img/modelos-pequenos-ia-local.jpg" alt="Notebook aberto sobre mesa minimalista com luz natural lateral" loading="lazy" width="600" height="375">
+              <img src="../assets/img/modelos-pequenos-ia-local.jpg" alt="Notebook aberto sobre mesa minimalista com luz natural lateral" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">
@@ -162,7 +204,7 @@
           </article>
           <article class="card">
             <a href="../artigo.html?id=2" class="card-media" aria-label="Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos">
-              <img src="../assets/img/como-funciona-um-transformer.jpg" alt="Padrão geométrico arquitetônico em preto e branco com sombras marcadas" loading="lazy" width="600" height="375">
+              <img src="../assets/img/como-funciona-um-transformer.jpg" alt="Padrão geométrico arquitetônico em preto e branco com sombras marcadas" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">
@@ -175,7 +217,7 @@
           </article>
           <article class="card">
             <a href="../artigo.html?id=3" class="card-media" aria-label="Agentes autônomos saem do chat e assumem fluxos inteiros de engenharia e atendimento">
-              <img src="../assets/img/agentes-autonomos-engenharia.jpg" alt="Estrutura metálica modular fotografada de baixo para cima contra céu claro" loading="lazy" width="600" height="375">
+              <img src="../assets/img/agentes-autonomos-engenharia.jpg" alt="Estrutura metálica modular fotografada de baixo para cima contra céu claro" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">

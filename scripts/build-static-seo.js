@@ -317,7 +317,7 @@ function renderFooter(prefix = '', email = 'redacao@cerebrosbinarios.com.br') {
 function renderCardHtml(art, prefix = '') {
   return `          <article class="card">
             <a href="${prefix}artigo.html?id=${art.id}" class="card-media" aria-label="${escapeHtml(art.title)}">
-              <img src="${prefix}${escapeHtml(art.image)}" alt="${escapeHtml(art.imageAlt)}" loading="lazy" width="600" height="375">
+              <img src="${prefix}${escapeHtml(art.image)}" alt="${escapeHtml(art.imageAlt)}" loading="lazy" width="640" height="360">
               <span class="tag">${escapeHtml(art.categoryLabel)}</span>
             </a>
             <div class="card-body">
@@ -383,6 +383,42 @@ function generateStaticArticlePages(data) {
     const sameCat = data.articles.filter((a) => a.category === art.category && a.id !== art.id);
     const others = data.articles.filter((a) => a.category !== art.category && a.id !== art.id);
     const related = [...sameCat, ...others].slice(0, 3);
+    const entendaGuides = data.articles.filter(
+      (a) => a.isEntenda && a.id !== art.id && !sameCat.slice(0, 2).some((s) => s.id === a.id)
+    );
+    const lateralItems = [...sameCat.slice(0, 2), ...entendaGuides.slice(0, 2)].slice(0, 4);
+
+    let secIndex = 0;
+    const tocHeadings = [];
+    const preparedContent = art.content
+      .replace(/href="(artigo\.html|categoria\.html|sobre\.html|contato\.html|privacidade\.html)/g, 'href="../$1')
+      .replace(/<h2(\b[^>]*)>([\s\S]*?)<\/h2>/gi, (full, attrs, inner) => {
+        secIndex++;
+        const idMatch = attrs.match(/\bid="([^"]+)"/i);
+        const secId = idMatch ? idMatch[1] : `secao-${secIndex}`;
+        const plainTitle = inner.replace(/<[^>]+>/g, '').trim();
+        tocHeadings.push({ id: secId, title: plainTitle });
+        const nextAttrs = idMatch ? attrs : `${attrs} id="${secId}"`;
+        return `<h2${nextAttrs}>${inner}</h2>`;
+      });
+
+    const tocHtml = tocHeadings.length >= 2
+      ? `          <div class="sidebar-panel sidebar-panel--accent" id="article-toc-panel">
+            <h2 class="sidebar-heading">Neste artigo</h2>
+            <ol class="article-toc-list" id="article-toc-list">
+${tocHeadings.map((h, i) => `              <li><a class="article-toc-link" href="#${escapeHtml(h.id)}"><span class="article-toc-num">0${i + 1}</span><span>${escapeHtml(h.title)}</span></a></li>`).join('\n')}
+            </ol>
+          </div>`
+      : '';
+
+    const lateralHtml = lateralItems
+      .map((item) => `              <li class="sidebar-related-item">
+                <span class="tag">${item.isEntenda ? 'Entenda' : escapeHtml(item.categoryLabel)}</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=${item.id}">${escapeHtml(item.title)}</a></h3>
+                <div class="card-meta">${escapeHtml(item.readTime)} · ${escapeHtml(item.date)}</div>
+              </li>`)
+      .join('\n');
+
     const shareUrl = encodeURIComponent(canonicalUrl);
     const shareTitle = encodeURIComponent(art.title);
 
@@ -407,37 +443,53 @@ ${renderHeader('../')}
 
   <main id="conteudo-principal">
     <article class="container">
-      <header class="article-header">
-        <a class="tag" href="../categoria.html?c=${escapeHtml(art.category)}">${escapeHtml(art.categoryLabel)}</a>
-        <h1 class="article-title">${escapeHtml(art.title)}</h1>
-        <p class="article-deck">${escapeHtml(art.summary)}</p>
-        <div class="meta-line">
-          <span>Por ${escapeHtml(art.author)}</span>
-          <span>·</span>
-          <span>${escapeHtml(art.date)}</span>
-          <span>·</span>
-          <span>${escapeHtml(art.readTime)} de leitura</span>
-        </div>
-      </header>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=${escapeHtml(art.category)}">${escapeHtml(art.categoryLabel)}</a>
+            <h1 class="article-title">${escapeHtml(art.title)}</h1>
+            <p class="article-deck">${escapeHtml(art.summary)}</p>
+            <div class="meta-line">
+              <span>Por ${escapeHtml(art.author)}</span>
+              <span>·</span>
+              <span>${escapeHtml(art.date)}</span>
+              <span>·</span>
+              <span>${escapeHtml(art.readTime)} de leitura</span>
+            </div>
+          </header>
 
-      <figure class="article-cover">
-        <img src="../${escapeHtml(art.image)}" alt="${escapeHtml(art.imageAlt)}" width="1200" height="675">
-        <figcaption class="media-caption">${escapeHtml(art.imageCaption)}</figcaption>
-      </figure>
+          <figure class="article-cover">
+            <img src="../${escapeHtml(art.image)}" alt="${escapeHtml(art.imageAlt)}" width="1200" height="675">
+            <figcaption class="media-caption">${escapeHtml(art.imageCaption)}</figcaption>
+          </figure>
 
-      <div class="article-body">
-        ${art.content.replace(/href="(artigo\.html|categoria\.html|sobre\.html|contato\.html|privacidade\.html)/g, 'href="../$1')}
-      </div>
+          <div class="article-body">
+            ${preparedContent}
+          </div>
 
 ${renderArticleSourcesHtml(art)}
 
-      <div class="share-bar" aria-label="Compartilhar artigo">
-        <span class="share-label">Compartilhar:</span>
-        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
-        <a class="btn btn-outline" href="https://wa.me/?text=${shareTitle}%20${shareUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrl}" target="_blank" rel="noopener noreferrer">X</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=${shareTitle}%20${shareUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrl}" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+${tocHtml}
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+${lateralHtml}
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
       </div>
     </article>
 

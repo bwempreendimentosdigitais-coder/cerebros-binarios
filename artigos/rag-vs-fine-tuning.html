@@ -98,28 +98,30 @@
 
   <main id="conteudo-principal">
     <article class="container">
-      <header class="article-header">
-        <a class="tag" href="../categoria.html?c=ia">IA</a>
-        <h1 class="article-title">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</h1>
-        <p class="article-deck">Guia prático para evitar gastos desnecessários ao conectar modelos de IA aos dados internos de um projeto ou empresa.</p>
-        <div class="meta-line">
-          <span>Por CB</span>
-          <span>·</span>
-          <span>21 nov 2026</span>
-          <span>·</span>
-          <span>6 min de leitura</span>
-        </div>
-      </header>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=ia">IA</a>
+            <h1 class="article-title">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</h1>
+            <p class="article-deck">Guia prático para evitar gastos desnecessários ao conectar modelos de IA aos dados internos de um projeto ou empresa.</p>
+            <div class="meta-line">
+              <span>Por CB</span>
+              <span>·</span>
+              <span>21 nov 2026</span>
+              <span>·</span>
+              <span>6 min de leitura</span>
+            </div>
+          </header>
 
-      <figure class="article-cover">
-        <img src="../assets/img/rag-vs-fine-tuning.jpg" alt="Prateleiras de arquivo organizadas em perspectiva linear" width="1200" height="675">
-        <figcaption class="media-caption">Recuperação semântica mantém respostas atualizadas sem retreinar o modelo inteiro.</figcaption>
-      </figure>
+          <figure class="article-cover">
+            <img src="../assets/img/rag-vs-fine-tuning.jpg" alt="Prateleiras de arquivo organizadas em perspectiva linear" width="1200" height="675">
+            <figcaption class="media-caption">Recuperação semântica mantém respostas atualizadas sem retreinar o modelo inteiro.</figcaption>
+          </figure>
 
-      <div class="article-body">
-        <p>Quase toda equipe que começa um projeto com IA faz a mesma pergunta na primeira semana: precisamos treinar um modelo próprio? Na maioria absoluta dos casos, a resposta curta é não.</p>
+          <div class="article-body">
+            <p>Quase toda equipe que começa um projeto com IA faz a mesma pergunta na primeira semana: precisamos treinar um modelo próprio? Na maioria absoluta dos casos, a resposta curta é não.</p>
       <p>O método conhecido como RAG (Retrieval-Augmented Generation) resolve o problema de conhecimento atualizado buscando trechos relevantes em uma base indexada e inserindo-os no contexto da pergunta. Mudou o preço ou a política interna? Basta reindexar o documento em segundos.</p>
-      <h2>Onde o Fine-Tuning realmente brilha</h2>
+      <h2 id="secao-1">Onde o Fine-Tuning realmente brilha</h2>
       <p>Ajustar os pesos do modelo faz sentido quando você quer ensinar um estilo de escrita muito específico, um formato rígido de saída ou um jargão técnico que o modelo base costuma errar. Ele ensina comportamento, não fatos voláteis.</p>
       <ul>
         <li>Use RAG para manuais, catálogos, leis e bases vivas.</li>
@@ -130,7 +132,7 @@
 const trechos = await vectorDB.search(perguntaUsuario, { topK: 4 });
 const resposta = await llm.generate({ contexto: trechos, pergunta: perguntaUsuario });</code></pre>
       <p>Começar simples com busca híbrida (texto + vetores) economiza meses de engenharia e evita manter modelos caros que envelhecem rápido.</p>
-      </div>
+          </div>
 
       <aside class="article-sources" aria-labelledby="titulo-fontes">
         <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
@@ -141,13 +143,46 @@ const resposta = await llm.generate({ contexto: trechos, pergunta: perguntaUsuar
         </ul>
       </aside>
 
-      <div class="share-bar" aria-label="Compartilhar artigo">
-        <span class="share-label">Compartilhar:</span>
-        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
-        <a class="btn btn-outline" href="https://wa.me/?text=RAG%20vs.%20Fine-Tuning%3A%20quando%20vale%20ajustar%20pesos%20e%20quando%20basta%20indexar%20seus%20documentos%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Frag-vs-fine-tuning.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=RAG%20vs.%20Fine-Tuning%3A%20quando%20vale%20ajustar%20pesos%20e%20quando%20basta%20indexar%20seus%20documentos&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Frag-vs-fine-tuning.html" target="_blank" rel="noopener noreferrer">X</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Frag-vs-fine-tuning.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=RAG%20vs.%20Fine-Tuning%3A%20quando%20vale%20ajustar%20pesos%20e%20quando%20basta%20indexar%20seus%20documentos%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Frag-vs-fine-tuning.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=RAG%20vs.%20Fine-Tuning%3A%20quando%20vale%20ajustar%20pesos%20e%20quando%20basta%20indexar%20seus%20documentos&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Frag-vs-fine-tuning.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Frag-vs-fine-tuning.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">IA</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=1">Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade</a></h3>
+                <div class="card-meta">6 min · 28 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a></h3>
+                <div class="card-meta">5 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=18">O que é uma NPU? O guia direto para entender o terceiro cérebro do seu computador</a></h3>
+                <div class="card-meta">4 min · 16 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=21">Inferência em tempo de teste: por que modelos que pensam antes de responder mudam o custo da IA</a></h3>
+                <div class="card-meta">6 min · 05 dez 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
       </div>
     </article>
 
@@ -160,7 +195,7 @@ const resposta = await llm.generate({ contexto: trechos, pergunta: perguntaUsuar
         <div class="grid-3">
           <article class="card">
             <a href="../artigo.html?id=1" class="card-media" aria-label="Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade">
-              <img src="../assets/img/modelos-pequenos-ia-local.jpg" alt="Notebook aberto sobre mesa minimalista com luz natural lateral" loading="lazy" width="600" height="375">
+              <img src="../assets/img/modelos-pequenos-ia-local.jpg" alt="Notebook aberto sobre mesa minimalista com luz natural lateral" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">
@@ -173,7 +208,7 @@ const resposta = await llm.generate({ contexto: trechos, pergunta: perguntaUsuar
           </article>
           <article class="card">
             <a href="../artigo.html?id=2" class="card-media" aria-label="Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos">
-              <img src="../assets/img/como-funciona-um-transformer.jpg" alt="Padrão geométrico arquitetônico em preto e branco com sombras marcadas" loading="lazy" width="600" height="375">
+              <img src="../assets/img/como-funciona-um-transformer.jpg" alt="Padrão geométrico arquitetônico em preto e branco com sombras marcadas" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">
@@ -186,7 +221,7 @@ const resposta = await llm.generate({ contexto: trechos, pergunta: perguntaUsuar
           </article>
           <article class="card">
             <a href="../artigo.html?id=3" class="card-media" aria-label="Agentes autônomos saem do chat e assumem fluxos inteiros de engenharia e atendimento">
-              <img src="../assets/img/agentes-autonomos-engenharia.jpg" alt="Estrutura metálica modular fotografada de baixo para cima contra céu claro" loading="lazy" width="600" height="375">
+              <img src="../assets/img/agentes-autonomos-engenharia.jpg" alt="Estrutura metálica modular fotografada de baixo para cima contra céu claro" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">

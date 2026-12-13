@@ -98,26 +98,28 @@
 
   <main id="conteudo-principal">
     <article class="container">
-      <header class="article-header">
-        <a class="tag" href="../categoria.html?c=gadgets">Gadgets</a>
-        <h1 class="article-title">Desempenho e Eficiência de NPUs Dedicadas em Dispositivos Edge</h1>
-        <p class="article-deck">Unidades de processamento neural (NPUs) levam inferência de IA para notebooks, celulares e dispositivos embarcados com menor consumo de energia. Veja como avaliar desempenho real e eficiência.</p>
-        <div class="meta-line">
-          <span>Por CB</span>
-          <span>·</span>
-          <span>12 dez 2026</span>
-          <span>·</span>
-          <span>8 min de leitura</span>
-        </div>
-      </header>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=gadgets">Gadgets</a>
+            <h1 class="article-title">Desempenho e Eficiência de NPUs Dedicadas em Dispositivos Edge</h1>
+            <p class="article-deck">Unidades de processamento neural (NPUs) levam inferência de IA para notebooks, celulares e dispositivos embarcados com menor consumo de energia. Veja como avaliar desempenho real e eficiência.</p>
+            <div class="meta-line">
+              <span>Por CB</span>
+              <span>·</span>
+              <span>12 dez 2026</span>
+              <span>·</span>
+              <span>8 min de leitura</span>
+            </div>
+          </header>
 
-      <figure class="article-cover">
-        <img src="../assets/img/npus-edge-computing-dispositivos.jpg" alt="Microprocessador compacto em substrato escuro com iluminação técnica limpa de estúdio" width="1200" height="675">
-        <figcaption class="media-caption">NPUs dedicadas aceleram operações matriciais típicas de redes neurais com maior eficiência energética do que CPUs gerais.</figcaption>
-      </figure>
+          <figure class="article-cover">
+            <img src="../assets/img/npus-edge-computing-dispositivos.jpg" alt="Microprocessador compacto em substrato escuro com iluminação técnica limpa de estúdio" width="1200" height="675">
+            <figcaption class="media-caption">NPUs dedicadas aceleram operações matriciais típicas de redes neurais com maior eficiência energética do que CPUs gerais.</figcaption>
+          </figure>
 
-      <div class="article-body">
-        <div class="article-summary-box">
+          <div class="article-body">
+            <div class="article-summary-box">
   <h3>Em Resumo</h3>
   <ul>
     <li><strong>Por que existe uma NPU:</strong> Redes neurais dependem fortemente de multiplicações de matrizes e tensores de baixa precisão; blocos dedicados (NPUs) executam esses padrões com mais eficiência energética que núcleos gerais de CPU.</li>
@@ -130,7 +132,7 @@
 
 <p>Para quem analisa hardware e gadgets, entender o papel real de uma NPU é essencial para separar marketing de desempenho útil: um chip pode anunciar números altos em especificações e ainda assim entregar resultado modesto se o gargalo estiver na memória, na banda ou no suporte de software.</p>
 
-<h2>Como uma NPU difere de CPU e GPU</h2>
+<h2 id="secao-1">Como uma NPU difere de CPU e GPU</h2>
 <p>Cada unidade de processamento em um SoC (<em>System-on-Chip</em>) moderno tem uma vocação arquitetônica diferente:</p>
 
 <ul>
@@ -141,7 +143,7 @@
 
 <blockquote>Em dispositivos na borda (edge), eficiência energética não é detalhe secundário: é o que permite rodar recursos inteligentes sem drenar a bateria ou aquecer o aparelho.</blockquote>
 
-<h2>Comparativo: caminhos de execução para tarefas de IA em dispositivos</h2>
+<h2 id="secao-2">Comparativo: caminhos de execução para tarefas de IA em dispositivos</h2>
 <p>A escolha de onde e em qual bloco executar uma carga de trabalho envolve equilíbrio entre velocidade, consumo, compatibilidade e capacidade do modelo:</p>
 
 <table>
@@ -181,7 +183,7 @@
   </tbody>
 </table>
 
-<h2>Na Prática: como avaliar uma NPU antes de escolher um dispositivo</h2>
+<h2 id="secao-3">Na Prática: como avaliar uma NPU antes de escolher um dispositivo</h2>
 <p>Se você está comparando notebooks, smartphones ou placas de borda com NPU integrada, cinco critérios práticos ajudam a evitar decisões baseadas apenas em slogan:</p>
 
 <ol>
@@ -192,12 +194,12 @@
   <li><strong>Avalie o perfil do modelo que você pretende rodar:</strong> para aplicações locais eficientes, veja como <a href="../artigo.html?id=36">Modelos Pequenos e Especializados (SLMs)</a> se encaixam em dispositivos de borda.</li>
 </ol>
 
-<h2>Limites da evidência e cuidados na leitura de benchmarks</h2>
+<h2 id="secao-4">Limites da evidência e cuidados na leitura de benchmarks</h2>
 <p>Benchmarks sintéticos de IA em hardware costumam medir cenários ideais — muitas vezes com um único tipo de precisão numérica, lotes artificiais ou modelos específicos escolhidos pelo fabricante. No mundo real, o desempenho varia conforme o formato quantizado do modelo, o tamanho do contexto, a concorrência com outras tarefas do sistema e o perfil térmico do chassi.</p>
 
 <p>Além disso, a padronização de APIs e runtimes entre diferentes arquiteturas de NPU ainda evolui; portanto, validar o caso de uso específico que importa para o seu trabalho continua sendo o melhor teste.</p>
 
-<h2>Perguntas Frequentes (Mini-FAQ)</h2>
+<h2 id="secao-5">Perguntas Frequentes (Mini-FAQ)</h2>
 <h3>Todo aplicativo de IA usa automaticamente a NPU?</h3>
 <p>Não. O aplicativo, o runtime ou o sistema operacional precisam suportar e direcionar a operação para a NPU; caso contrário, a execução pode ocorrer na GPU, na CPU ou na nuvem.</p>
 
@@ -209,7 +211,7 @@
 
 <h3>A NPU ajuda apenas em IA ou também em outras tarefas?</h3>
 <p>Ela foi desenhada para cargas de rede neural, mas várias funções cotidianas — como efeitos de câmera/áudio, filtros inteligentes, reconhecimento e recursos de produtividade — se apoiam nesses mesmos aceleradores.</p>
-      </div>
+          </div>
 
       <aside class="article-sources" aria-labelledby="titulo-fontes">
         <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
@@ -223,13 +225,55 @@
         </ul>
       </aside>
 
-      <div class="share-bar" aria-label="Compartilhar artigo">
-        <span class="share-label">Compartilhar:</span>
-        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
-        <a class="btn btn-outline" href="https://wa.me/?text=Desempenho%20e%20Efici%C3%AAncia%20de%20NPUs%20Dedicadas%20em%20Dispositivos%20Edge%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fnpus-edge-computing-dispositivos.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Desempenho%20e%20Efici%C3%AAncia%20de%20NPUs%20Dedicadas%20em%20Dispositivos%20Edge&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fnpus-edge-computing-dispositivos.html" target="_blank" rel="noopener noreferrer">X</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fnpus-edge-computing-dispositivos.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=Desempenho%20e%20Efici%C3%AAncia%20de%20NPUs%20Dedicadas%20em%20Dispositivos%20Edge%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fnpus-edge-computing-dispositivos.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Desempenho%20e%20Efici%C3%AAncia%20de%20NPUs%20Dedicadas%20em%20Dispositivos%20Edge&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fnpus-edge-computing-dispositivos.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fnpus-edge-computing-dispositivos.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+          <div class="sidebar-panel sidebar-panel--accent" id="article-toc-panel">
+            <h2 class="sidebar-heading">Neste artigo</h2>
+            <ol class="article-toc-list" id="article-toc-list">
+              <li><a class="article-toc-link" href="#secao-1"><span class="article-toc-num">01</span><span>Como uma NPU difere de CPU e GPU</span></a></li>
+              <li><a class="article-toc-link" href="#secao-2"><span class="article-toc-num">02</span><span>Comparativo: caminhos de execução para tarefas de IA em dispositivos</span></a></li>
+              <li><a class="article-toc-link" href="#secao-3"><span class="article-toc-num">03</span><span>Na Prática: como avaliar uma NPU antes de escolher um dispositivo</span></a></li>
+              <li><a class="article-toc-link" href="#secao-4"><span class="article-toc-num">04</span><span>Limites da evidência e cuidados na leitura de benchmarks</span></a></li>
+              <li><a class="article-toc-link" href="#secao-5"><span class="article-toc-num">05</span><span>Perguntas Frequentes (Mini-FAQ)</span></a></li>
+            </ol>
+          </div>
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">Gadgets</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=8">Hardware minimalista: a nova onda de aparelhos sem notificações que querem devolver sua atenção</a></h3>
+                <div class="card-meta">5 min · 25 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Gadgets</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=9">Óculos leves com áudio direcional e tradução simultânea finalmente parecem óculos comuns</a></h3>
+                <div class="card-meta">6 min · 20 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a></h3>
+                <div class="card-meta">5 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=4">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</a></h3>
+                <div class="card-meta">6 min · 21 nov 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
       </div>
     </article>
 
@@ -242,7 +286,7 @@
         <div class="grid-3">
           <article class="card">
             <a href="../artigo.html?id=8" class="card-media" aria-label="Hardware minimalista: a nova onda de aparelhos sem notificações que querem devolver sua atenção">
-              <img src="../assets/img/hardware-minimalista-sem-notificacoes.jpg" alt="Objeto eletrônico minimalista sobre superfície de concreto claro" loading="lazy" width="600" height="375">
+              <img src="../assets/img/hardware-minimalista-sem-notificacoes.jpg" alt="Objeto eletrônico minimalista sobre superfície de concreto claro" loading="lazy" width="640" height="360">
               <span class="tag">Gadgets</span>
             </a>
             <div class="card-body">
@@ -255,7 +299,7 @@
           </article>
           <article class="card">
             <a href="../artigo.html?id=9" class="card-media" aria-label="Óculos leves com áudio direcional e tradução simultânea finalmente parecem óculos comuns">
-              <img src="../assets/img/oculos-leves-traducao-simultanea.jpg" alt="Armação moderna de óculos apoiada sobre livro aberto" loading="lazy" width="600" height="375">
+              <img src="../assets/img/oculos-leves-traducao-simultanea.jpg" alt="Armação moderna de óculos apoiada sobre livro aberto" loading="lazy" width="640" height="360">
               <span class="tag">Gadgets</span>
             </a>
             <div class="card-body">
@@ -268,7 +312,7 @@
           </article>
           <article class="card">
             <a href="../artigo.html?id=10" class="card-media" aria-label="Mini PCs com memória unificada viram estação favorita de desenvolvedores de IA caseira">
-              <img src="../assets/img/mini-pcs-memoria-unificada.jpg" alt="Mesa de trabalho limpa com monitor e computador compacto escuro" loading="lazy" width="600" height="375">
+              <img src="../assets/img/mini-pcs-memoria-unificada.jpg" alt="Mesa de trabalho limpa com monitor e computador compacto escuro" loading="lazy" width="640" height="360">
               <span class="tag">Gadgets</span>
             </a>
             <div class="card-body">

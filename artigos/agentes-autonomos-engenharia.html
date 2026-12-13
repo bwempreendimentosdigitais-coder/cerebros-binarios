@@ -98,28 +98,30 @@
 
   <main id="conteudo-principal">
     <article class="container">
-      <header class="article-header">
-        <a class="tag" href="../categoria.html?c=ia">IA</a>
-        <h1 class="article-title">Agentes autônomos saem do chat e assumem fluxos inteiros de engenharia e atendimento</h1>
-        <p class="article-deck">Em vez de apenas responder perguntas, sistemas atuais planejam tarefas, executam ferramentas e corrigem os próprios erros em ciclo.</p>
-        <div class="meta-line">
-          <span>Por CB</span>
-          <span>·</span>
-          <span>24 nov 2026</span>
-          <span>·</span>
-          <span>7 min de leitura</span>
-        </div>
-      </header>
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=ia">IA</a>
+            <h1 class="article-title">Agentes autônomos saem do chat e assumem fluxos inteiros de engenharia e atendimento</h1>
+            <p class="article-deck">Em vez de apenas responder perguntas, sistemas atuais planejam tarefas, executam ferramentas e corrigem os próprios erros em ciclo.</p>
+            <div class="meta-line">
+              <span>Por CB</span>
+              <span>·</span>
+              <span>24 nov 2026</span>
+              <span>·</span>
+              <span>7 min de leitura</span>
+            </div>
+          </header>
 
-      <figure class="article-cover">
-        <img src="../assets/img/agentes-autonomos-engenharia.jpg" alt="Estrutura metálica modular fotografada de baixo para cima contra céu claro" width="1200" height="675">
-        <figcaption class="media-caption">Orquestração de ferramentas transforma modelos passivos em operadores de software.</figcaption>
-      </figure>
+          <figure class="article-cover">
+            <img src="../assets/img/agentes-autonomos-engenharia.jpg" alt="Estrutura metálica modular fotografada de baixo para cima contra céu claro" width="1200" height="675">
+            <figcaption class="media-caption">Orquestração de ferramentas transforma modelos passivos em operadores de software.</figcaption>
+          </figure>
 
-      <div class="article-body">
-        <p>A caixa de chat foi apenas a interface de transição. Empresas de tecnologia perceberam rapidamente que copiar e colar respostas de um assistente ainda exigia trabalho manual demais. O salto recente veio com agentes capazes de chamar APIs, consultar bancos de dados e validar resultados em ambientes isolados.</p>
+          <div class="article-body">
+            <p>A caixa de chat foi apenas a interface de transição. Empresas de tecnologia perceberam rapidamente que copiar e colar respostas de um assistente ainda exigia trabalho manual demais. O salto recente veio com agentes capazes de chamar APIs, consultar bancos de dados e validar resultados em ambientes isolados.</p>
       <p>Na prática, um agente recebe um objetivo amplo — como investigar uma falha em produção — e divide o problema em passos menores. Se um comando falha, ele lê o log de erro e ajusta a estratégia antes de devolver um relatório ao humano responsável.</p>
-      <h2>O desafio da confiabilidade</h2>
+      <h2 id="secao-1">O desafio da confiabilidade</h2>
       <p>Dar autonomia a software probabilístico exige guardrails rígidos. Equipes maduras limitam permissões por padrão, registram cada ação em trilhas de auditoria e exigem aprovação humana para operações destrutivas ou financeiras.</p>
       <blockquote>"Um bom agente não é o que nunca erra, mas o que sabe verificar o próprio trabalho antes de apertar o botão final."</blockquote>
       <ul>
@@ -133,7 +135,7 @@
   "require_approval": false
 }</code></pre>
       <p>O papel do profissional técnico muda de executor repetitivo para revisor e arquiteto de restrições. Quem desenha bons limites extrai produtividade real sem abrir mão de segurança.</p>
-      </div>
+          </div>
 
       <aside class="article-sources" aria-labelledby="titulo-fontes">
         <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
@@ -144,13 +146,46 @@
         </ul>
       </aside>
 
-      <div class="share-bar" aria-label="Compartilhar artigo">
-        <span class="share-label">Compartilhar:</span>
-        <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
-        <a class="btn btn-outline" href="https://wa.me/?text=Agentes%20aut%C3%B4nomos%20saem%20do%20chat%20e%20assumem%20fluxos%20inteiros%20de%20engenharia%20e%20atendimento%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-autonomos-engenharia.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Agentes%20aut%C3%B4nomos%20saem%20do%20chat%20e%20assumem%20fluxos%20inteiros%20de%20engenharia%20e%20atendimento&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-autonomos-engenharia.html" target="_blank" rel="noopener noreferrer">X</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-autonomos-engenharia.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=Agentes%20aut%C3%B4nomos%20saem%20do%20chat%20e%20assumem%20fluxos%20inteiros%20de%20engenharia%20e%20atendimento%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-autonomos-engenharia.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Agentes%20aut%C3%B4nomos%20saem%20do%20chat%20e%20assumem%20fluxos%20inteiros%20de%20engenharia%20e%20atendimento&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-autonomos-engenharia.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-autonomos-engenharia.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">IA</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=1">Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade</a></h3>
+                <div class="card-meta">6 min · 28 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a></h3>
+                <div class="card-meta">5 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=4">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</a></h3>
+                <div class="card-meta">6 min · 21 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=18">O que é uma NPU? O guia direto para entender o terceiro cérebro do seu computador</a></h3>
+                <div class="card-meta">4 min · 16 nov 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
       </div>
     </article>
 
@@ -163,7 +198,7 @@
         <div class="grid-3">
           <article class="card">
             <a href="../artigo.html?id=1" class="card-media" aria-label="Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade">
-              <img src="../assets/img/modelos-pequenos-ia-local.jpg" alt="Notebook aberto sobre mesa minimalista com luz natural lateral" loading="lazy" width="600" height="375">
+              <img src="../assets/img/modelos-pequenos-ia-local.jpg" alt="Notebook aberto sobre mesa minimalista com luz natural lateral" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">
@@ -176,7 +211,7 @@
           </article>
           <article class="card">
             <a href="../artigo.html?id=2" class="card-media" aria-label="Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos">
-              <img src="../assets/img/como-funciona-um-transformer.jpg" alt="Padrão geométrico arquitetônico em preto e branco com sombras marcadas" loading="lazy" width="600" height="375">
+              <img src="../assets/img/como-funciona-um-transformer.jpg" alt="Padrão geométrico arquitetônico em preto e branco com sombras marcadas" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">
@@ -189,7 +224,7 @@
           </article>
           <article class="card">
             <a href="../artigo.html?id=4" class="card-media" aria-label="RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos">
-              <img src="../assets/img/rag-vs-fine-tuning.jpg" alt="Prateleiras de arquivo organizadas em perspectiva linear" loading="lazy" width="600" height="375">
+              <img src="../assets/img/rag-vs-fine-tuning.jpg" alt="Prateleiras de arquivo organizadas em perspectiva linear" loading="lazy" width="640" height="360">
               <span class="tag">IA</span>
             </a>
             <div class="card-body">
