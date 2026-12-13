@@ -436,7 +436,6 @@
             <div>
               <div class="hero-kicker">
                 <span class="tag">Manchete</span>
-                <span class="hero-category-label">${escapeHtml(hero.categoryLabel)}</span>
               </div>
               <h1 class="hero-title">
                 <a class="animated-link" href="artigo.html?id=${hero.id}">${escapeHtml(hero.title)}</a>
