@@ -203,6 +203,18 @@ input {
   line-height: 1.2;
 }
 
+/* Etiquetas secundárias em listas e apoio lateral (rótulo tipográfico discreto) */
+.hero-pick-item .tag,
+.hero-most-read-item .tag,
+.most-read-item .tag,
+.sidebar-related-item .tag {
+  background-color: transparent;
+  color: var(--accent-text);
+  padding: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -717,6 +729,11 @@ input {
   position: absolute;
   bottom: 0;
   left: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 0.24rem 0.6rem;
 }
 
 .card-body {
