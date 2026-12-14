@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O que é quantização de modelos de IA (e como ela roda LLMs em hardware comum) — Cérebros Binários</title>
+  <meta name="description" content="Entenda sem mistério como reduzir a precisão numérica dos pesos de um modelo permite rodar sistemas avançados com menos memória e energia.">
+  <!-- SEO_START -->
+  <meta name="google-site-verification" content="E3MhPeAOnoSvMvtfs7tzJWgLgCm9q9fCzk8M3m51i50" />
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cerebrosbinarios.netlify.app/artigos/entenda-o-que-e-quantizacao-modelos-ia-llms-hardware.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cérebros Binários">
+  <meta property="og:title" content="O que é quantização de modelos de IA (e como ela roda LLMs em hardware comum) — Cérebros Binários">
+  <meta property="og:description" content="Entenda sem mistério como reduzir a precisão numérica dos pesos de um modelo permite rodar sistemas avançados com menos memória e energia.">
+  <meta property="og:url" content="https://cerebrosbinarios.netlify.app/artigos/entenda-o-que-e-quantizacao-modelos-ia-llms-hardware.html">
+  <meta property="og:image" content="https://cerebrosbinarios.netlify.app/assets/img/entenda-o-que-e-quantizacao-modelos-ia-llms-hardware.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="O que é quantização de modelos de IA (e como ela roda LLMs em hardware comum) — Cérebros Binários">
+  <meta name="twitter:description" content="Entenda sem mistério como reduzir a precisão numérica dos pesos de um modelo permite rodar sistemas avançados com menos memória e energia.">
+  <meta name="twitter:image" content="https://cerebrosbinarios.netlify.app/assets/img/entenda-o-que-e-quantizacao-modelos-ia-llms-hardware.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"O que é quantização de modelos de IA (e como ela roda LLMs em hardware comum)","description":"Entenda sem mistério como reduzir a precisão numérica dos pesos de um modelo permite rodar sistemas avançados com menos memória e energia.","image":["https://cerebrosbinarios.netlify.app/assets/img/entenda-o-que-e-quantizacao-modelos-ia-llms-hardware.jpg"],"datePublished":"2026-12-14","author":[{"@type":"Organization","name":"CB"}],"publisher":{"@type":"Organization","name":"Cérebros Binários"}}</script>
+  <!-- SEO_END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Progresso de leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  <a class="skip-link" href="#conteudo-principal">Pular para o artigo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="../assets/img/logo-circular-laranja.jpg" alt="Cérebros Binários" width="96" height="96">
+      </a>
+
+      <nav class="main-nav" aria-label="Editorias principais">
+        <ul class="nav-list">
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ia">IA</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=futuro">Futuro</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=entenda">Entenda</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle" type="button" aria-expanded="false" aria-controls="search-drawer" aria-label="Abrir busca">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20L16.2 16.2"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+        </button>
+
+        <a class="btn btn-accent header-newsletter-btn" href="#newsletter">Newsletter</a>
+
+        <button class="icon-btn mobile-menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-drawer" id="search-drawer" hidden>
+      <div class="container">
+        <form class="search-form" role="search" onsubmit="return false;">
+          <label class="sr-only" for="search-input">Buscar artigos</label>
+          <input class="search-input" id="search-input" type="search" placeholder="Busque por IA, quântica, passkeys, NPU..." autocomplete="off">
+        </form>
+        <div class="search-results" id="search-results" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ia">IA</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=futuro">Futuro</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=entenda">Entenda</a></li>
+      </ul>
+      <a class="btn btn-accent" href="#newsletter">Assinar Newsletter</a>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <article class="container">
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=entenda">Entenda</a>
+            <h1 class="article-title">O que é quantização de modelos de IA (e como ela roda LLMs em hardware comum)</h1>
+            <p class="article-deck">Entenda sem mistério como reduzir a precisão numérica dos pesos de um modelo permite rodar sistemas avançados com menos memória e energia.</p>
+            <div class="meta-line">
+              <span>Por CB</span>
+              <span>·</span>
+              <span>14 dez 2026</span>
+              <span>·</span>
+              <span>7 min de leitura</span>
+            </div>
+          </header>
+
+          <figure class="article-cover">
+            <img src="../assets/img/entenda-o-que-e-quantizacao-modelos-ia-llms-hardware.jpg" alt="Notebook comum e smartphone sobre mesa de madeira em ambiente doméstico claro, com uma xícara ao lado e telas desfocadas sem texto legível" width="1200" height="675">
+            <figcaption class="media-caption">A quantização reduz a memória que um modelo de IA ocupa e ajuda assistentes a rodarem no computador que a pessoa já tem.</figcaption>
+          </figure>
+
+          <div class="article-body">
+            <p>Imagine pedir para uma inteligência artificial resumir um contrato, organizar anotações de trabalho ou revisar um texto pessoal sem enviar esse material para a nuvem. Imagine fazer isso em um notebook comum, em casa, talvez até sem internet. Essa possibilidade não depende só de modelos menores ou de chips mais novos. Depende também de uma técnica com nome complicado e ideia simples: <strong>quantização</strong>.</p>
+
+<p>Quantizar um modelo de IA é guardar os números que formam esse modelo com menos precisão, para que ele ocupe menos memória e possa rodar em hardware mais modesto. É uma das razões pelas quais assistentes que antes pareciam exigir servidores potentes começam a caber no computador da mesa, no notebook do trabalho e, em versões reduzidas, até no celular.</p>
+
+<blockquote>Quantização não torna a IA mais inteligente. Ela torna a IA mais leve — e é isso que muda onde ela pode funcionar.</blockquote>
+
+<h2 id="secao-1">Primeiro, o que são os “pesos” de um modelo?</h2>
+
+<p>Um modelo de linguagem é, em grande parte, uma coleção enorme de números chamados de parâmetros ou pesos. Eles foram ajustados durante o treinamento e influenciam como o modelo responde. Quando você lê que um modelo tem “8 bilhões de parâmetros”, está lendo, de forma simplificada, que ele guarda cerca de 8 bilhões desses números.</p>
+
+<p>O problema é o espaço. Se cada número for guardado com 16 bits — um formato comum chamado FP16 ou BF16 — cada parâmetro ocupa 2 bytes. A conta aproximada para um modelo hipotético de 8 bilhões de parâmetros seria:</p>
+
+<ul>
+<li><strong>16 bits por número:</strong> cerca de 16 GB só para os pesos;</li>
+<li><strong>8 bits por número:</strong> cerca de 8 GB;</li>
+<li><strong>4 bits por número:</strong> cerca de 4 GB.</li>
+</ul>
+
+<p>Isso é apenas a conta dos pesos. Na prática, o programa também precisa de memória para a conversa em andamento, para cálculos temporários e para o próprio sistema. Mesmo assim, a diferença é decisiva: um modelo que não cabia na memória de um computador comum pode passar a caber depois da quantização.</p>
+
+<h2 id="secao-2">Arredondar sem estragar a resposta</h2>
+
+<p>A analogia mais próxima é a de uma foto muito detalhada reduzida para ocupar menos espaço. Alguns detalhes finos se perdem, mas a imagem continua reconhecível. Com modelos de IA acontece algo parecido: cada número é aproximado para um valor mais simples, escolhido dentro de uma escala curta.</p>
+
+<p>A diferença é que não basta arredondar tudo de qualquer jeito. Alguns pesos têm impacto maior nas respostas do que outros. Se os números mais sensíveis forem arredondados sem cuidado, o modelo pode ficar confuso, repetir frases ou perder qualidade justamente nas tarefas difíceis.</p>
+
+<p>Por isso, pesquisadores desenvolveram métodos mais cuidadosos. Dois nomes que aparecem com frequência na literatura técnica são <strong>GPTQ</strong> e <strong>AWQ</strong>. Sem entrar na matemática, a ideia dos dois é parecida: observar como o modelo se comporta, identificar onde o erro de arredondamento machuca mais e compensar ou proteger essas partes. É a diferença entre amassar uma mala de qualquer jeito e dobrar as roupas pensando no que amassa menos.</p>
+
+<p>Também é comum quantizar em blocos: em vez de usar uma única escala para milhões de números, o sistema guarda pequenas informações de ajuste para grupos menores. Isso ocupa um pouco de espaço extra, mas ajuda a preservar a qualidade.</p>
+
+<h2 id="secao-3">O que isso muda na sua rotina</h2>
+
+<p>A ponte entre essa técnica e a vida real aparece em quatro situações bem concretas.</p>
+
+<ul>
+<li><strong>Privacidade:</strong> se o modelo roda no seu aparelho, o documento que você está resumindo não precisa sair dele para ser processado. Isso importa para contratos, dados de clientes, anotações pessoais e material de trabalho. Não é garantia automática de segurança — o aparelho ainda precisa estar protegido —, mas reduz uma etapa de exposição.</li>
+<li><strong>Uso sem internet:</strong> um modelo local continua funcionando em viagem, em local com conexão fraca ou durante uma queda de rede. Para quem trabalha fora do escritório, isso pode ser a diferença entre resolver agora ou esperar.</li>
+<li><strong>Custo:</strong> rodar localmente pode reduzir a dependência de assinaturas e de cobranças por uso, especialmente em tarefas repetidas e simples, como organizar textos, classificar mensagens ou gerar rascunhos.</li>
+<li><strong>Aparelhos mais simples:</strong> a quantização ajuda a IA a chegar a notebooks e celulares que não foram comprados pensando em inteligência artificial. Em vez de trocar de máquina, a pessoa usa melhor a que já tem.</li>
+</ul>
+
+<p>Há ainda um efeito menos visível: mover menos dados na memória pode deixar a resposta mais rápida e gastar menos energia em algumas situações. Não é uma regra absoluta — depende do chip, do programa e do tamanho do modelo —, mas é um dos motivos pelos quais a técnica interessa tanto a quem fabrica aparelhos quanto a quem paga a conta de luz de um centro de dados.</p>
+
+<h2 id="secao-4">Como ler os nomes que aparecem nos aplicativos</h2>
+
+<p>Quem procura modelos para rodar localmente encontra siglas como Q8, Q6, Q5 e Q4. De modo geral, o número indica quantos bits, em média, são usados por peso: quanto menor o número, menor o arquivo e maior tende a ser a perda de precisão. Os nomes exatos variam conforme o programa e o formato, então vale tratar a sigla como uma pista, não como uma nota de qualidade.</p>
+
+<p>Na prática, a escolha costuma ser um equilíbrio. Uma versão de 8 bits tende a ficar mais perto do modelo original, mas exige mais memória. Uma de 4 bits cabe em muito mais aparelhos e costuma ser o ponto em que muita gente começa. Abaixo disso, a economia continua, mas o risco de respostas piores cresce — principalmente em raciocínio, código, matemática e textos longos.</p>
+
+<h2 id="secao-5">Os limites que ninguém deveria esconder</h2>
+
+<p>Quantização é compressão com perda. Em tarefas simples — resumir, reescrever, listar ideias, responder perguntas comuns — a diferença pode ser difícil de perceber. Em tarefas delicadas, ela pode aparecer: um detalhe trocado, uma conta errada, uma instrução seguida pela metade. Por isso, modelo local quantizado é ótimo como assistente de rascunho e organização, mas não dispensa conferência humana quando o assunto é dinheiro, saúde, direito ou decisão importante.</p>
+
+<p>Também vale lembrar que “rodar no meu computador” não significa automaticamente “seguro”. Baixar um modelo de origem desconhecida, instalar programas sem procedência ou deixar o aparelho sem senha continua sendo risco. A quantização resolve o tamanho; ela não resolve a confiança.</p>
+
+<p>Por fim, nem todo modelo grande vira bom modelo pequeno só porque foi quantizado. Um modelo enorme espremido demais pode render menos do que um modelo menor, bem treinado e quantizado com folga. Tamanho, qualidade e memória precisam ser olhados juntos.</p>
+
+<h2 id="secao-6">Um jeito simples de decidir</h2>
+
+<p>Se a ideia é experimentar IA local, comece pelo problema, não pela sigla. Pergunte: o que eu quero fazer sem enviar dados para fora? Quanta memória meu aparelho tem livre? A tarefa exige precisão máxima ou aceita um rascunho para eu revisar? Com essas respostas, a escolha entre uma versão mais leve ou mais fiel fica muito mais fácil.</p>
+
+<p>No fundo, a quantização é uma daquelas tecnologias invisíveis que mudam o acesso. Ela não aparece na tela, não vira botão novo e não promete milagre. Mas é ela que ajuda a tirar a IA apenas dos grandes servidores e colocá-la, aos poucos, na mesa de quem trabalha, estuda e decide com o computador que já tem.</p>
+          </div>
+
+      <aside class="article-sources" aria-labelledby="titulo-fontes">
+        <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
+        <p class="article-sources-lead">Conteúdo original produzido pelo portal <strong>Cérebros Binários (CB)</strong> a partir das seguintes referências técnicas e científicas:</p>
+        <ul class="article-sources-list">
+          <li><strong>arXiv — Aprendizado de Máquina (cs.LG)</strong> (referência internacional) —  (<a class="animated-link" href="https://arxiv.org/list/cs.LG/recent" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>ACM Queue — Engenharia de Software e Sistemas</strong> (referência internacional) —  (<a class="animated-link" href="https://queue.acm.org/" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+        </ul>
+      </aside>
+
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=O%20que%20%C3%A9%20quantiza%C3%A7%C3%A3o%20de%20modelos%20de%20IA%20(e%20como%20ela%20roda%20LLMs%20em%20hardware%20comum)%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fentenda-o-que-e-quantizacao-modelos-ia-llms-hardware.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=O%20que%20%C3%A9%20quantiza%C3%A7%C3%A3o%20de%20modelos%20de%20IA%20(e%20como%20ela%20roda%20LLMs%20em%20hardware%20comum)&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fentenda-o-que-e-quantizacao-modelos-ia-llms-hardware.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fentenda-o-que-e-quantizacao-modelos-ia-llms-hardware.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+          <div class="sidebar-panel sidebar-panel--accent" id="article-toc-panel">
+            <h2 class="sidebar-heading">Neste artigo</h2>
+            <ol class="article-toc-list" id="article-toc-list">
+              <li><a class="article-toc-link" href="#secao-1"><span class="article-toc-num">01</span><span>Primeiro, o que são os “pesos” de um modelo?</span></a></li>
+              <li><a class="article-toc-link" href="#secao-2"><span class="article-toc-num">02</span><span>Arredondar sem estragar a resposta</span></a></li>
+              <li><a class="article-toc-link" href="#secao-3"><span class="article-toc-num">03</span><span>O que isso muda na sua rotina</span></a></li>
+              <li><a class="article-toc-link" href="#secao-4"><span class="article-toc-num">04</span><span>Como ler os nomes que aparecem nos aplicativos</span></a></li>
+              <li><a class="article-toc-link" href="#secao-5"><span class="article-toc-num">05</span><span>Os limites que ninguém deveria esconder</span></a></li>
+              <li><a class="article-toc-link" href="#secao-6"><span class="article-toc-num">06</span><span>Um jeito simples de decidir</span></a></li>
+            </ol>
+          </div>
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a></h3>
+                <div class="card-meta">5 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=4">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</a></h3>
+                <div class="card-meta">6 min · 21 nov 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </article>
+
+    <section class="section" aria-labelledby="titulo-leia-tambem">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="titulo-leia-tambem">Leia também</h2>
+          <a class="section-link animated-link" href="../categoria.html?c=entenda">Mais em Entenda</a>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <a href="../artigo.html?id=1" class="card-media" aria-label="Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade">
+              <img src="../assets/img/modelos-pequenos-ia-local.jpg" alt="Notebook aberto sobre mesa minimalista com luz natural lateral" loading="lazy" width="640" height="360">
+              <span class="tag">IA</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=1">Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade</a>
+              </h3>
+              <p class="card-excerpt">Com NPUs mais eficientes e quantização agressiva, executar assistentes inteligentes offline deixou de ser experimento de laboratório.</p>
+              <div class="card-meta">28 nov 2026 · 6 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=2" class="card-media" aria-label="Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos">
+              <img src="../assets/img/como-funciona-um-transformer.jpg" alt="Padrão geométrico arquitetônico em preto e branco com sombras marcadas" loading="lazy" width="640" height="360">
+              <span class="tag">IA</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a>
+              </h3>
+              <p class="card-excerpt">Entenda por que a arquitetura lançada em 2017 mudou a computação moderna ao trocar leitura sequencial por relações de contexto.</p>
+              <div class="card-meta">26 nov 2026 · 5 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=3" class="card-media" aria-label="Agentes autônomos saem do chat e assumem fluxos inteiros de engenharia e atendimento">
+              <img src="../assets/img/agentes-autonomos-engenharia.jpg" alt="Estrutura metálica modular fotografada de baixo para cima contra céu claro" loading="lazy" width="640" height="360">
+              <span class="tag">IA</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=3">Agentes autônomos saem do chat e assumem fluxos inteiros de engenharia e atendimento</a>
+              </h3>
+              <p class="card-excerpt">Em vez de apenas responder perguntas, sistemas atuais planejam tarefas, executam ferramentas e corrigem os próprios erros em ciclo.</p>
+              <div class="card-meta">24 nov 2026 · 7 min</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter-section" id="newsletter" aria-labelledby="titulo-newsletter">
+      <div class="container newsletter-box">
+        <div>
+          <span class="tag">Edição Semanal</span>
+          <h2 class="newsletter-title" id="titulo-newsletter">Tecnologia sem ruído direto na sua caixa de entrada.</h2>
+          <p class="newsletter-desc">Toda terça-feira, uma curadoria direta sobre inteligência artificial, ciência aplicada e cultura digital. Zero spam.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="newsletter">
+          <input type="hidden" name="destino" value="bwempreendimentosdigitais@gmail.com">
+          <p class="sr-only"><label>Não preencha: <input name="bot-field"></label></p>
+          <label class="sr-only" for="newsletter-email">Seu melhor e-mail</label>
+          <div class="newsletter-input-row">
+            <input class="newsletter-input" id="newsletter-email" name="email" type="email" placeholder="voce@exemplo.com.br" required>
+            <button class="btn btn-accent" type="submit">Assinar grátis</button>
+          </div>
+          <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="../assets/img/logo-circular-laranja.jpg" alt="Cérebros Binários" width="96" height="96">
+      </a>
+          <p style="color: #BDBDBD; max-width: 34ch; margin-top: 1rem;">
+            Radar contínuo de inteligência artificial, ciência aplicada e tecnologia para mentes que acompanham o futuro em tempo real.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Editorias</h3>
+          <ul class="footer-links">
+            <li><a href="../categoria.html?c=ia">IA</a></li>
+            <li><a href="../categoria.html?c=ciencia">Ciência</a></li>
+            <li><a href="../categoria.html?c=gadgets">Gadgets</a></li>
+            <li><a href="../categoria.html?c=seguranca">Segurança</a></li>
+            <li><a href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+            <li><a href="../categoria.html?c=futuro">Futuro</a></li>
+            <li><a href="../categoria.html?c=entenda">Entenda</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Redes Sociais</h3>
+          <ul class="footer-links">
+            <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Institucional</h3>
+          <ul class="footer-links">
+            <li><a href="../sobre.html">Sobre o portal</a></li>
+            <li><a href="../contato.html">Contato</a></li>
+            <li><a href="../privacidade.html">Política de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Cérebros Binários. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../articles.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

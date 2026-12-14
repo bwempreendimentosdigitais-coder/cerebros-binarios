@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criptografia pós-quântica na prática: o que muda para sistemas e conexões seguras — Cérebros Binários</title>
+  <meta name="description" content="Algoritmos clássicos de chave pública enfrentam um horizonte de risco com o avanço quântico; veja como padrões modernos preparam a transição.">
+  <!-- SEO_START -->
+  <meta name="google-site-verification" content="E3MhPeAOnoSvMvtfs7tzJWgLgCm9q9fCzk8M3m51i50" />
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cerebrosbinarios.netlify.app/artigos/criptografia-pos-quantica-pratica-sistemas-conexoes-seguras.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cérebros Binários">
+  <meta property="og:title" content="Criptografia pós-quântica na prática: o que muda para sistemas e conexões seguras — Cérebros Binários">
+  <meta property="og:description" content="Algoritmos clássicos de chave pública enfrentam um horizonte de risco com o avanço quântico; veja como padrões modernos preparam a transição.">
+  <meta property="og:url" content="https://cerebrosbinarios.netlify.app/artigos/criptografia-pos-quantica-pratica-sistemas-conexoes-seguras.html">
+  <meta property="og:image" content="https://cerebrosbinarios.netlify.app/assets/img/criptografia-pos-quantica-pratica-sistemas-conexoes-seguras.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Criptografia pós-quântica na prática: o que muda para sistemas e conexões seguras — Cérebros Binários">
+  <meta name="twitter:description" content="Algoritmos clássicos de chave pública enfrentam um horizonte de risco com o avanço quântico; veja como padrões modernos preparam a transição.">
+  <meta name="twitter:image" content="https://cerebrosbinarios.netlify.app/assets/img/criptografia-pos-quantica-pratica-sistemas-conexoes-seguras.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Criptografia pós-quântica na prática: o que muda para sistemas e conexões seguras","description":"Algoritmos clássicos de chave pública enfrentam um horizonte de risco com o avanço quântico; veja como padrões modernos preparam a transição.","image":["https://cerebrosbinarios.netlify.app/assets/img/criptografia-pos-quantica-pratica-sistemas-conexoes-seguras.jpg"],"datePublished":"2026-12-14","author":[{"@type":"Organization","name":"CB"}],"publisher":{"@type":"Organization","name":"Cérebros Binários"}}</script>
+  <!-- SEO_END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Progresso de leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  <a class="skip-link" href="#conteudo-principal">Pular para o artigo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="../assets/img/logo-circular-laranja.jpg" alt="Cérebros Binários" width="96" height="96">
+      </a>
+
+      <nav class="main-nav" aria-label="Editorias principais">
+        <ul class="nav-list">
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ia">IA</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=futuro">Futuro</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=entenda">Entenda</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle" type="button" aria-expanded="false" aria-controls="search-drawer" aria-label="Abrir busca">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20L16.2 16.2"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+        </button>
+
+        <a class="btn btn-accent header-newsletter-btn" href="#newsletter">Newsletter</a>
+
+        <button class="icon-btn mobile-menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-drawer" id="search-drawer" hidden>
+      <div class="container">
+        <form class="search-form" role="search" onsubmit="return false;">
+          <label class="sr-only" for="search-input">Buscar artigos</label>
+          <input class="search-input" id="search-input" type="search" placeholder="Busque por IA, quântica, passkeys, NPU..." autocomplete="off">
+        </form>
+        <div class="search-results" id="search-results" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ia">IA</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=futuro">Futuro</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=entenda">Entenda</a></li>
+      </ul>
+      <a class="btn btn-accent" href="#newsletter">Assinar Newsletter</a>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <article class="container">
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=seguranca">Segurança</a>
+            <h1 class="article-title">Criptografia pós-quântica na prática: o que muda para sistemas e conexões seguras</h1>
+            <p class="article-deck">Algoritmos clássicos de chave pública enfrentam um horizonte de risco com o avanço quântico; veja como padrões modernos preparam a transição.</p>
+            <div class="meta-line">
+              <span>Por CB</span>
+              <span>·</span>
+              <span>14 dez 2026</span>
+              <span>·</span>
+              <span>7 min de leitura</span>
+            </div>
+          </header>
+
+          <figure class="article-cover">
+            <img src="../assets/img/criptografia-pos-quantica-pratica-sistemas-conexoes-seguras.jpg" alt="Corredor amplo de infraestrutura de rede com fileiras de racks e feixes de cabos em perspectiva, sob luz fria e equilibrada" width="1200" height="675">
+            <figcaption class="media-caption">A transição pós-quântica acontece na infraestrutura que sustenta conexões seguras, quase sem o usuário perceber.</figcaption>
+          </figure>
+
+          <div class="article-body">
+            <p>Quando você entra no banco pelo celular, acessa um serviço do governo ou abre um site com o cadeado no navegador, uma troca silenciosa acontece antes da primeira tela aparecer: seu aparelho e o servidor combinam como vão embaralhar aquela conversa para ninguém no meio do caminho conseguir lê-la. A criptografia pós-quântica é a próxima versão dessa combinação — e a boa notícia é que, para a maioria das pessoas, ela deve chegar sem pedir nenhuma ação heroica.</p>
+
+<p>O assunto parece distante, mas toca decisões bem próximas: quanto tempo seus dados precisam continuar secretos, se o aparelho que você usa ainda recebe atualizações e o que uma empresa deveria estar fazendo agora para proteger informações de clientes. Entender o básico ajuda a separar o que é urgência real do que é apenas medo vendido em manchete.</p>
+
+<blockquote>A troca para a criptografia pós-quântica é parecida com trocar a fechadura de um prédio inteiro: quem mora nele quase não percebe, mas a obra precisa começar antes de a chave antiga deixar de ser confiável.</blockquote>
+
+<h2 id="secao-1">Qual é o problema, afinal?</h2>
+
+<p>Boa parte da segurança atual da internet usa matemática de chave pública, como RSA e curvas elípticas. Esses métodos protegem, por exemplo, a negociação de chaves que abre uma conexão segura e as assinaturas digitais que comprovam que um programa ou documento não foi alterado.</p>
+
+<p>Um computador quântico grande e estável o bastante poderia, usando o algoritmo de Shor, resolver com muito mais facilidade os problemas matemáticos por trás desses métodos. Isso não significa que “toda a criptografia acaba”. Senhas, por si só, não são quebradas por esse caminho, e a criptografia simétrica — usada para embaralhar o conteúdo depois que a conexão é aberta — sofre um impacto diferente e bem menor. O ponto sensível é principalmente a chave pública: justamente a parte que ajuda dois lados que nunca se viram a confiar um no outro.</p>
+
+<p>Também não existe, hoje, um computador quântico capaz de fazer isso contra os sistemas reais em uso. O risco é de prazo: trocar a criptografia de bancos, governos, hospitais, empresas e aparelhos leva anos. Quem espera a ameaça ficar pronta para começar a obra chega atrasado.</p>
+
+<h2 id="secao-2">“Colher agora, decifrar depois”</h2>
+
+<p>Há um motivo adicional para não adiar. Um atacante pode gravar hoje uma comunicação protegida e guardar esse material para tentar abri-lo no futuro, quando a tecnologia permitir. Em inglês, essa estratégia é chamada de <em>harvest now, decrypt later</em> — colher agora, decifrar depois.</p>
+
+<p>Isso importa mais para informações que precisam continuar secretas por muito tempo: dados de saúde, documentos financeiros, segredos comerciais, registros pessoais e comunicações sensíveis. Uma conversa banal de hoje talvez não valha nada daqui a dez anos. Um prontuário, um contrato ou uma base de clientes pode valer.</p>
+
+<p>É por isso que a pergunta certa não é apenas “quando o computador quântico chega?”. É também: “por quanto tempo esta informação precisa continuar protegida, e quanto tempo levaria para trocar a proteção dela?”. Quando essas duas respostas se cruzam, a migração deixa de ser teoria.</p>
+
+<h2 id="secao-3">Os novos padrões já têm nome</h2>
+
+<p>Em agosto de 2024, o NIST — instituto de padrões dos Estados Unidos — publicou os três primeiros padrões finais de criptografia pós-quântica. Os nomes são técnicos, mas as funções são simples de entender:</p>
+
+<ul>
+<li><strong>ML-KEM (FIPS 203):</strong> serve para combinar uma chave secreta entre dois lados, por exemplo ao abrir uma conexão segura;</li>
+<li><strong>ML-DSA (FIPS 204):</strong> serve para assinaturas digitais, que comprovam origem e integridade;</li>
+<li><strong>SLH-DSA (FIPS 205):</strong> também serve para assinaturas, com uma construção matemática diferente, baseada em funções de hash.</li>
+</ul>
+
+<p>Ter padrões finais muda a conversa. Em vez de cada empresa inventar a própria solução, navegadores, sistemas, bibliotecas de programação e fornecedores podem implementar a mesma receita e testar se conversam entre si. É assim que uma tecnologia de laboratório vira infraestrutura comum.</p>
+
+<h2 id="secao-4">Por que a transição usa modo híbrido</h2>
+
+<p>Na prática, muitos sistemas não trocam tudo de uma vez. Eles combinam o método clássico atual com o método pós-quântico, no chamado modo híbrido. Se um dos dois lados tiver uma fraqueza inesperada, o outro ainda ajuda a proteger a conexão.</p>
+
+<p>Essa cautela faz sentido porque os algoritmos novos também precisam de anos de uso real, revisão e testes de implementação. Segurança não é só matemática bonita no papel: é programa bem escrito, chave bem guardada, atualização instalada e processo bem feito. O modo híbrido é uma ponte — e pontes são exatamente o que se usa quando não dá para fechar a estrada.</p>
+
+<h2 id="secao-5">O que muda para você</h2>
+
+<p>Para quem usa serviços online, a mudança tende a ser quase invisível. Você não precisa trocar sua senha por causa da criptografia pós-quântica, nem comprar um “antivírus quântico”, nem instalar um aplicativo misterioso prometendo proteção futura. Desconfie de quem tentar vender isso.</p>
+
+<p>O que continua valendo — e fica até mais importante — é o básico bem feito:</p>
+
+<ul>
+<li>manter navegador, sistema do celular e aplicativos atualizados, porque é por atualização que as novas proteções chegam;</li>
+<li>evitar aparelhos que não recebem mais atualizações de segurança para tarefas sensíveis, como banco e trabalho;</li>
+<li>usar senhas fortes e autenticação em duas etapas, porque golpe e roubo de senha continuam sendo o caminho mais comum de invasão;</li>
+<li>desconfiar de mensagens pedindo dados ou códigos, já que a criptografia protege a conexão, não a decisão de quem clica.</li>
+</ul>
+
+<p>Para quem trabalha em empresa, escola, prefeitura, clínica ou comércio, a conversa é outra. Vale perguntar ao fornecedor do sistema: vocês já sabem onde usam criptografia de chave pública? Existe plano de migração? O sistema aceita atualização de algoritmos sem precisar ser refeito? Essas perguntas simples revelam se a organização está preparada ou apenas esperando.</p>
+
+<h2 id="secao-6">O que não muda</h2>
+
+<p>A criptografia pós-quântica não acaba com vazamento de dados, funcionário mal-intencionado, senha fraca ou site falso. Ela resolve um problema específico e importante: manter a confiança matemática das conexões e assinaturas em um futuro com computadores quânticos capazes. O resto da segurança continua dependendo de pessoas, processos e atualizações.</p>
+
+<p>Também não é uma corrida para trocar tudo amanhã. Sistemas bem mantidos vão migrar em etapas, começando pelo que protege dados de vida longa e pelo que é mais difícil de substituir. O erro seria tratar o tema como ficção científica e descobrir tarde demais que a troca leva mais tempo do que o prazo disponível.</p>
+
+<p>No fim, a criptografia pós-quântica é uma obra de infraestrutura, como trocar a tubulação de uma cidade sem deixar ninguém sem água. Quem usa a torneira quase não percebe. Mas quem cuida da rede precisa começar cedo, com padrão, teste e calma. Para o leitor comum, a tarefa é mais simples: manter tudo atualizado, não cair em promessa milagrosa e saber que, por trás do cadeado do navegador, uma troca importante já está em andamento.</p>
+          </div>
+
+      <aside class="article-sources" aria-labelledby="titulo-fontes">
+        <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
+        <p class="article-sources-lead">Conteúdo original produzido pelo portal <strong>Cérebros Binários (CB)</strong> a partir das seguintes referências técnicas e científicas:</p>
+        <ul class="article-sources-list">
+          <li><strong>NIST — Projeto de Padronização de Criptografia Pós-Quântica (PQC)</strong> (referência internacional) —  (<a class="animated-link" href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>Schneier on Security — Criptografia e Segurança Aplicada</strong> (referência internacional) —  (<a class="animated-link" href="https://www.schneier.com/" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+        </ul>
+      </aside>
+
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=Criptografia%20p%C3%B3s-qu%C3%A2ntica%20na%20pr%C3%A1tica%3A%20o%20que%20muda%20para%20sistemas%20e%20conex%C3%B5es%20seguras%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcriptografia-pos-quantica-pratica-sistemas-conexoes-seguras.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Criptografia%20p%C3%B3s-qu%C3%A2ntica%20na%20pr%C3%A1tica%3A%20o%20que%20muda%20para%20sistemas%20e%20conex%C3%B5es%20seguras&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcriptografia-pos-quantica-pratica-sistemas-conexoes-seguras.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fcriptografia-pos-quantica-pratica-sistemas-conexoes-seguras.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+          <div class="sidebar-panel sidebar-panel--accent" id="article-toc-panel">
+            <h2 class="sidebar-heading">Neste artigo</h2>
+            <ol class="article-toc-list" id="article-toc-list">
+              <li><a class="article-toc-link" href="#secao-1"><span class="article-toc-num">01</span><span>Qual é o problema, afinal?</span></a></li>
+              <li><a class="article-toc-link" href="#secao-2"><span class="article-toc-num">02</span><span>“Colher agora, decifrar depois”</span></a></li>
+              <li><a class="article-toc-link" href="#secao-3"><span class="article-toc-num">03</span><span>Os novos padrões já têm nome</span></a></li>
+              <li><a class="article-toc-link" href="#secao-4"><span class="article-toc-num">04</span><span>Por que a transição usa modo híbrido</span></a></li>
+              <li><a class="article-toc-link" href="#secao-5"><span class="article-toc-num">05</span><span>O que muda para você</span></a></li>
+              <li><a class="article-toc-link" href="#secao-6"><span class="article-toc-num">06</span><span>O que não muda</span></a></li>
+            </ol>
+          </div>
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">Segurança</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=11">Criptografia pós-quântica deixa de ser teoria e entra na lista obrigatória de bancos e governos</a></h3>
+                <div class="card-meta">7 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Segurança</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=12">Phishing hiperpersonalizado com IA exige que empresas troquem senhas por passkeys de vez</a></h3>
+                <div class="card-meta">6 min · 19 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a></h3>
+                <div class="card-meta">5 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=4">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</a></h3>
+                <div class="card-meta">6 min · 21 nov 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </article>
+
+    <section class="section" aria-labelledby="titulo-leia-tambem">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="titulo-leia-tambem">Leia também</h2>
+          <a class="section-link animated-link" href="../categoria.html?c=seguranca">Mais em Segurança</a>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <a href="../artigo.html?id=11" class="card-media" aria-label="Criptografia pós-quântica deixa de ser teoria e entra na lista obrigatória de bancos e governos">
+              <img src="../assets/img/criptografia-pos-quantica.jpg" alt="Grade geométrica metálica em alto contraste preto e branco" loading="lazy" width="640" height="360">
+              <span class="tag">Segurança</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=11">Criptografia pós-quântica deixa de ser teoria e entra na lista obrigatória de bancos e governos</a>
+              </h3>
+              <p class="card-excerpt">Novos padrões matemáticos substituem algoritmos clássicos antes que computadores quânticos consigam quebrar chaves atuais.</p>
+              <div class="card-meta">26 nov 2026 · 7 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=12" class="card-media" aria-label="Phishing hiperpersonalizado com IA exige que empresas troquem senhas por passkeys de vez">
+              <img src="../assets/img/phishing-ia-e-passkeys.jpg" alt="Chave metálica minimalista sobre superfície escura fosca" loading="lazy" width="640" height="360">
+              <span class="tag">Segurança</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=12">Phishing hiperpersonalizado com IA exige que empresas troquem senhas por passkeys de vez</a>
+              </h3>
+              <p class="card-excerpt">E-mails fraudulentos sem erros de português e clonagem de voz tornam defesas baseadas apenas em atenção humana insuficientes.</p>
+              <div class="card-meta">19 nov 2026 · 6 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=13" class="card-media" aria-label="Auditorias automatizadas de código encontram falhas antigas, mas criam nova corrida armamentista">
+              <img src="../assets/img/auditorias-automatizadas-codigo.jpg" alt="Tela escura com linhas limpas de código-fonte em monitor" loading="lazy" width="640" height="360">
+              <span class="tag">Segurança</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=13">Auditorias automatizadas de código encontram falhas antigas, mas criam nova corrida armamentista</a>
+              </h3>
+              <p class="card-excerpt">Ferramentas capazes de vasculhar repositórios inteiros ajudam defensores a corrigir bugs, mas também aceleram descoberta de exploits.</p>
+              <div class="card-meta">14 nov 2026 · 5 min</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter-section" id="newsletter" aria-labelledby="titulo-newsletter">
+      <div class="container newsletter-box">
+        <div>
+          <span class="tag">Edição Semanal</span>
+          <h2 class="newsletter-title" id="titulo-newsletter">Tecnologia sem ruído direto na sua caixa de entrada.</h2>
+          <p class="newsletter-desc">Toda terça-feira, uma curadoria direta sobre inteligência artificial, ciência aplicada e cultura digital. Zero spam.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="newsletter">
+          <input type="hidden" name="destino" value="bwempreendimentosdigitais@gmail.com">
+          <p class="sr-only"><label>Não preencha: <input name="bot-field"></label></p>
+          <label class="sr-only" for="newsletter-email">Seu melhor e-mail</label>
+          <div class="newsletter-input-row">
+            <input class="newsletter-input" id="newsletter-email" name="email" type="email" placeholder="voce@exemplo.com.br" required>
+            <button class="btn btn-accent" type="submit">Assinar grátis</button>
+          </div>
+          <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="../assets/img/logo-circular-laranja.jpg" alt="Cérebros Binários" width="96" height="96">
+      </a>
+          <p style="color: #BDBDBD; max-width: 34ch; margin-top: 1rem;">
+            Radar contínuo de inteligência artificial, ciência aplicada e tecnologia para mentes que acompanham o futuro em tempo real.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Editorias</h3>
+          <ul class="footer-links">
+            <li><a href="../categoria.html?c=ia">IA</a></li>
+            <li><a href="../categoria.html?c=ciencia">Ciência</a></li>
+            <li><a href="../categoria.html?c=gadgets">Gadgets</a></li>
+            <li><a href="../categoria.html?c=seguranca">Segurança</a></li>
+            <li><a href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+            <li><a href="../categoria.html?c=futuro">Futuro</a></li>
+            <li><a href="../categoria.html?c=entenda">Entenda</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Redes Sociais</h3>
+          <ul class="footer-links">
+            <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Institucional</h3>
+          <ul class="footer-links">
+            <li><a href="../sobre.html">Sobre o portal</a></li>
+            <li><a href="../contato.html">Contato</a></li>
+            <li><a href="../privacidade.html">Política de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Cérebros Binários. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../articles.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>
