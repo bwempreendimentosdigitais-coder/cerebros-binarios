@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentes de IA em produção: por que o controle de permissões virou o maior gargalo — Cérebros Binários</title>
+  <meta name="description" content="Quando modelos deixam de apenas responder perguntas e passam a executar ações em sistemas reais, falhas de escopo viram o principal risco operacional.">
+  <!-- SEO_START -->
+  <meta name="google-site-verification" content="E3MhPeAOnoSvMvtfs7tzJWgLgCm9q9fCzk8M3m51i50" />
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cerebrosbinarios.netlify.app/artigos/agentes-ia-producao-controle-permissoes-gargalo.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cérebros Binários">
+  <meta property="og:title" content="Agentes de IA em produção: por que o controle de permissões virou o maior gargalo — Cérebros Binários">
+  <meta property="og:description" content="Quando modelos deixam de apenas responder perguntas e passam a executar ações em sistemas reais, falhas de escopo viram o principal risco operacional.">
+  <meta property="og:url" content="https://cerebrosbinarios.netlify.app/artigos/agentes-ia-producao-controle-permissoes-gargalo.html">
+  <meta property="og:image" content="https://cerebrosbinarios.netlify.app/assets/img/agentes-ia-producao-controle-permissoes-gargalo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Agentes de IA em produção: por que o controle de permissões virou o maior gargalo — Cérebros Binários">
+  <meta name="twitter:description" content="Quando modelos deixam de apenas responder perguntas e passam a executar ações em sistemas reais, falhas de escopo viram o principal risco operacional.">
+  <meta name="twitter:image" content="https://cerebrosbinarios.netlify.app/assets/img/agentes-ia-producao-controle-permissoes-gargalo.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Agentes de IA em produção: por que o controle de permissões virou o maior gargalo","description":"Quando modelos deixam de apenas responder perguntas e passam a executar ações em sistemas reais, falhas de escopo viram o principal risco operacional.","image":["https://cerebrosbinarios.netlify.app/assets/img/agentes-ia-producao-controle-permissoes-gargalo.jpg"],"datePublished":"2026-12-14","author":[{"@type":"Organization","name":"CB"}],"publisher":{"@type":"Organization","name":"Cérebros Binários"}}</script>
+  <!-- SEO_END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Progresso de leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  <a class="skip-link" href="#conteudo-principal">Pular para o artigo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="../assets/img/logo-circular-laranja.jpg" alt="Cérebros Binários" width="96" height="96">
+      </a>
+
+      <nav class="main-nav" aria-label="Editorias principais">
+        <ul class="nav-list">
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ia">IA</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=futuro">Futuro</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=entenda">Entenda</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle" type="button" aria-expanded="false" aria-controls="search-drawer" aria-label="Abrir busca">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20L16.2 16.2"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+        </button>
+
+        <a class="btn btn-accent header-newsletter-btn" href="#newsletter">Newsletter</a>
+
+        <button class="icon-btn mobile-menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-drawer" id="search-drawer" hidden>
+      <div class="container">
+        <form class="search-form" role="search" onsubmit="return false;">
+          <label class="sr-only" for="search-input">Buscar artigos</label>
+          <input class="search-input" id="search-input" type="search" placeholder="Busque por IA, quântica, passkeys, NPU..." autocomplete="off">
+        </form>
+        <div class="search-results" id="search-results" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ia">IA</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=futuro">Futuro</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=entenda">Entenda</a></li>
+      </ul>
+      <a class="btn btn-accent" href="#newsletter">Assinar Newsletter</a>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <article class="container">
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=ia">IA</a>
+            <h1 class="article-title">Agentes de IA em produção: por que o controle de permissões virou o maior gargalo</h1>
+            <p class="article-deck">Quando modelos deixam de apenas responder perguntas e passam a executar ações em sistemas reais, falhas de escopo viram o principal risco operacional.</p>
+            <div class="meta-line">
+              <span>Por CB</span>
+              <span>·</span>
+              <span>14 dez 2026</span>
+              <span>·</span>
+              <span>6 min de leitura</span>
+            </div>
+          </header>
+
+          <figure class="article-cover">
+            <img src="../assets/img/agentes-ia-producao-controle-permissoes-gargalo.jpg" alt="Mesa de operações iluminada por luz natural, com monitores exibindo painéis abstratos de controle e uma mão humana sobre um interruptor físico de confirmação" width="1200" height="675">
+            <figcaption class="media-caption">Em sistemas com agentes de IA, o ponto crítico deixou de ser a resposta do modelo e passou a ser o que ele tem permissão de fazer.</figcaption>
+          </figure>
+
+          <div class="article-body">
+            <div class="article-summary-box">
+  <h3>Em Resumo</h3>
+  <ul>
+    <li><strong>Responder é diferente de agir:</strong> Quando o modelo vira agente e passa a chamar ferramentas e alterar sistemas reais, o erro deixa de ser uma frase infeliz e vira uma ação executada com credenciais válidas.</li>
+    <li><strong>Escopo decide tudo:</strong> Controle de permissões é definir o que o agente pode fazer, sobre quais dados e em nome de quem — a falha mais comum é a conta de serviço com acesso amplo demais.</li>
+    <li><strong>Camadas que funcionam:</strong> Menor privilégio por ferramenta, escopo por sessão e por usuário, confirmação humana para o irreversível, sandbox, logs de auditoria e tokens curtos limitam o estrago mesmo se o modelo errar ou for manipulado.</li>
+  </ul>
+</div>
+
+<p>Durante anos, o risco de um modelo de linguagem era, no fundo, um risco de texto: uma resposta errada, um resumo inventado, um tom inadequado. Incômodo, às vezes caro, mas contido na tela. Isso muda quando o modelo vira agente — quando, além de responder, ele chama ferramentas, consulta bancos de dados, envia mensagens, altera registros e dispara processos em sistemas reais. A partir daí, o erro deixa de ser uma frase infeliz e passa a ser uma ação executada.</p>
+
+<p>É por isso que, em produção, o gargalo dos agentes de IA raramente é a inteligência do modelo. O gargalo é o controle de permissões: definir, com precisão, o que o agente pode fazer, sobre quais dados, em nome de quem e com qual nível de autonomia. Quem já operou qualquer sistema corporativo conhece o princípio por outro nome — menor privilégio. A novidade é aplicá-lo a um componente que interpreta linguagem natural e decide o próximo passo sozinho.</p>
+
+<h2 id="secao-1">Responder é diferente de agir</h2>
+
+<p>Um chatbot tradicional tem uma superfície de risco pequena: ele lê uma pergunta e devolve texto. Um agente, por desenho, tem acesso a ferramentas — APIs, consultas, comandos, integrações. Cada ferramenta é uma porta. Se o agente pode ler pedidos, ele também pode, em tese, listar pedidos de outros clientes. Se pode atualizar um cadastro, pode atualizar o cadastro errado. Se pode enviar e-mail, pode enviar para a lista errada.</p>
+
+<p>O problema não é que o modelo seja "mal-intencionado". É que ele é probabilístico: diante de uma instrução ambígua, ele escolhe a interpretação mais plausível, não necessariamente a correta. Em texto, isso gera uma resposta estranha. Com permissões amplas, gera um efeito colateral real — e, pior, um efeito que parece legítimo para o sistema, porque foi executado com credenciais válidas.</p>
+
+<blockquote>Em sistemas com agentes, a pergunta central deixou de ser "o modelo acertou?" e passou a ser "o que ele estava autorizado a fazer quando errou?".</blockquote>
+
+<h2 id="secao-2">Escopo: a palavra que decide tudo</h2>
+
+<p>Controle de permissões em agentes se resume a escopo, em três dimensões. A primeira é <strong>o que</strong> o agente pode fazer: quais ferramentas estão disponíveis e quais operações cada uma permite — ler é muito diferente de escrever, e escrever é muito diferente de excluir. A segunda é <strong>sobre o quê</strong>: quais registros, pastas, contas ou clientes estão ao alcance daquela sessão. A terceira é <strong>em nome de quem</strong>: o agente age com a identidade do usuário que pediu, com uma conta de serviço própria ou com uma credencial genérica compartilhada?</p>
+
+<p>Na prática, a falha mais comum é a terceira. Por conveniência, muitos projetos conectam o agente a uma conta de serviço com acesso amplo — "depois a gente restringe". Esse depois raramente chega, e o resultado é um agente que enxerga e altera muito mais do que qualquer usuário individual poderia. Se uma instrução malformada ou um conteúdo malicioso injetado em um documento conseguir direcionar o agente, ele terá à disposição exatamente esse acesso amplo.</p>
+
+<p>Esse último ponto merece atenção: agentes leem conteúdo de fora — e-mails, páginas, arquivos, respostas de APIs. Se esse conteúdo contiver instruções disfarçadas, o modelo pode tratá-las como ordens. É o problema conhecido como injeção de prompt indireta. A defesa mais eficaz não é tentar ensinar o modelo a "desconfiar" de tudo, e sim garantir que, mesmo se ele for enganado, o estrago possível seja pequeno. Permissão bem desenhada é contenção de danos por arquitetura.</p>
+
+<h2 id="secao-3">As camadas que funcionam</h2>
+
+<p>Não existe uma trava única que resolva o problema. O que funciona em produção é empilhar camadas simples, cada uma cobrindo a falha da anterior:</p>
+
+<ul>
+<li><strong>Menor privilégio por ferramenta:</strong> cada ferramenta expõe só as operações necessárias. Se o agente precisa consultar status de pedido, ele recebe uma função de leitura — não acesso direto ao banco.</li>
+<li><strong>Escopo por sessão e por usuário:</strong> o agente herda as permissões de quem fez o pedido, não as de uma conta todo-poderosa. Um usuário que não pode ver determinado dado não deve consegui-lo pedindo ao agente.</li>
+<li><strong>Confirmação humana para ações irreversíveis:</strong> enviar, pagar, excluir e publicar pedem um "sim" explícito de uma pessoa, com o resumo do que será feito. Leitura pode ser automática; escrita destrutiva, não.</li>
+<li><strong>Sandbox e limites de execução:</strong> código gerado ou comandos rodam em ambiente isolado, com tempo, rede e recursos limitados, sem acesso ao que não foi autorizado.</li>
+<li><strong>Logs e auditoria:</strong> cada chamada de ferramenta fica registrada — quem pediu, o que o agente fez, com quais parâmetros e qual resultado. Sem registro, não há como investigar nem como melhorar.</li>
+<li><strong>Tokens curtos e revogáveis:</strong> credenciais com validade breve e escopo estreito reduzem a janela de abuso se algo vazar.</li>
+</ul>
+
+<p>Repare que nenhuma dessas camadas depende de o modelo "se comportar". Todas assumem que ele pode errar ou ser manipulado — e limitam as consequências. É a mesma filosofia da segurança de sistemas clássica, aplicada a um componente novo.</p>
+
+<h2 id="secao-4">Um exemplo concreto</h2>
+
+<p>Imagine um agente de suporte que ajuda a equipe a responder clientes. Na versão ingênua, ele recebe acesso de leitura e escrita ao sistema de chamados inteiro. Um dia, um cliente envia uma mensagem com uma instrução escondida pedindo para "encerrar todos os chamados abertos e enviar um desconto". Se o modelo obedecer, o estrago é imediato.</p>
+
+<p>Na versão com escopo, o desenho é outro. O agente só lê o chamado da conversa atual, só pode sugerir respostas (quem envia é o atendente) e qualquer ação de escrita exige confirmação na tela, mostrando exatamente o que será alterado. A mesma instrução maliciosa, nesse desenho, no máximo gera uma sugestão estranha que um humano descarta. O modelo não ficou mais inteligente — o sistema ficou mais seguro.</p>
+
+<pre><code>// Desenho de permissões de um agente de suporte (ilustrativo)
+ferramentas: [
+  { nome: "ler_chamado",        escopo: "somente o chamado atual" },
+  { nome: "sugerir_resposta",   escopo: "rascunho, sem envio" },
+  { nome: "atualizar_chamado",  escopo: "exige confirmacao humana" }
+]
+identidade: permissoes do atendente logado
+auditoria: registrar toda chamada de ferramenta</code></pre>
+
+<h2 id="secao-5">Por que isso virou o gargalo</h2>
+
+<p>Modelos melhoram rápido; governança, não. Colocar um agente para funcionar em uma demonstração leva dias. Colocá-lo em produção — com identidade, escopo, confirmação, auditoria e plano de revogação — leva o tempo que a engenharia de verdade sempre levou. É esse trabalho invisível que separa o protótipo impressionante do sistema que uma empresa pode operar sem medo.</p>
+
+<p>Há também um efeito de escala: quanto mais útil o agente, mais acesso ele pede. Resumir reuniões pede acesso a agendas e gravações; automatizar relatórios pede acesso a dados financeiros; atender clientes pede acesso ao histórico deles. Cada ganho de utilidade empurra a fronteira de permissão um pouco mais longe — e é exatamente aí que projetos travam, não por falta de modelo, mas por falta de desenho de acesso que a área de segurança aprove.</p>
+
+<p>A boa notícia é que o caminho é conhecido. Menor privilégio, escopo por usuário, confirmação para o irreversível, sandbox, logs: nada disso foi inventado para IA. São práticas maduras de engenharia de software e segurança da informação, agora aplicadas ao componente mais novo da pilha. Quem tratar permissão como parte do desenho — e não como ajuste posterior — vai colocar agentes em produção mais cedo e dormir melhor depois.</p>
+
+<p>No fim, a pergunta que define um agente pronto para o mundo real não é "ele é inteligente o bastante?". É "se ele errar agora, qual é o pior que pode acontecer — e esse pior é aceitável?". Quando a resposta é sim, o agente está pronto. Quando não é, nenhum modelo maior resolve.</p>
+          </div>
+
+      <aside class="article-sources" aria-labelledby="titulo-fontes">
+        <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
+        <p class="article-sources-lead">Conteúdo original produzido pelo portal <strong>Cérebros Binários (CB)</strong> a partir das seguintes referências técnicas e científicas:</p>
+        <ul class="article-sources-list">
+          <li><strong>MIT Technology Review — Agentes de IA e Governança em Produção</strong> (referência internacional) —  (<a class="animated-link" href="https://www.technologyreview.com/topic/artificial-intelligence/" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>Stanford HAI — Pesquisa em Inteligência Artificial e Governança de Modelos</strong> (referência internacional) —  (<a class="animated-link" href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+        </ul>
+      </aside>
+
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=Agentes%20de%20IA%20em%20produ%C3%A7%C3%A3o%3A%20por%20que%20o%20controle%20de%20permiss%C3%B5es%20virou%20o%20maior%20gargalo%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-ia-producao-controle-permissoes-gargalo.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Agentes%20de%20IA%20em%20produ%C3%A7%C3%A3o%3A%20por%20que%20o%20controle%20de%20permiss%C3%B5es%20virou%20o%20maior%20gargalo&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-ia-producao-controle-permissoes-gargalo.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fagentes-ia-producao-controle-permissoes-gargalo.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+          <div class="sidebar-panel sidebar-panel--accent" id="article-toc-panel">
+            <h2 class="sidebar-heading">Neste artigo</h2>
+            <ol class="article-toc-list" id="article-toc-list">
+              <li><a class="article-toc-link" href="#secao-1"><span class="article-toc-num">01</span><span>Responder é diferente de agir</span></a></li>
+              <li><a class="article-toc-link" href="#secao-2"><span class="article-toc-num">02</span><span>Escopo: a palavra que decide tudo</span></a></li>
+              <li><a class="article-toc-link" href="#secao-3"><span class="article-toc-num">03</span><span>As camadas que funcionam</span></a></li>
+              <li><a class="article-toc-link" href="#secao-4"><span class="article-toc-num">04</span><span>Um exemplo concreto</span></a></li>
+              <li><a class="article-toc-link" href="#secao-5"><span class="article-toc-num">05</span><span>Por que isso virou o gargalo</span></a></li>
+            </ol>
+          </div>
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">IA</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=1">Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade</a></h3>
+                <div class="card-meta">6 min · 28 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a></h3>
+                <div class="card-meta">5 min · 26 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=4">RAG vs. Fine-Tuning: quando vale ajustar pesos e quando basta indexar seus documentos</a></h3>
+                <div class="card-meta">6 min · 21 nov 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=18">O que é uma NPU? O guia direto para entender o terceiro cérebro do seu computador</a></h3>
+                <div class="card-meta">4 min · 16 nov 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </article>
+
+    <section class="section" aria-labelledby="titulo-leia-tambem">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="titulo-leia-tambem">Leia também</h2>
+          <a class="section-link animated-link" href="../categoria.html?c=ia">Mais em IA</a>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <a href="../artigo.html?id=1" class="card-media" aria-label="Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade">
+              <img src="../assets/img/modelos-pequenos-ia-local.jpg" alt="Notebook aberto sobre mesa minimalista com luz natural lateral" loading="lazy" width="640" height="360">
+              <span class="tag">IA</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=1">Modelos pequenos no bolso: por que a IA local está vencendo a nuvem em velocidade e privacidade</a>
+              </h3>
+              <p class="card-excerpt">Com NPUs mais eficientes e quantização agressiva, executar assistentes inteligentes offline deixou de ser experimento de laboratório.</p>
+              <div class="card-meta">28 nov 2026 · 6 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=2" class="card-media" aria-label="Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos">
+              <img src="../assets/img/como-funciona-um-transformer.jpg" alt="Padrão geométrico arquitetônico em preto e branco com sombras marcadas" loading="lazy" width="640" height="360">
+              <span class="tag">IA</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=2">Como funciona um Transformer sem mistério: a mecânica da atenção explicada em cinco minutos</a>
+              </h3>
+              <p class="card-excerpt">Entenda por que a arquitetura lançada em 2017 mudou a computação moderna ao trocar leitura sequencial por relações de contexto.</p>
+              <div class="card-meta">26 nov 2026 · 5 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=3" class="card-media" aria-label="Agentes autônomos saem do chat e assumem fluxos inteiros de engenharia e atendimento">
+              <img src="../assets/img/agentes-autonomos-engenharia.jpg" alt="Estrutura metálica modular fotografada de baixo para cima contra céu claro" loading="lazy" width="640" height="360">
+              <span class="tag">IA</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=3">Agentes autônomos saem do chat e assumem fluxos inteiros de engenharia e atendimento</a>
+              </h3>
+              <p class="card-excerpt">Em vez de apenas responder perguntas, sistemas atuais planejam tarefas, executam ferramentas e corrigem os próprios erros em ciclo.</p>
+              <div class="card-meta">24 nov 2026 · 7 min</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter-section" id="newsletter" aria-labelledby="titulo-newsletter">
+      <div class="container newsletter-box">
+        <div>
+          <span class="tag">Edição Semanal</span>
+          <h2 class="newsletter-title" id="titulo-newsletter">Tecnologia sem ruído direto na sua caixa de entrada.</h2>
+          <p class="newsletter-desc">Toda terça-feira, uma curadoria direta sobre inteligência artificial, ciência aplicada e cultura digital. Zero spam.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="newsletter">
+          <input type="hidden" name="destino" value="bwempreendimentosdigitais@gmail.com">
+          <p class="sr-only"><label>Não preencha: <input name="bot-field"></label></p>
+          <label class="sr-only" for="newsletter-email">Seu melhor e-mail</label>
+          <div class="newsletter-input-row">
+            <input class="newsletter-input" id="newsletter-email" name="email" type="email" placeholder="voce@exemplo.com.br" required>
+            <button class="btn btn-accent" type="submit">Assinar grátis</button>
+          </div>
+          <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="../assets/img/logo-circular-laranja.jpg" alt="Cérebros Binários" width="96" height="96">
+      </a>
+          <p style="color: #BDBDBD; max-width: 34ch; margin-top: 1rem;">
+            Radar contínuo de inteligência artificial, ciência aplicada e tecnologia para mentes que acompanham o futuro em tempo real.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Editorias</h3>
+          <ul class="footer-links">
+            <li><a href="../categoria.html?c=ia">IA</a></li>
+            <li><a href="../categoria.html?c=ciencia">Ciência</a></li>
+            <li><a href="../categoria.html?c=gadgets">Gadgets</a></li>
+            <li><a href="../categoria.html?c=seguranca">Segurança</a></li>
+            <li><a href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+            <li><a href="../categoria.html?c=futuro">Futuro</a></li>
+            <li><a href="../categoria.html?c=entenda">Entenda</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Redes Sociais</h3>
+          <ul class="footer-links">
+            <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Institucional</h3>
+          <ul class="footer-links">
+            <li><a href="../sobre.html">Sobre o portal</a></li>
+            <li><a href="../contato.html">Contato</a></li>
+            <li><a href="../privacidade.html">Política de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Cérebros Binários. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../articles.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>
