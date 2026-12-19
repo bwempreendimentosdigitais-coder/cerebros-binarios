@@ -9,7 +9,8 @@
 
   const customArticles = JSON.parse(localStorage.getItem('cb-custom-articles') || '[]');
   const ARTICLES = [...customArticles, ...(window.ARTICLES || [])];
-  const ARTICLES_BY_RECENCY = [...ARTICLES].sort(
+  const VISIBLE_ARTICLES = ARTICLES.filter((a) => !a.noindex);
+  const ARTICLES_BY_RECENCY = [...VISIBLE_ARTICLES].sort(
     (a, b) => (b.isoDate || '').localeCompare(a.isoDate || '') || Number(b.id) - Number(a.id)
   );
   const CATEGORIES = window.CATEGORIES || {};
@@ -122,7 +123,7 @@
           return;
         }
 
-        const matches = ARTICLES.filter((item) => {
+        const matches = VISIBLE_ARTICLES.filter((item) => {
           const haystack = normalizeText(
             `${item.title} ${item.summary} ${item.categoryLabel} ${item.author}`
           );
@@ -370,7 +371,7 @@
     // 5.1 Capa editorial 3 colunas (Wired-inspired): Curadoria + Manchete + Mais Lidas
     const hero = ARTICLES_BY_RECENCY.find((a) => a.featured) || ARTICLES_BY_RECENCY[0];
     const picks = ARTICLES_BY_RECENCY.filter((a) => a.editorialPick && a.id !== hero?.id).slice(0, 3);
-    const mostRead = ARTICLES
+    const mostRead = VISIBLE_ARTICLES
       .filter((a) => a.mostReadRank > 0)
       .sort((a, b) => a.mostReadRank - b.mostReadRank || Number(b.id) - Number(a.id))
       .slice(0, 5);
@@ -515,7 +516,7 @@
 
     // 5.5 Área Entenda
     if (entendaGrid) {
-      const guides = ARTICLES.filter((a) => a.isEntenda).slice(0, 3);
+      const guides = VISIBLE_ARTICLES.filter((a) => a.isEntenda).slice(0, 3);
       entendaGrid.innerHTML = guides
         .map(
           (a) => `
@@ -579,6 +580,14 @@
     }
 
     document.title = `${article.title} — Cérebros Binários`;
+    if (article.noindex) {
+      let robotsMeta = document.querySelector('meta[name="robots"]');
+      if (!robotsMeta) { robotsMeta = document.createElement('meta'); robotsMeta.name = 'robots'; document.head.appendChild(robotsMeta); }
+      robotsMeta.content = 'noindex, follow';
+    }
+    const noindexIds = new Set(ARTICLES.filter((a) => a.noindex).map((a) => String(a.id)));
+    const articleContent = String(article.content || '').replace(/<a\b[^>]*href="artigo\.html\?id=(\d+)"[^>]*>([\s\S]*?)<\/a>/gi,
+      (full, id, inner) => (noindexIds.has(id) ? inner : full));
 
     const shareUrl = encodeURIComponent(window.location.href);
     const shareTitle = encodeURIComponent(article.title);
@@ -605,7 +614,7 @@
           </figure>
 
           <div class="article-body">
-            ${article.content}
+            ${articleContent}
           </div>
 
           ${renderArticleSources(article)}
@@ -712,10 +721,10 @@
     }
 
     if (relatedGrid) {
-      const sameCategory = ARTICLES.filter(
+      const sameCategory = VISIBLE_ARTICLES.filter(
         (a) => a.category === article.category && a.id !== article.id
       );
-      const others = ARTICLES.filter(
+      const others = VISIBLE_ARTICLES.filter(
         (a) => a.category !== article.category && a.id !== article.id
       );
       const related = [...sameCategory, ...others].slice(0, 3);

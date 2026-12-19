@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NPUs e chips locais: quando vale a pena processar IA no próprio dispositivo? — Cérebros Binários</title>
+  <meta name="description" content="Processamento local ganha privacidade e baixa latência, mas esbarra em limites térmicos, bateria e tamanho de modelo.">
+  <!-- SEO_START -->
+  <meta name="google-site-verification" content="E3MhPeAOnoSvMvtfs7tzJWgLgCm9q9fCzk8M3m51i50" />
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cerebrosbinarios.netlify.app/artigos/npus-chips-locais-processamento-ia-dispositivo.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cérebros Binários">
+  <meta property="og:title" content="NPUs e chips locais: quando vale a pena processar IA no próprio dispositivo? — Cérebros Binários">
+  <meta property="og:description" content="Processamento local ganha privacidade e baixa latência, mas esbarra em limites térmicos, bateria e tamanho de modelo.">
+  <meta property="og:url" content="https://cerebrosbinarios.netlify.app/artigos/npus-chips-locais-processamento-ia-dispositivo.html">
+  <meta property="og:image" content="https://cerebrosbinarios.netlify.app/assets/img/npus-chips-locais-processamento-ia-dispositivo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NPUs e chips locais: quando vale a pena processar IA no próprio dispositivo? — Cérebros Binários">
+  <meta name="twitter:description" content="Processamento local ganha privacidade e baixa latência, mas esbarra em limites térmicos, bateria e tamanho de modelo.">
+  <meta name="twitter:image" content="https://cerebrosbinarios.netlify.app/assets/img/npus-chips-locais-processamento-ia-dispositivo.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"NPUs e chips locais: quando vale a pena processar IA no próprio dispositivo?","description":"Processamento local ganha privacidade e baixa latência, mas esbarra em limites térmicos, bateria e tamanho de modelo.","image":["https://cerebrosbinarios.netlify.app/assets/img/npus-chips-locais-processamento-ia-dispositivo.jpg"],"datePublished":"2026-12-15","author":[{"@type":"Person","name":"Davi Costa","jobTitle":"Coordenação editorial"}],"publisher":{"@type":"Organization","name":"Cérebros Binários"}}</script>
+  <!-- SEO_END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Progresso de leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  <a class="skip-link" href="#conteudo-principal">Pular para o artigo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="../assets/img/logo-circular-laranja.jpg" alt="Cérebros Binários" width="96" height="96">
+      </a>
+
+      <nav class="main-nav" aria-label="Editorias principais">
+        <ul class="nav-list">
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ia">IA</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=futuro">Futuro</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=entenda">Entenda</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle" type="button" aria-expanded="false" aria-controls="search-drawer" aria-label="Abrir busca">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20L16.2 16.2"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+        </button>
+
+        <a class="btn btn-accent header-newsletter-btn" href="#newsletter">Newsletter</a>
+
+        <button class="icon-btn mobile-menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-drawer" id="search-drawer" hidden>
+      <div class="container">
+        <form class="search-form" role="search" onsubmit="return false;">
+          <label class="sr-only" for="search-input">Buscar artigos</label>
+          <input class="search-input" id="search-input" type="search" placeholder="Busque por IA, quântica, passkeys, NPU..." autocomplete="off">
+        </form>
+        <div class="search-results" id="search-results" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ia">IA</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=futuro">Futuro</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=entenda">Entenda</a></li>
+      </ul>
+      <a class="btn btn-accent" href="#newsletter">Assinar Newsletter</a>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <article class="container">
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=gadgets">Gadgets</a>
+            <h1 class="article-title">NPUs e chips locais: quando vale a pena processar IA no próprio dispositivo?</h1>
+            <p class="article-deck">Processamento local ganha privacidade e baixa latência, mas esbarra em limites térmicos, bateria e tamanho de modelo.</p>
+            <div class="meta-line">
+              <span>Por Davi Costa — Coordenação editorial</span>
+              <span>·</span>
+              <span>15 dez 2026</span>
+              <span>·</span>
+              <span>8 min de leitura</span>
+            </div>
+          </header>
+
+          <figure class="article-cover">
+            <img src="../assets/img/npus-chips-locais-processamento-ia-dispositivo.jpg" alt="Notebook aberto e celular sobre mesa doméstica clara de madeira, em close diagonal com luz difusa neutra e telas sem texto legível" width="1200" height="675">
+            <figcaption class="media-caption">Processar IA no notebook e no celular pode proteger a rotina e responder na hora — desde que bateria, calor e tamanho do modelo permitam.</figcaption>
+          </figure>
+
+          <div class="article-body">
+            <p>Você tira uma foto, o celular reconhece quem está nela. Você entra numa videochamada, o fundo fica desfocado. Você recebe uma enxurrada de notificações e o aparelho resume o que importa. Em muitos casos, esse trabalho não viajou para um servidor distante: ele aconteceu ali mesmo, no seu bolso ou na sua mesa. A pergunta que vale fazer não é se isso é “o futuro” — é quando processar a inteligência artificial no próprio dispositivo realmente ajuda, e quando vira apenas um selo bonito na caixa.</p>
+
+<p>Por trás dessa mudança está uma peça que ganhou nome nas propagandas: a <strong>NPU</strong>. Entender o que ela faz — e, principalmente, o que ela não faz — ajuda a decidir melhor na hora de comprar um celular ou notebook, e também a usar com mais consciência os recursos de IA que já estão no aparelho que você tem.</p>
+
+<blockquote>NPU não é sinônimo de inteligência. É um acelerador especializado: ela torna certas tarefas de IA mais rápidas e econômicas, mas não transforma um modelo pequeno num modelo gigante.</blockquote>
+
+<h2 id="secao-1">O que é uma NPU, sem mistério</h2>
+
+<p>Todo computador já tinha dois tipos principais de “cérebro”. O processador central, a CPU, é o generalista: coordena o sistema, abre aplicativos e resolve tarefas variadas. A GPU, feita originalmente para gráficos e jogos, é boa em fazer muitas contas parecidas ao mesmo tempo. A NPU — sigla em inglês para unidade de processamento neural — é uma terceira peça, desenhada especificamente para as operações repetitivas das redes neurais, que são a base da IA atual.</p>
+
+<p>Pense numa cozinha. A CPU é quem organiza tudo e resolve imprevistos. A GPU é uma equipe grande que corta muitos ingredientes ao mesmo tempo. A NPU é um equipamento feito para uma tarefa específica, repetida milhares de vezes: ela não substitui a cozinha inteira, mas faz aquela etapa com menos esforço e menos energia. É por isso que fabricantes destacam a NPU em tarefas contínuas, como efeitos de câmera, tradução de legendas ao vivo, reconhecimento de voz e resumos curtos.</p>
+
+<p>Você também vai ver o número <strong>TOPS</strong> nas fichas técnicas: trilhões de operações por segundo. Ele serve como referência grosseira de força, mas não como nota final. Dois chips com o mesmo TOPS podem se comportar de forma diferente conforme a memória, o programa usado e o calor. A Microsoft, por exemplo, exige NPU de 40 TOPS ou mais, 16 GB de memória e 256 GB de armazenamento para um notebook receber o selo Copilot+ PC — ou seja, nem a própria empresa trata o chip isolado como suficiente: o conjunto importa.</p>
+
+<h2 id="secao-2">Quando processar no aparelho vale a pena</h2>
+
+<p>O processamento local ganha em quatro situações bem concretas do dia a dia.</p>
+
+<ul>
+<li><strong>Privacidade:</strong> se a tarefa roda no aparelho, o texto, a foto ou o áudio não precisam sair dele para serem processados. Isso pesa ao resumir uma conversa pessoal, transcrever uma reunião de trabalho, organizar documentos ou buscar uma foto da família pelo conteúdo. Não é garantia automática de segurança — o aplicativo ainda pode enviar dados por outro caminho, e o aparelho precisa estar protegido —, mas elimina uma etapa de exposição.</li>
+<li><strong>Resposta imediata:</strong> sem a viagem de ida e volta até um servidor, a resposta tende a começar mais rápido e com menos variação. É o que faz diferença em legenda ao vivo, tradução de uma conversa, comando de voz e desfoque de fundo numa chamada: nessas tarefas, um atraso pequeno já atrapalha.</li>
+<li><strong>Funcionar sem internet:</strong> um recurso local continua disponível no avião, na estrada, num prédio com sinal fraco ou durante uma queda de rede. Para quem trabalha fora do escritório ou viaja, isso pode ser a diferença entre resolver agora e esperar.</li>
+<li><strong>Tarefas de fundo sem pesar:</strong> como a NPU foi feita para esse tipo de conta, ela pode cuidar de efeitos de vídeo, busca por significado nos arquivos e organização de notificações gastando menos energia do que se a CPU ou a GPU fizessem o mesmo trabalho o tempo todo.</li>
+</ul>
+
+<p>Os exemplos reais já são conhecidos. A Apple descreve um modelo de cerca de 3 bilhões de parâmetros rodando no próprio aparelho para tarefas do dia a dia, como resumir e reescrever textos, enquanto pedidos mais pesados podem ir para servidores com proteções específicas. No Android, o Gemini Nano roda por meio de um serviço do sistema chamado AICore, justamente para executar tarefas de IA generativa sem conexão e mantendo os dados sensíveis no aparelho. Nos notebooks com Windows, a NPU sustenta recursos como legendas com tradução e efeitos de câmera. Repare no padrão: são tarefas frequentes, curtas e pessoais — não é por acaso.</p>
+
+<h2 id="secao-3">Onde o processamento local esbarra</h2>
+
+<p>A mesma física que torna o celular leve e fino impõe limites que nenhuma propaganda apaga.</p>
+
+<p><strong>Primeiro, o tamanho do modelo.</strong> Um modelo de IA precisa caber na memória do aparelho, junto com o sistema e os aplicativos abertos. Por isso, os modelos locais são bem menores do que os grandes modelos que rodam em centros de dados. Eles costumam ir bem em resumir, reescrever, classificar e responder perguntas simples, mas podem tropeçar em raciocínio longo, textos extensos, matemática e assuntos que exigem conhecimento amplo e atualizado. Um resumo rápido na tela não é a mesma coisa que uma análise profunda.</p>
+
+<p><strong>Segundo, bateria e calor.</strong> Gerar texto ou imagem com IA é trabalho contínuo, e trabalho contínuo vira calor. Num estudo que mediu modelos de linguagem rodando em celulares, os pesquisadores concluíram que o consumo de energia e o comportamento térmico ainda dificultam a execução contínua: o aparelho esquenta, reduz o ritmo para se proteger e a experiência piora. Na prática, isso significa que uma tarefa curta pode ser ótima no aparelho, enquanto uma conversa longa e intensa com um assistente pode drenar a bateria e deixar o celular quente na mão.</p>
+
+<p><strong>Terceiro, atualização e compatibilidade.</strong> Um modelo guardado no aparelho pode ficar desatualizado, e nem todo aplicativo sabe usar a NPU do seu chip. Ter o hardware não garante que o recurso que você quer exista, funcione no seu idioma ou continue recebendo melhorias. Antes de pagar mais caro por um selo de IA, vale conferir quais funções concretas vêm com ele — e se você realmente vai usá-las.</p>
+
+<h2 id="secao-4">Na prática: como aplicar hoje</h2>
+
+<p>Em vez de perguntar “este aparelho tem IA?”, faça perguntas mais úteis:</p>
+
+<ul>
+<li><strong>A tarefa é pessoal ou sensível?</strong> Conversas, documentos, fotos e áudios seus combinam com processamento local.</li>
+<li><strong>A tarefa é curta e frequente?</strong> Resumir notificações, traduzir legendas, transcrever um áudio e buscar arquivos são boas candidatas.</li>
+<li><strong>Você precisa dela sem internet?</strong> Se sim, o local deixa de ser luxo e vira requisito.</li>
+<li><strong>A tarefa exige o modelo mais capaz?</strong> Pesquisa ampla, raciocínio complexo e textos longos ainda tendem a se sair melhor na nuvem.</li>
+<li><strong>O conjunto acompanha o chip?</strong> Memória, armazenamento, bateria e atualizações do sistema pesam tanto quanto o número de TOPS.</li>
+</ul>
+
+<p>Se você já tem o aparelho, o teste é simples: use os recursos locais por uma semana nas tarefas repetidas e observe três coisas — a qualidade da resposta, o calor e a bateria no fim do dia. É esse trio, e não a propaganda, que diz se o recurso merece ficar ligado.</p>
+
+<h2 id="secao-5">Nem tudo local, nem tudo na nuvem</h2>
+
+<p>O desenho mais sensato, e o que as grandes plataformas vêm adotando, é o híbrido: o aparelho resolve o que é rápido, pessoal e rotineiro; a nuvem entra quando a tarefa pede um modelo maior ou informação atualizada. O Google descreve exatamente essa lógica para o Gemini Nano, com a nuvem como alternativa quando o modelo local não dá conta. A Apple segue caminho parecido ao separar o modelo do aparelho do modelo maior de servidor.</p>
+
+<p>Para o leitor, a lição é não tratar “roda no aparelho” como selo de qualidade absoluta, nem “roda na nuvem” como defeito. São ferramentas diferentes. O local protege melhor a sua rotina e responde na hora; a nuvem entrega força bruta e atualização. Saber qual dos dois está trabalhando — e o que sai do seu aparelho em cada caso — já coloca você à frente da maioria das propagandas.</p>
+
+<p>No fim, a NPU vale a pena quando ela resolve um problema seu: privacidade numa tarefa pessoal, rapidez numa conversa, autonomia sem sinal, bateria poupada num recurso de fundo. Quando ela só aparece como número grande na ficha técnica, sem função clara no seu dia, é apenas mais um chip esperando um motivo para existir. E motivo, em tecnologia, quem dá é o uso real — não o lançamento.</p>
+
+
+          </div>
+
+      <aside class="article-sources" aria-labelledby="titulo-fontes">
+        <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
+        <p class="article-sources-lead">Conteúdo original produzido pelo portal <strong>Cérebros Binários</strong>, sob coordenação editorial de Davi Costa, a partir das seguintes referências técnicas e científicas:</p>
+        <ul class="article-sources-list">
+          <li><strong>Introducing Apple’s On-Device and Server Foundation Models — Apple Machine Learning Research, 2024</strong> (referência internacional) —  (<a class="animated-link" href="https://machinelearning.apple.com/research/introducing-apple-foundation-models" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>Windows 11 Specs and System Requirements — Microsoft, especificações vigentes consultadas em 2026</strong> (referência internacional) —  (<a class="animated-link" href="https://www.microsoft.com/en-sg/windows/windows-11-specifications" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>Gemini Nano — Android Developers (Google), documentação consultada em 2026</strong> (referência internacional) —  (<a class="animated-link" href="https://developer.android.com/ai/gemini-nano" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>MELTing point: Mobile Evaluation of Language Transformers — Stefanos Laskaridis, Kleomenis Katevas, Lorenzo Minto e Hamed Haddadi, 2024</strong> (referência internacional) —  (<a class="animated-link" href="https://arxiv.org/abs/2403.12844" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+        </ul>
+      </aside>
+
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=NPUs%20e%20chips%20locais%3A%20quando%20vale%20a%20pena%20processar%20IA%20no%20pr%C3%B3prio%20dispositivo%3F%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fnpus-chips-locais-processamento-ia-dispositivo.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=NPUs%20e%20chips%20locais%3A%20quando%20vale%20a%20pena%20processar%20IA%20no%20pr%C3%B3prio%20dispositivo%3F&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fnpus-chips-locais-processamento-ia-dispositivo.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fnpus-chips-locais-processamento-ia-dispositivo.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+          <div class="sidebar-panel sidebar-panel--accent" id="article-toc-panel">
+            <h2 class="sidebar-heading">Neste artigo</h2>
+            <ol class="article-toc-list" id="article-toc-list">
+              <li><a class="article-toc-link" href="#secao-1"><span class="article-toc-num">01</span><span>O que é uma NPU, sem mistério</span></a></li>
+              <li><a class="article-toc-link" href="#secao-2"><span class="article-toc-num">02</span><span>Quando processar no aparelho vale a pena</span></a></li>
+              <li><a class="article-toc-link" href="#secao-3"><span class="article-toc-num">03</span><span>Onde o processamento local esbarra</span></a></li>
+              <li><a class="article-toc-link" href="#secao-4"><span class="article-toc-num">04</span><span>Na prática: como aplicar hoje</span></a></li>
+              <li><a class="article-toc-link" href="#secao-5"><span class="article-toc-num">05</span><span>Nem tudo local, nem tudo na nuvem</span></a></li>
+            </ol>
+          </div>
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">Gadgets</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=44">Desempenho e Eficiência de NPUs Dedicadas em Dispositivos Edge</a></h3>
+                <div class="card-meta">5 min · 12 dez 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Gadgets</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=45">Sensores Biométricos e Computação Vestível: A Nova Geração de Dispositivos de Monitoramento Contínuo</a></h3>
+                <div class="card-meta">5 min · 12 dez 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=35">Entenda o que é RAG (Geração Aumentada por Recuperação) e Como Ele Reduz Alucinações em Modelos de IA</a></h3>
+                <div class="card-meta">6 min · 08 dez 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=47">Entenda o que é Computação Neuromórfica e Por Que Chips Inspirados no Cérebro Economizam Energia</a></h3>
+                <div class="card-meta">6 min · 12 dez 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </article>
+
+    <section class="section" aria-labelledby="titulo-leia-tambem">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="titulo-leia-tambem">Leia também</h2>
+          <a class="section-link animated-link" href="../categoria.html?c=gadgets">Mais em Gadgets</a>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <a href="../artigo.html?id=44" class="card-media" aria-label="Desempenho e Eficiência de NPUs Dedicadas em Dispositivos Edge">
+              <img src="../assets/img/npus-edge-computing-dispositivos.jpg" alt="Microprocessador compacto em substrato escuro com iluminação técnica limpa de estúdio" loading="lazy" width="640" height="360">
+              <span class="tag">Gadgets</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=44">Desempenho e Eficiência de NPUs Dedicadas em Dispositivos Edge</a>
+              </h3>
+              <p class="card-excerpt">Unidades de processamento neural (NPUs) levam inferência de IA para notebooks, celulares e dispositivos embarcados com menor consumo de energia. Veja como avaliar desempenho real e eficiência.</p>
+              <div class="card-meta">12 dez 2026 · 5 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=45" class="card-media" aria-label="Sensores Biométricos e Computação Vestível: A Nova Geração de Dispositivos de Monitoramento Contínuo">
+              <img src="../assets/img/sensores-biometricos-computacao-vestivel-monitoramento-continuo.jpg" alt="Anel vestível minimalista de titânio escovado sobre superfície escura fosca em iluminação limpa de estúdio" loading="lazy" width="640" height="360">
+              <span class="tag">Gadgets</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=45">Sensores Biométricos e Computação Vestível: A Nova Geração de Dispositivos de Monitoramento Contínuo</a>
+              </h3>
+              <p class="card-excerpt">Relógios inteligentes, anéis conectados e biossensores deixam de medir apenas passos e passam a acompanhar sinais fisiológicos e padrões de recuperação. Veja o que funciona e o que exige cautela.</p>
+              <div class="card-meta">12 dez 2026 · 5 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=58" class="card-media" aria-label="Passkeys e WebAuthn: como a autenticação sem senha funciona por baixo do pano">
+              <img src="../assets/img/passkeys-webauthn-autenticacao-sem-senha.jpg" alt="Mulher em home office claro e arejado, com luz natural da janela, desbloqueando o celular com o dedo diante de um laptop sobre mesa de madeira, com café e caderno ao lado" loading="lazy" width="640" height="360">
+              <span class="tag">Segurança</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=58">Passkeys e WebAuthn: como a autenticação sem senha funciona por baixo do pano</a>
+              </h3>
+              <p class="card-excerpt">A chave de acesso troca o segredo que você digita por uma assinatura criptográfica que nunca sai do aparelho — e é por isso que página falsa não consegue roubá-la. Entenda o mecanismo e ative a sua.</p>
+              <div class="card-meta">18 dez 2026 · 8 min</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter-section" id="newsletter" aria-labelledby="titulo-newsletter">
+      <div class="container newsletter-box">
+        <div>
+          <span class="tag">Edição Semanal</span>
+          <h2 class="newsletter-title" id="titulo-newsletter">Tecnologia sem ruído direto na sua caixa de entrada.</h2>
+          <p class="newsletter-desc">Toda terça-feira, uma curadoria direta sobre inteligência artificial, ciência aplicada e cultura digital. Zero spam.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="newsletter">
+          <input type="hidden" name="destino" value="bwempreendimentosdigitais@gmail.com">
+          <p class="sr-only"><label>Não preencha: <input name="bot-field"></label></p>
+          <label class="sr-only" for="newsletter-email">Seu melhor e-mail</label>
+          <div class="newsletter-input-row">
+            <input class="newsletter-input" id="newsletter-email" name="email" type="email" placeholder="voce@exemplo.com.br" required>
+            <button class="btn btn-accent" type="submit">Assinar grátis</button>
+          </div>
+          <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="../assets/img/logo-circular-laranja.jpg" alt="Cérebros Binários" width="96" height="96">
+      </a>
+          <p style="color: #BDBDBD; max-width: 34ch; margin-top: 1rem;">
+            Radar contínuo de inteligência artificial, ciência aplicada e tecnologia para mentes que acompanham o futuro em tempo real.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Editorias</h3>
+          <ul class="footer-links">
+            <li><a href="../categoria.html?c=ia">IA</a></li>
+            <li><a href="../categoria.html?c=ciencia">Ciência</a></li>
+            <li><a href="../categoria.html?c=gadgets">Gadgets</a></li>
+            <li><a href="../categoria.html?c=seguranca">Segurança</a></li>
+            <li><a href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+            <li><a href="../categoria.html?c=futuro">Futuro</a></li>
+            <li><a href="../categoria.html?c=entenda">Entenda</a></li>
+          </ul>
+        </div>
+
+
+        <div>
+          <h3 class="footer-heading">Institucional</h3>
+          <ul class="footer-links">
+            <li><a href="../sobre.html">Sobre o portal</a></li>
+            <li><a href="../contato.html">Contato</a></li>
+            <li><a href="../privacidade.html">Política de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Cérebros Binários. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../articles.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

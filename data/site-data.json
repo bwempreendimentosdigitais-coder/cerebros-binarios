@@ -5,7 +5,7 @@
     "description": "Portal editorial em português sobre Inteligência Artificial, Ciência, Gadgets, Segurança, Cultura Digital e Futuro.",
     "url": "https://cerebrosbinarios.netlify.app",
     "language": "pt-BR",
-    "defaultOgImage": "assets/img/modelos-pequenos-ia-local.jpg",
+    "defaultOgImage": "assets/img/protocolos-abertos-redes-sociais-independentes-criadores-web.jpg",
     "email": "redacao@cerebrosbinarios.com.br"
   },
   "categories": {
@@ -53,7 +53,7 @@
       "summary": "A chave de acesso troca o segredo que você digita por uma assinatura criptográfica que nunca sai do aparelho — e é por isso que página falsa não consegue roubá-la. Entenda o mecanismo e ative a sua.",
       "category": "seguranca",
       "categoryLabel": "Segurança",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "18 dez 2026",
       "isoDate": "2026-12-18",
       "readTime": "8 min",
@@ -95,7 +95,7 @@
       "summary": "Antes de responder, sistemas com RAG consultam documentos reais — e é essa consulta, não um modelo maior, que corta boa parte das invenções da IA. Entenda como funciona, onde ajuda no seu dia e quais limites continuam exigindo conferência.",
       "category": "ia",
       "categoryLabel": "IA",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "18 dez 2026",
       "isoDate": "2026-12-18",
       "readTime": "8 min",
@@ -141,7 +141,7 @@
       "summary": "ActivityPub, AT Protocol e o fediverso devolvem ao criador o que as redes fechadas tomaram: audiência portátil, algoritmo escolhido e uma rota de fuga quando a plataforma muda as regras.",
       "category": "cultura-digital",
       "categoryLabel": "Cultura Digital",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "18 dez 2026",
       "isoDate": "2026-12-18",
       "readTime": "9 min",
@@ -183,7 +183,7 @@
       "summary": "A expansão de clusters de computação de alto desempenho pressiona subestações, transmissão de energia e sistemas térmicos muito além do silício.",
       "category": "futuro",
       "categoryLabel": "Futuro",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "15 dez 2026",
       "isoDate": "2026-12-15",
       "readTime": "9 min",
@@ -221,10 +221,10 @@
       "summary": "Processamento local ganha privacidade e baixa latência, mas esbarra em limites térmicos, bateria e tamanho de modelo.",
       "category": "gadgets",
       "categoryLabel": "Gadgets",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "15 dez 2026",
       "isoDate": "2026-12-15",
-      "readTime": "7 min",
+      "readTime": "8 min",
       "image": "assets/img/npus-chips-locais-processamento-ia-dispositivo.jpg",
       "imageAlt": "Notebook aberto e celular sobre mesa doméstica clara de madeira, em close diagonal com luz difusa neutra e telas sem texto legível",
       "imageCaption": "Processar IA no notebook e no celular pode proteger a rotina e responder na hora — desde que bateria, calor e tamanho do modelo permitam.",
@@ -259,7 +259,7 @@
       "summary": "Ter mais qubits não basta sem reduzir taxas de erro; entenda os avanços em qubits lógicos que aproximam o hardware de cálculos úteis.",
       "category": "ciencia",
       "categoryLabel": "Ciência",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "15 dez 2026",
       "isoDate": "2026-12-15",
       "readTime": "8 min",
@@ -296,9 +296,9 @@
       "summary": "Com NPUs mais eficientes e quantização agressiva, executar assistentes inteligentes offline deixou de ser experimento de laboratório.",
       "category": "ia",
       "categoryLabel": "IA",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "28 nov 2026",
-      "readTime": "6 min",
+      "readTime": "2 min",
       "image": "assets/img/modelos-pequenos-ia-local.jpg",
       "imageAlt": "Notebook aberto sobre mesa minimalista com luz natural lateral",
       "imageCaption": "Inferência local reduz latência e elimina o envio constante de dados sensíveis para servidores externos.",
@@ -321,7 +321,8 @@
           "topic": "Eficiência computacional e descentralização da inferência em IA",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 2,
@@ -329,9 +330,9 @@
       "summary": "Entenda por que a arquitetura lançada em 2017 mudou a computação moderna ao trocar leitura sequencial por relações de contexto.",
       "category": "ia",
       "categoryLabel": "IA",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "26 nov 2026",
-      "readTime": "5 min",
+      "readTime": "2 min",
       "image": "assets/img/como-funciona-um-transformer.jpg",
       "imageAlt": "Padrão geométrico arquitetônico em preto e branco com sombras marcadas",
       "imageCaption": "Mecanismos de atenção conectam palavras distantes na mesma frase em paralelo.",
@@ -354,7 +355,8 @@
           "topic": "Arquitetura Transformer e mecanismos de autoatenção em paralelo",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 3,
@@ -362,9 +364,9 @@
       "summary": "Em vez de apenas responder perguntas, sistemas atuais planejam tarefas, executam ferramentas e corrigem os próprios erros em ciclo.",
       "category": "ia",
       "categoryLabel": "IA",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "24 nov 2026",
-      "readTime": "7 min",
+      "readTime": "2 min",
       "image": "assets/img/agentes-autonomos-engenharia.jpg",
       "imageAlt": "Estrutura metálica modular fotografada de baixo para cima contra céu claro",
       "imageCaption": "Orquestração de ferramentas transforma modelos passivos em operadores de software.",
@@ -387,7 +389,8 @@
           "topic": "Confiabilidade, auditoria e isolamento em sistemas agênticos",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 4,
@@ -395,9 +398,9 @@
       "summary": "Guia prático para evitar gastos desnecessários ao conectar modelos de IA aos dados internos de um projeto ou empresa.",
       "category": "ia",
       "categoryLabel": "IA",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "21 nov 2026",
-      "readTime": "6 min",
+      "readTime": "1 min",
       "image": "assets/img/rag-vs-fine-tuning.jpg",
       "imageAlt": "Prateleiras de arquivo organizadas em perspectiva linear",
       "imageCaption": "Recuperação semântica mantém respostas atualizadas sem retreinar o modelo inteiro.",
@@ -420,7 +423,8 @@
           "topic": "Comparativos técnicos entre indexação vetorial e ajuste fino de pesos",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 5,
@@ -428,9 +432,9 @@
       "summary": "Pesquisadores demonstram qubits lógicos mais estáveis que suas partes físicas, superando um dos maiores gargalos da física aplicada.",
       "category": "ciencia",
       "categoryLabel": "Ciência",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "27 nov 2026",
-      "readTime": "7 min",
+      "readTime": "1 min",
       "image": "assets/img/correcao-erros-quanticos.jpg",
       "imageAlt": "Reflexos prismáticos de luz sobre superfície metálica escura",
       "imageCaption": "Estabilidade lógica abre caminho para simulações moleculares de alta precisão.",
@@ -458,7 +462,8 @@
           "topic": "Qubits lógicos e códigos estabilizadores",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 6,
@@ -466,9 +471,9 @@
       "summary": "Novas técnicas captam intenção motora sem cirurgias, ampliando aplicações médicas e de acessibilidade.",
       "category": "ciencia",
       "categoryLabel": "Ciência",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "22 nov 2026",
-      "readTime": "6 min",
+      "readTime": "1 min",
       "image": "assets/img/interfaces-cerebro-computador.jpg",
       "imageAlt": "Ondas luminosas suaves em laboratório com fundo escuro",
       "imageCaption": "Sensoriamento acústico de alta resolução evita implantes cirúrgicos.",
@@ -491,7 +496,8 @@
           "topic": "Leitura funcional por ultrassom e decodificação motora",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 7,
@@ -499,9 +505,9 @@
       "summary": "Culturas celulares treinadas em laboratório consomem fração minúscula da energia exigida por clusters de silício.",
       "category": "ciencia",
       "categoryLabel": "Ciência",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "18 nov 2026",
-      "readTime": "5 min",
+      "readTime": "1 min",
       "image": "assets/img/biocomputacao-com-organoides.jpg",
       "imageAlt": "Textura orgânica microscópica em tons neutros contrastantes",
       "imageCaption": "Eficiência energética da biologia inspira arquiteturas neuromórficas.",
@@ -524,7 +530,8 @@
           "topic": "Biocomputação com organoides e arquiteturas neuromórficas",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 8,
@@ -532,9 +539,9 @@
       "summary": "Telas e-ink rápidas, botões físicos táteis e foco absoluto em uma única tarefa desafiam o reinado do smartphone multifunção.",
       "category": "gadgets",
       "categoryLabel": "Gadgets",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "25 nov 2026",
-      "readTime": "5 min",
+      "readTime": "1 min",
       "image": "assets/img/hardware-minimalista-sem-notificacoes.jpg",
       "imageAlt": "Objeto eletrônico minimalista sobre superfície de concreto claro",
       "imageCaption": "Design industrial retoma botões táteis e telas sem brilho agressivo.",
@@ -557,7 +564,8 @@
           "topic": "Nova geração de dispositivos e-ink e hardware focado",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 9,
@@ -565,9 +573,9 @@
       "summary": "Avanços em guias de onda e baterias nas hastes eliminam o visual futurista desajeitado da primeira geração de vestíveis.",
       "category": "gadgets",
       "categoryLabel": "Gadgets",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "20 nov 2026",
-      "readTime": "6 min",
+      "readTime": "1 min",
       "image": "assets/img/oculos-leves-traducao-simultanea.jpg",
       "imageAlt": "Armação moderna de óculos apoiada sobre livro aberto",
       "imageCaption": "Discrição estética virou requisito básico para adoção fora de nichos entusiastas.",
@@ -589,7 +597,8 @@
           "topic": "Evolução estética e autonomia de óculos inteligentes",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 10,
@@ -597,9 +606,9 @@
       "summary": "Compactos e silenciosos, desktops do tamanho de um livro agora acomodam dezenas de gigabytes acessíveis diretamente pela GPU.",
       "category": "gadgets",
       "categoryLabel": "Gadgets",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "15 nov 2026",
-      "readTime": "5 min",
+      "readTime": "1 min",
       "image": "assets/img/mini-pcs-memoria-unificada.jpg",
       "imageAlt": "Mesa de trabalho limpa com monitor e computador compacto escuro",
       "imageCaption": "Memória compartilhada elimina gargalo clássico de placas de vídeo tradicionais.",
@@ -621,7 +630,8 @@
           "topic": "Desempenho de mini PCs em inferência local de código aberto",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 11,
@@ -629,9 +639,9 @@
       "summary": "Novos padrões matemáticos substituem algoritmos clássicos antes que computadores quânticos consigam quebrar chaves atuais.",
       "category": "seguranca",
       "categoryLabel": "Segurança",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "26 nov 2026",
-      "readTime": "7 min",
+      "readTime": "1 min",
       "image": "assets/img/criptografia-pos-quantica.jpg",
       "imageAlt": "Grade geométrica metálica em alto contraste preto e branco",
       "imageCaption": "Ataques do tipo \"colete agora, decifre depois\" aceleram atualização de protocolos.",
@@ -659,7 +669,8 @@
           "topic": "Mitigação de interceptação preventiva de dados criptografados",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 12,
@@ -667,9 +678,9 @@
       "summary": "E-mails fraudulentos sem erros de português e clonagem de voz tornam defesas baseadas apenas em atenção humana insuficientes.",
       "category": "seguranca",
       "categoryLabel": "Segurança",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "19 nov 2026",
-      "readTime": "6 min",
+      "readTime": "1 min",
       "image": "assets/img/phishing-ia-e-passkeys.jpg",
       "imageAlt": "Chave metálica minimalista sobre superfície escura fosca",
       "imageCaption": "Autenticação vinculada ao domínio impede que credenciais funcionem em sites falsos.",
@@ -692,7 +703,8 @@
           "topic": "Passkeys, padrão WebAuthn e resistência a engenharia social",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 13,
@@ -700,9 +712,9 @@
       "summary": "Ferramentas capazes de vasculhar repositórios inteiros ajudam defensores a corrigir bugs, mas também aceleram descoberta de exploits.",
       "category": "seguranca",
       "categoryLabel": "Segurança",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "14 nov 2026",
-      "readTime": "5 min",
+      "readTime": "1 min",
       "image": "assets/img/auditorias-automatizadas-codigo.jpg",
       "imageAlt": "Tela escura com linhas limpas de código-fonte em monitor",
       "imageCaption": "Análise contínua reduz o tempo entre introdução de vulnerabilidade e correção.",
@@ -724,7 +736,8 @@
           "topic": "Gestão de vulnerabilidades e inventário SBOM em software",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 14,
@@ -732,9 +745,9 @@
       "summary": "Comunidades menores e curadoria humana ganham espaço enquanto usuários fogem de conteúdo sintético em massa.",
       "category": "cultura-digital",
       "categoryLabel": "Cultura Digital",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "25 nov 2026",
-      "readTime": "6 min",
+      "readTime": "1 min",
       "image": "assets/img/internet-pequena-newsletters.jpg",
       "imageAlt": "Pilha de revistas independentes impressas sobre mesa de madeira clara",
       "imageCaption": "Publicações independentes resgatam o prazer de ler sem disputa por atenção.",
@@ -757,7 +770,8 @@
           "topic": "Ressurgimento de newsletters, RSS e comunidades independentes",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 15,
@@ -765,9 +779,9 @@
       "summary": "Em vez de gerar obras prontas em um clique, ilustradores e designers integram modelos treinados no próprio traço ao fluxo criativo.",
       "category": "cultura-digital",
       "categoryLabel": "Cultura Digital",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "17 nov 2026",
-      "readTime": "5 min",
+      "readTime": "1 min",
       "image": "assets/img/estudios-independentes-ia-design.jpg",
       "imageAlt": "Mesa de estúdio com caderno de esboços e caneta técnica preta",
       "imageCaption": "Intenção autoral continua sendo o diferencial que separa arte de preenchimento visual.",
@@ -790,7 +804,8 @@
           "topic": "Uso de modelos locais por estúdios independentes e transparência",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 16,
@@ -798,9 +813,9 @@
       "summary": "Comunidades de manutenção e novas leis obrigam fabricantes a publicar manuais e vender peças avulsas com facilidade.",
       "category": "cultura-digital",
       "categoryLabel": "Cultura Digital",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "11 nov 2026",
-      "readTime": "5 min",
+      "readTime": "1 min",
       "image": "assets/img/direito-ao-reparo-modular.jpg",
       "imageAlt": "Ferramentas de precisão organizadas em linha sobre bancada cinza",
       "imageCaption": "Parafusos padronizados e baterias substituíveis estendem a vida útil dos aparelhos.",
@@ -822,7 +837,8 @@
           "topic": "Legislação e impacto ambiental do direito ao reparo",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 17,
@@ -830,9 +846,9 @@
       "summary": "O apetite energético da computação acelerada impulsiona contratos de energia limpa, armazenamento em baterias e aquecimento urbano.",
       "category": "futuro",
       "categoryLabel": "Futuro",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "23 nov 2026",
-      "readTime": "6 min",
+      "readTime": "1 min",
       "image": "assets/img/energia-para-ia-data-centers.jpg",
       "imageAlt": "Torres de transmissão elétrica recortadas contra céu limpo ao entardecer",
       "imageCaption": "Infraestrutura elétrica tornou-se o principal gargalo para novos clusters de computação.",
@@ -855,7 +871,8 @@
           "topic": "Consumo de data centers de IA e reaproveitamento térmico",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 18,
@@ -863,9 +880,9 @@
       "summary": "Saiba o que diferencia CPU, GPU e Unidade de Processamento Neural na prática e quando isso faz diferença na compra de um aparelho.",
       "category": "futuro",
       "categoryLabel": "Futuro",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "16 nov 2026",
-      "readTime": "4 min",
+      "readTime": "1 min",
       "image": "assets/img/o-que-e-uma-npu.jpg",
       "imageAlt": "Detalhe macro de placa minimalista escura com iluminação geométrica",
       "imageCaption": "Especialização do silício permite recursos inteligentes sem drenar a bateria.",
@@ -887,7 +904,8 @@
           "topic": "Diferenças práticas entre CPU, GPU e aceleradores neurais",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 19,
@@ -895,9 +913,9 @@
       "summary": "Prefeituras combinam sensores climáticos, mapas 3D e modelos preditivos para testar políticas urbanas antes de obras caras.",
       "category": "futuro",
       "categoryLabel": "Futuro",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "10 nov 2026",
-      "readTime": "6 min",
+      "readTime": "1 min",
       "image": "assets/img/cidades-gemeos-digitais.jpg",
       "imageAlt": "Vista aérea geométrica de cruzamento urbano moderno em alto contraste",
       "imageCaption": "Simulações urbanas reduzem erros de planejamento e agilizam respostas a eventos extremos.",
@@ -921,7 +939,8 @@
           "lang": "pt-BR",
           "url": "https://mittechreview.com.br"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 20,
@@ -929,9 +948,9 @@
       "summary": "Modelos estruturais de proteínas, triagem virtual em escala e desenho generativo de fármacos transformam descobertas médicas que antes levavam décadas em ciclos de meses.",
       "category": "ciencia",
       "categoryLabel": "Ciência",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "28 nov 2026",
-      "readTime": "7 min",
+      "readTime": "3 min",
       "image": "assets/img/do-codigo-as-moleculas-ia-medicamentos.jpg",
       "imageAlt": "Estruturas geométricas translúcidas iluminadas sobre superfície escura em laboratório de pesquisa",
       "imageCaption": "Modelos preditivos mapeiam dobras proteicas e interações moleculares antes mesmo dos primeiros testes em bancada.",
@@ -959,7 +978,8 @@
           "topic": "Triagem virtual e ensaios pré-clínicos assistidos por algoritmos",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 21,
@@ -968,10 +988,10 @@
       "summary": "Em vez de depender apenas de treinamentos bilionários, novas arquiteturas alocam segundos extras de computação durante a resposta para verificar hipóteses.",
       "category": "ia",
       "categoryLabel": "IA",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "05 dez 2026",
       "isoDate": "2026-12-05",
-      "readTime": "6 min",
+      "readTime": "1 min",
       "image": "assets/img/inferencia-em-tempo-de-teste.jpg",
       "imageAlt": "Estrutura arquitetônica minimalista com linhas verticais em contraste preto e branco",
       "imageCaption": "Alocar processamento extra na etapa de inferência eleva a precisão em problemas de lógica e código.",
@@ -997,7 +1017,8 @@
           "topic": "Escalonamento de inferência em modelos de linguagem",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 22,
@@ -1006,10 +1027,10 @@
       "summary": "Redes neurais em grafo avaliam milhões de combinações cristalinas em semanas, acelerando a transição para eletrodos mais seguros e processos industriais de baixo carbono.",
       "category": "ciencia",
       "categoryLabel": "Ciência",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "05 dez 2026",
       "isoDate": "2026-12-05",
-      "readTime": "6 min",
+      "readTime": "1 min",
       "image": "assets/img/materiais-projetados-por-algoritmo.jpg",
       "imageAlt": "Superfície mineral geométrica iluminada com alto contraste sobre fundo escuro",
       "imageCaption": "Simulações cristalinas filtram candidatos estáveis antes da síntese em laboratório.",
@@ -1035,7 +1056,8 @@
           "topic": "Laboratórios autônomos na ciência dos materiais",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 23,
@@ -1044,10 +1066,10 @@
       "summary": "DSPs dedicados dentro das cápsulas auriculares ajustam equalização e isolamento acústico em microssegundos de acordo com o formato do ouvido e o ruído urbano.",
       "category": "gadgets",
       "categoryLabel": "Gadgets",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "05 dez 2026",
       "isoDate": "2026-12-05",
-      "readTime": "5 min",
+      "readTime": "1 min",
       "image": "assets/img/audio-espacial-computacional-local.jpg",
       "imageAlt": "Fones de ouvido minimalistas escuros sobre superfície fosca",
       "imageCaption": "Processamento digital embarcado adapta o perfil sonoro ao ambiente em tempo real.",
@@ -1067,7 +1089,8 @@
           "topic": "Fones com cancelamento adaptativo local e áudio espacial",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 24,
@@ -1076,10 +1099,10 @@
       "summary": "Quando sistemas autônomos chamam ferramentas externas, credenciais amplas viram risco crítico; tokens efêmeros e escopo mínimo tornam-se regra básica.",
       "category": "seguranca",
       "categoryLabel": "Segurança",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "05 dez 2026",
       "isoDate": "2026-12-05",
-      "readTime": "6 min",
+      "readTime": "1 min",
       "image": "assets/img/zero-trust-em-apis-de-agentes.jpg",
       "imageAlt": "Estrutura metálica geométrica em preto e branco simbolizando camadas de isolamento",
       "imageCaption": "Credenciais temporárias e validação de contexto limitam o raio de impacto de falhas em agentes.",
@@ -1105,7 +1128,8 @@
           "topic": "Defesa contra injeção indireta e tokens efêmeros em agentes",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 25,
@@ -1114,10 +1138,10 @@
       "summary": "Em vez de tentar adivinhar se uma imagem foi gerada por IA, câmeras e editores passam a assinar a origem e o histórico de edições direto no arquivo.",
       "category": "cultura-digital",
       "categoryLabel": "Cultura Digital",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "05 dez 2026",
       "isoDate": "2026-12-05",
-      "readTime": "5 min",
+      "readTime": "1 min",
       "image": "assets/img/rastreabilidade-padrao-c2pa-midia.jpg",
       "imageAlt": "Lente de câmera fotográfica em detalhe macro preto e branco",
       "imageCaption": "Credenciais de procedência registram se um arquivo nasceu em sensor óptico ou gerador sintético.",
@@ -1138,7 +1162,8 @@
           "topic": "Especificação aberta C2PA e assinaturas criptográficas de procedência",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 26,
@@ -1147,10 +1172,10 @@
       "summary": "Substituir trilhas de cobre por guias de onda ópticos reduz aquecimento e acelera a troca de dados entre milhares de aceleradores de IA.",
       "category": "futuro",
       "categoryLabel": "Futuro",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "05 dez 2026",
       "isoDate": "2026-12-05",
-      "readTime": "6 min",
+      "readTime": "1 min",
       "image": "assets/img/computacao-fotonica-e-clusters.jpg",
       "imageAlt": "Feixes de luz refratados em linhas geométricas sobre fundo escuro",
       "imageCaption": "Fótons transportam grandes volumes de dados com menor perda térmica que sinais elétricos em cobre.",
@@ -1176,7 +1201,8 @@
           "topic": "Núcleos fotônicos para multiplicação matricial em luz",
           "lang": "en"
         }
-      ]
+      ],
+      "noindex": true
     },
     {
       "id": 27,
@@ -1185,10 +1211,10 @@
       "summary": "Combinar modelos de linguagem com ferramentas externas exige limites de escopo, observabilidade e controle de custos em cada etapa.",
       "category": "ia",
       "categoryLabel": "IA",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "05 dez 2026",
       "isoDate": "2026-12-05",
-      "readTime": "6 min",
+      "readTime": "2 min",
       "image": "assets/img/agentes-ia-tarefas-encadeadas-confiabilidade.jpg",
       "imageAlt": "Estrutura arquitetônica geométrica em alto contraste preto e branco",
       "imageCaption": "Pipelines controlados transformam modelos de linguagem em operadores auditáveis.",
@@ -1214,7 +1240,8 @@
           "lang": "en"
         }
       ],
-      "content": "<p>Os sistemas de inteligência artificial estão deixando de responder apenas a comandos isolados para executar tarefas encadeadas em ambientes reais. Na prática, isso significa combinar modelos de linguagem com ferramentas externas, memória de contexto, regras de permissão e validação antes de qualquer ação irreversível.</p><h2>O que muda quando o modelo passa a agir</h2><p>Em uma interação tradicional de pergunta e resposta, o risco de erro fica concentrado no texto exibido na tela. Quando um agente lê arquivos, consulta APIs, altera registros ou dispara rotinas automatizadas, uma interpretação imprecisa pode gerar efeito cascata em segundos.</p><p>Por isso, arquiteturas maduras tratam o modelo como um componente de raciocínio e planejamento dentro de um pipeline controlado, e não como um operador sem supervisão. Limites claros de escopo, logs auditáveis e etapas de confirmação humana em ações sensíveis definem a diferença entre demonstração e operação confiável.</p><h2>Latência, custo e confiabilidade em cadeia</h2><p>Sistemas baseados em múltiplos passos consomem mais tokens e acumulam latência a cada chamada de ferramenta. Se um passo intermediário falha ou retorna dado ambíguo, repetir a cadeia inteira sem diagnóstico encarece o uso e degrada a experiência do usuário.</p><ul><li><strong>Controle de permissões:</strong> restringir acessos de leitura e escrita ao mínimo necessário para cada tarefa.</li><li><strong>Validação de saída:</strong> checar formatos, valores e regras de negócio antes de executar comandos externos.</li><li><strong>Observabilidade:</strong> registrar entradas, decisões intermediárias e falhas para depuração objetiva.</li></ul><h2>O que observar nos próximos ciclos</h2><p>A evolução mais relevante dos agentes de IA não está apenas em modelos maiores, mas em padrões de confiabilidade, recuperação precisa de informação e avaliação contínua em tarefas reais. Equipes técnicas e leitores atentos ao setor devem acompanhar menos o discurso de autonomia total e mais a capacidade de prever falhas e auditar resultados.</p>"
+      "content": "<p>Os sistemas de inteligência artificial estão deixando de responder apenas a comandos isolados para executar tarefas encadeadas em ambientes reais. Na prática, isso significa combinar modelos de linguagem com ferramentas externas, memória de contexto, regras de permissão e validação antes de qualquer ação irreversível.</p><h2>O que muda quando o modelo passa a agir</h2><p>Em uma interação tradicional de pergunta e resposta, o risco de erro fica concentrado no texto exibido na tela. Quando um agente lê arquivos, consulta APIs, altera registros ou dispara rotinas automatizadas, uma interpretação imprecisa pode gerar efeito cascata em segundos.</p><p>Por isso, arquiteturas maduras tratam o modelo como um componente de raciocínio e planejamento dentro de um pipeline controlado, e não como um operador sem supervisão. Limites claros de escopo, logs auditáveis e etapas de confirmação humana em ações sensíveis definem a diferença entre demonstração e operação confiável.</p><h2>Latência, custo e confiabilidade em cadeia</h2><p>Sistemas baseados em múltiplos passos consomem mais tokens e acumulam latência a cada chamada de ferramenta. Se um passo intermediário falha ou retorna dado ambíguo, repetir a cadeia inteira sem diagnóstico encarece o uso e degrada a experiência do usuário.</p><ul><li><strong>Controle de permissões:</strong> restringir acessos de leitura e escrita ao mínimo necessário para cada tarefa.</li><li><strong>Validação de saída:</strong> checar formatos, valores e regras de negócio antes de executar comandos externos.</li><li><strong>Observabilidade:</strong> registrar entradas, decisões intermediárias e falhas para depuração objetiva.</li></ul><h2>O que observar nos próximos ciclos</h2><p>A evolução mais relevante dos agentes de IA não está apenas em modelos maiores, mas em padrões de confiabilidade, recuperação precisa de informação e avaliação contínua em tarefas reais. Equipes técnicas e leitores atentos ao setor devem acompanhar menos o discurso de autonomia total e mais a capacidade de prever falhas e auditar resultados.</p>",
+      "noindex": true
     },
     {
       "id": 28,
@@ -1223,10 +1250,10 @@
       "summary": "Proteger comunicações e dados de longo prazo exige mapear ativos criptográficos e combinar padrões clássicos e pós-quânticos sem quebrar sistemas.",
       "category": "seguranca",
       "categoryLabel": "Segurança",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "05 dez 2026",
       "isoDate": "2026-12-05",
-      "readTime": "6 min",
+      "readTime": "2 min",
       "image": "assets/img/transicao-criptografia-pos-quantica-infraestrutura.jpg",
       "imageAlt": "Camadas de vidro fumê, prismas metálicos escuros e feixe óptico laranja sobre superfície preto e branco",
       "imageCaption": "Camadas híbridas de proteção garantem continuidade criptográfica durante a transição de protocolos.",
@@ -1257,7 +1284,8 @@
           "lang": "en"
         }
       ],
-      "content": "<p>A transição para a criptografia pós-quântica deixou de ser um debate restrito a laboratórios de física e segurança para se tornar uma tarefa concreta de engenharia de infraestrutura. O objetivo central é proteger dados e comunicações contra ataques que no futuro possam explorar capacidade computacional quântica relevante.</p><h2>Por que começar a transição antes da ameaça madura</h2><p>Em segurança da informação, dados confidenciais interceptados hoje podem ser armazenados para descriptografia futura caso os algoritmos atuais se tornem vulneráveis. Informações de longo prazo — como registros sensíveis, segredos industriais, propriedade intelectual e comunicações estratégicas — exigem planejamento antecipado.</p><p>Além disso, trocar algoritmos criptográficos em sistemas em produção não é uma simples atualização de versão. Envolve bibliotecas, certificados, protocolos de rede, dispositivos embarcados e compatibilidade entre serviços antigos e novos.</p><h2>Abordagem híbrida e inventário criptográfico</h2><p>Antes de alterar configurações críticas, organizações e equipes técnicas precisam mapear onde a criptografia é usada em aplicações, bancos de dados, APIs e conexões externas. Sem inventário, é fácil deixar pontos expostos ou quebrar integrações essenciais.</p><ul><li><strong>Inventário de ativos criptográficos:</strong> identificar algoritmos, tamanhos de chave e pontos de renovação de certificados.</li><li><strong>Modo híbrido de transição:</strong> combinar algoritmos clássicos consolidados com padrões pós-quantísticos durante o período de adaptação.</li><li><strong>Teste de desempenho e compatibilidade:</strong> medir impacto em latência, tamanho de payloads e interoperabilidade em redes reais.</li></ul><h2>Impacto prático para quem mantém ou usa tecnologia</h2><p>Para usuários finais e desenvolvedores, a maior parte da mudança ocorrerá nos bastidores, por meio de navegadores, sistemas operacionais, servidores e bibliotecas atualizadas. A atenção redobrada cabe a quem administra sistemas críticos, mantém códigos legados ou lida com dados que precisam permanecer sigilosos por muitos anos.</p>"
+      "content": "<p>A transição para a criptografia pós-quântica deixou de ser um debate restrito a laboratórios de física e segurança para se tornar uma tarefa concreta de engenharia de infraestrutura. O objetivo central é proteger dados e comunicações contra ataques que no futuro possam explorar capacidade computacional quântica relevante.</p><h2>Por que começar a transição antes da ameaça madura</h2><p>Em segurança da informação, dados confidenciais interceptados hoje podem ser armazenados para descriptografia futura caso os algoritmos atuais se tornem vulneráveis. Informações de longo prazo — como registros sensíveis, segredos industriais, propriedade intelectual e comunicações estratégicas — exigem planejamento antecipado.</p><p>Além disso, trocar algoritmos criptográficos em sistemas em produção não é uma simples atualização de versão. Envolve bibliotecas, certificados, protocolos de rede, dispositivos embarcados e compatibilidade entre serviços antigos e novos.</p><h2>Abordagem híbrida e inventário criptográfico</h2><p>Antes de alterar configurações críticas, organizações e equipes técnicas precisam mapear onde a criptografia é usada em aplicações, bancos de dados, APIs e conexões externas. Sem inventário, é fácil deixar pontos expostos ou quebrar integrações essenciais.</p><ul><li><strong>Inventário de ativos criptográficos:</strong> identificar algoritmos, tamanhos de chave e pontos de renovação de certificados.</li><li><strong>Modo híbrido de transição:</strong> combinar algoritmos clássicos consolidados com padrões pós-quantísticos durante o período de adaptação.</li><li><strong>Teste de desempenho e compatibilidade:</strong> medir impacto em latência, tamanho de payloads e interoperabilidade em redes reais.</li></ul><h2>Impacto prático para quem mantém ou usa tecnologia</h2><p>Para usuários finais e desenvolvedores, a maior parte da mudança ocorrerá nos bastidores, por meio de navegadores, sistemas operacionais, servidores e bibliotecas atualizadas. A atenção redobrada cabe a quem administra sistemas críticos, mantém códigos legados ou lida com dados que precisam permanecer sigilosos por muitos anos.</p>",
+      "noindex": true
     },
     {
       "id": 29,
@@ -1266,10 +1294,10 @@
       "summary": "Rodar recursos inteligentes localmente exige equilibrar desempenho sustentado, dissipação térmica e consumo em repouso.",
       "category": "gadgets",
       "categoryLabel": "Gadgets",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "05 dez 2026",
       "isoDate": "2026-12-05",
-      "readTime": "5 min",
+      "readTime": "2 min",
       "image": "assets/img/eficiencia-energetica-gadgets-computacao-borda.jpg",
       "imageAlt": "Chassi portátil em alumínio preto fosco com aberturas térmicas e linha luminosa laranja sobre concreto claro",
       "imageCaption": "Integração entre silício, firmware e dissipação térmica define a autonomia real de dispositivos portáteis.",
@@ -1294,7 +1322,8 @@
           "lang": "en"
         }
       ],
-      "content": "<p>Nos novos dispositivos conectados e portáteis, a disputa mais decisiva já não acontece apenas na velocidade máxima de pico, mas na eficiência energética por tarefa executada. Rodar recursos inteligentes localmente, perto dos sensores e da tela, reduz dependência de rede e melhora a resposta imediata do aparelho.</p><h2>Computação na borda e autonomia real</h2><p>Enviar cada leitura de sensor ou comando para servidores remotos aumenta latência, gasta bateria com conectividade constante e levanta questões de privacidade. Quando parte do processamento ocorre no próprio dispositivo, o ganho aparece na agilidade e na previsibilidade de uso ao longo do dia.</p><p>Por outro lado, hardware compacto enfrenta restrições físicas severas: espaço reduzido, dissipação térmica limitada e baterias que precisam durar sem esquentar as mãos do usuário. Equilibrar desempenho sustentado e consumo exige integração estreita entre silício, firmware e sistema operacional.</p><h2>O que pesa mais na escolha de um novo gadget</h2><p>Na hora de avaliar hardware moderno, especificações isoladas no papel costumam dizer menos do que o comportamento sob carga contínua. Três fatores ajudam a separar evolução real de marketing:</p><ul><li><strong>Desempenho sustentado:</strong> como o chip se comporta após vários minutos de uso intenso, sem queda brusca por aquecimento.</li><li><strong>Eficiência em repouso e tarefas leves:</strong> consumo real durante notificações, captura de dados e uso intermitente.</li><li><strong>Suporte de software e longevidade:</strong> tempo de atualizações de segurança e estabilidade do sistema ao longo dos anos.</li></ul><h2>O que vem pela frente no hardware de consumo</h2><p>A tendência aponta para chips mais especializados, sensores de menor consumo e softwares mais econômicos em recursos. Para o consumidor e para quem acompanha lançamentos, entender o equilíbrio entre autonomia, refrigeração e utilidade prática evita compras guiadas apenas por números de pico.</p>"
+      "content": "<p>Nos novos dispositivos conectados e portáteis, a disputa mais decisiva já não acontece apenas na velocidade máxima de pico, mas na eficiência energética por tarefa executada. Rodar recursos inteligentes localmente, perto dos sensores e da tela, reduz dependência de rede e melhora a resposta imediata do aparelho.</p><h2>Computação na borda e autonomia real</h2><p>Enviar cada leitura de sensor ou comando para servidores remotos aumenta latência, gasta bateria com conectividade constante e levanta questões de privacidade. Quando parte do processamento ocorre no próprio dispositivo, o ganho aparece na agilidade e na previsibilidade de uso ao longo do dia.</p><p>Por outro lado, hardware compacto enfrenta restrições físicas severas: espaço reduzido, dissipação térmica limitada e baterias que precisam durar sem esquentar as mãos do usuário. Equilibrar desempenho sustentado e consumo exige integração estreita entre silício, firmware e sistema operacional.</p><h2>O que pesa mais na escolha de um novo gadget</h2><p>Na hora de avaliar hardware moderno, especificações isoladas no papel costumam dizer menos do que o comportamento sob carga contínua. Três fatores ajudam a separar evolução real de marketing:</p><ul><li><strong>Desempenho sustentado:</strong> como o chip se comporta após vários minutos de uso intenso, sem queda brusca por aquecimento.</li><li><strong>Eficiência em repouso e tarefas leves:</strong> consumo real durante notificações, captura de dados e uso intermitente.</li><li><strong>Suporte de software e longevidade:</strong> tempo de atualizações de segurança e estabilidade do sistema ao longo dos anos.</li></ul><h2>O que vem pela frente no hardware de consumo</h2><p>A tendência aponta para chips mais especializados, sensores de menor consumo e softwares mais econômicos em recursos. Para o consumidor e para quem acompanha lançamentos, entender o equilíbrio entre autonomia, refrigeração e utilidade prática evita compras guiadas apenas por números de pico.</p>",
+      "noindex": true
     },
     {
       "id": 30,
@@ -1303,10 +1332,10 @@
       "summary": "Por que demonstrações de autonomia irrestrita falham em escala e como portões de validação, menor privilégio e observabilidade sustentam agentes reais.",
       "category": "ia",
       "categoryLabel": "IA",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "05 dez 2026",
       "isoDate": "2026-12-05",
-      "readTime": "7 min",
+      "readTime": "4 min",
       "image": "assets/img/arquitetura-governanca-agentes-ia-producao.jpg",
       "imageAlt": "Pipeline modular em blocos pretos, portões de validação em aço e câmara central de vidro com linha luminosa laranja sobre concreto branco",
       "imageCaption": "Arquiteturas modulares com portões de validação e observabilidade evitam falhas silenciosas em cadeia.",
@@ -1334,7 +1363,8 @@
           "url": "https://arxiv.org/list/cs.AI/recent"
         }
       ],
-      "content": "<p>Os sistemas de inteligência artificial estão atravessando uma transição estrutural: deixam de atuar apenas como interfaces de consulta que respondem a perguntas isoladas e passam a operar como agentes capazes de planejar etapas, consultar bases internas, acionar APIs externas e executar ações encadeadas em ambientes reais.</p><p>Na prática, essa mudança altera profundamente o perfil de risco e a engenharia necessária para colocar um sistema no ar. Enquanto um modelo conversacional tradicional limita o impacto de um erro ao texto exibido na tela, um agente conectado a ferramentas de escrita, bancos de dados ou rotinas operacionais pode propagar uma interpretação imprecisa por vários sistemas em poucos segundos.</p><h2>Como funciona a anatomia técnica de um agente em produção</h2><p>Ao contrário da percepção popular de que um agente é apenas um modelo grande rodando em loop infinito, arquiteturas confiáveis são construídas como pipelines modulares. O modelo de linguagem atua como motor de decomposição e decisão, mas depende de camadas explícitas de controle ao redor dele.</p><ul><li><strong>Camada de planejamento e roteamento:</strong> divide uma solicitação ampla em subtarefas verificáveis, escolhendo qual ferramenta ou fonte de dados consultar em cada etapa.</li><li><strong>Memória de curto e longo prazo:</strong> separa o estado imediato da execução (variáveis, retornos de API e histórico da sessão) de bases persistentes indexadas, evitando que o contexto fique poluído ou contraditório.</li><li><strong>Barramentos de ferramentas com contratos rígidos:</strong> cada integração possui esquema de entrada tipado, limites de taxa, timeouts e tratamento explícito de exceções antes de qualquer execução externa.</li><li><strong>Portões de validação e aprovação humana:</strong> operações reversíveis (como leitura e síntese) ocorrem de forma autônoma, enquanto ações críticas ou irreversíveis exigem confirmação explícita ou regras determinísticas de bloqueio.</li></ul><h2>Por que demonstrações impressionam e operações reais exigem rigor</h2><p>Em ambientes de demonstração controlada, fluxos com cinco ou dez chamadas encadeadas parecem resolver problemas complexos sem intervenção. Contudo, quando a taxa de acerto individual de cada passo é de 92%, uma cadeia de seis etapas sem verificação intermediária acumula probabilidade expressiva de falha composta antes de chegar ao resultado final.</p><blockquote>Confiabilidade em sistemas agênticos não nasce de autonomia irrestrita, mas da combinação entre escopo bem delimitado, validação determinística entre etapas e rastreabilidade completa de cada decisão tomada pelo modelo.</blockquote><p>Além da taxa de erro acumulada, há o impacto direto de latência e custo computacional. Cada iteração adicional amplia a janela de contexto enviada ao modelo, eleva o consumo de tokens e aumenta o tempo de resposta percebido pelo usuário. Sem critérios claros de parada e detecção de loops, o sistema pode repetir consultas redundantes sem convergir para uma resposta útil.</p><h2>Cinco pilares de governança para evitar falhas silenciosas</h2><p>Equipes que levam agentes de IA para operação contínua adotam práticas herdadas da engenharia de sistemas distribuídos e da segurança da informação, adaptadas ao comportamento probabilístico dos modelos:</p><ol><li><strong>Princípio do menor privilégio:</strong> cada agente recebe credenciais restritas exclusivamente aos recursos indispensáveis para aquela tarefa, nunca acesso amplo ao ambiente.</li><li><strong>Validação estrutural de saídas:</strong> antes que o retorno de um modelo alimente outra ferramenta, regras de código verificam formatos, intervalos numéricos e políticas de negócio.</li><li><strong>Observabilidade ponta a ponta:</strong> cada prompt, chamada de ferramenta, tempo de resposta e decisão intermediária fica registrado em trilhas auditáveis para diagnóstico rápido.</li><li><strong>Avaliação contínua com cenários adversariais:</strong> conjuntos de teste simulam dados incompletos, respostas lentas de APIs e instruções ambíguas para medir degradação antes de qualquer atualização.</li><li><strong>Fallback previsível:</strong> diante de incerteza elevada ou falha de ferramenta externa, o sistema interrompe a cadeia com segurança e transfere o contexto estruturado para revisão humana.</li></ol><h2>O que acompanhar nos próximos ciclos da IA aplicada</h2><p>Nos próximos meses, os avanços mais relevantes do setor estarão menos concentrados em anúncios genéricos de autonomia e mais em protocolos padronizados de conexão com ferramentas, modelos menores especializados em roteamento e métricas rigorosas de confiabilidade em tarefas de longa duração. Para quem acompanha tecnologia e infraestruturas digitais — tema que dialoga diretamente com a proteção de sistemas discutida em <a class=\"animated-link\" href=\"artigo.html?id=28\">Transição para criptografia pós-quântica: inventário, modo híbrido e engenharia em produção</a> —, entender essa camada de controle será indispensável para separar maturidade técnica de entusiasmo passageiro.</p>"
+      "content": "<p>Os sistemas de inteligência artificial estão atravessando uma transição estrutural: deixam de atuar apenas como interfaces de consulta que respondem a perguntas isoladas e passam a operar como agentes capazes de planejar etapas, consultar bases internas, acionar APIs externas e executar ações encadeadas em ambientes reais.</p><p>Na prática, essa mudança altera profundamente o perfil de risco e a engenharia necessária para colocar um sistema no ar. Enquanto um modelo conversacional tradicional limita o impacto de um erro ao texto exibido na tela, um agente conectado a ferramentas de escrita, bancos de dados ou rotinas operacionais pode propagar uma interpretação imprecisa por vários sistemas em poucos segundos.</p><h2>Como funciona a anatomia técnica de um agente em produção</h2><p>Ao contrário da percepção popular de que um agente é apenas um modelo grande rodando em loop infinito, arquiteturas confiáveis são construídas como pipelines modulares. O modelo de linguagem atua como motor de decomposição e decisão, mas depende de camadas explícitas de controle ao redor dele.</p><ul><li><strong>Camada de planejamento e roteamento:</strong> divide uma solicitação ampla em subtarefas verificáveis, escolhendo qual ferramenta ou fonte de dados consultar em cada etapa.</li><li><strong>Memória de curto e longo prazo:</strong> separa o estado imediato da execução (variáveis, retornos de API e histórico da sessão) de bases persistentes indexadas, evitando que o contexto fique poluído ou contraditório.</li><li><strong>Barramentos de ferramentas com contratos rígidos:</strong> cada integração possui esquema de entrada tipado, limites de taxa, timeouts e tratamento explícito de exceções antes de qualquer execução externa.</li><li><strong>Portões de validação e aprovação humana:</strong> operações reversíveis (como leitura e síntese) ocorrem de forma autônoma, enquanto ações críticas ou irreversíveis exigem confirmação explícita ou regras determinísticas de bloqueio.</li></ul><h2>Por que demonstrações impressionam e operações reais exigem rigor</h2><p>Em ambientes de demonstração controlada, fluxos com cinco ou dez chamadas encadeadas parecem resolver problemas complexos sem intervenção. Contudo, quando a taxa de acerto individual de cada passo é de 92%, uma cadeia de seis etapas sem verificação intermediária acumula probabilidade expressiva de falha composta antes de chegar ao resultado final.</p><blockquote>Confiabilidade em sistemas agênticos não nasce de autonomia irrestrita, mas da combinação entre escopo bem delimitado, validação determinística entre etapas e rastreabilidade completa de cada decisão tomada pelo modelo.</blockquote><p>Além da taxa de erro acumulada, há o impacto direto de latência e custo computacional. Cada iteração adicional amplia a janela de contexto enviada ao modelo, eleva o consumo de tokens e aumenta o tempo de resposta percebido pelo usuário. Sem critérios claros de parada e detecção de loops, o sistema pode repetir consultas redundantes sem convergir para uma resposta útil.</p><h2>Cinco pilares de governança para evitar falhas silenciosas</h2><p>Equipes que levam agentes de IA para operação contínua adotam práticas herdadas da engenharia de sistemas distribuídos e da segurança da informação, adaptadas ao comportamento probabilístico dos modelos:</p><ol><li><strong>Princípio do menor privilégio:</strong> cada agente recebe credenciais restritas exclusivamente aos recursos indispensáveis para aquela tarefa, nunca acesso amplo ao ambiente.</li><li><strong>Validação estrutural de saídas:</strong> antes que o retorno de um modelo alimente outra ferramenta, regras de código verificam formatos, intervalos numéricos e políticas de negócio.</li><li><strong>Observabilidade ponta a ponta:</strong> cada prompt, chamada de ferramenta, tempo de resposta e decisão intermediária fica registrado em trilhas auditáveis para diagnóstico rápido.</li><li><strong>Avaliação contínua com cenários adversariais:</strong> conjuntos de teste simulam dados incompletos, respostas lentas de APIs e instruções ambíguas para medir degradação antes de qualquer atualização.</li><li><strong>Fallback previsível:</strong> diante de incerteza elevada ou falha de ferramenta externa, o sistema interrompe a cadeia com segurança e transfere o contexto estruturado para revisão humana.</li></ol><h2>O que acompanhar nos próximos ciclos da IA aplicada</h2><p>Nos próximos meses, os avanços mais relevantes do setor estarão menos concentrados em anúncios genéricos de autonomia e mais em protocolos padronizados de conexão com ferramentas, modelos menores especializados em roteamento e métricas rigorosas de confiabilidade em tarefas de longa duração. Para quem acompanha tecnologia e infraestruturas digitais — tema que dialoga diretamente com a proteção de sistemas discutida em <a class=\"animated-link\" href=\"artigo.html?id=28\">Transição para criptografia pós-quântica: inventário, modo híbrido e engenharia em produção</a> —, entender essa camada de controle será indispensável para separar maturidade técnica de entusiasmo passageiro.</p>",
+      "noindex": true
     },
     {
       "id": 31,
@@ -1343,10 +1373,10 @@
       "summary": "Como inventariar ativos, lidar com chaves maiores e adotar agilidade criptográfica antes que computadores quânticos quebrem esquemas atuais.",
       "category": "seguranca",
       "categoryLabel": "Segurança",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "05 dez 2026",
       "isoDate": "2026-12-05",
-      "readTime": "7 min",
+      "readTime": "3 min",
       "image": "assets/img/criptografia-pos-quantica-roteiro-migracao-agilidade.jpg",
       "imageAlt": "Reticulado tridimensional em cubos de aço escuro e quartzo fosco atravessado por feixe luminoso laranja",
       "imageCaption": "Estruturas matemáticas baseadas em reticulados e agilidade criptográfica formam a base da migração pós-quântica.",
@@ -1374,7 +1404,8 @@
           "url": "https://dl.acm.org/"
         }
       ],
-      "content": "<p>A transição para a criptografia pós-quântica (PQC, na sigla em inglês) deixou de ser um exercício teórico restrito a centros de pesquisa em física e matemática para se tornar uma frente concreta de engenharia de infraestrutura digital. O objetivo é substituir ou reforçar algoritmos de chave pública hoje amplamente utilizados antes que computadores quânticos com correção de erros atinjam escala suficiente para quebrar esses mecanismos.</p><p>Para organizações, desenvolvedores e administradores de serviços digitais, o ponto crítico não é apenas a data em que um computador quântico criptograficamente relevante estará disponível, mas o tempo necessário para inventariar, testar e atualizar sistemas complexos sem interromper operações essenciais.</p><h2>O risco silencioso de \"capturar agora para decifrar depois\"</h2><p>Grande parte da proteção atual da internet — incluindo conexões TLS, assinaturas digitais, VPNs e troca de chaves — apoia-se em problemas matemáticos como fatoração de números inteiros grandes e logaritmos discretos (base de esquemas como RSA e curvas elípticas). Algoritmos quânticos como o algoritmo de Shor demonstram teoricamente que máquinas quânticas suficientemente estáveis conseguirão resolver esses problemas em tempo muito inferior ao exigido pelos supercomputadores clássicos.</p><blockquote>Mesmo que a quebra prática de chaves públicas ainda dependa da evolução do hardware quântico, dados sensíveis interceptados e armazenados hoje podem ser decifrados no futuro caso precisem permanecer confidenciais por muitos anos.</blockquote><p>Esse cenário afeta diretamente registros financeiros, prontuários médicos, propriedade intelectual, contratos de longo prazo, segredos industriais e comunicações governamentais. Nessas categorias, a janela de sigilo exigida ultrapassa facilmente uma década, tornando o adiamento da migração um risco estratégico concreto.</p><h2>Por que a migração exige engenharia cuidadosa</h2><p>Atualizar algoritmos criptográficos não equivale a instalar um pacote comum de software. Os novos padrões pós-quânticos — baseados em estruturas matemáticas como reticulados (lattices) e funções hash — apresentam características operacionais distintas das chaves tradicionais.</p><ul><li><strong>Chaves e assinaturas maiores:</strong> vários esquemas pós-quânticos exigem payloads maiores durante o aperto de mão (handshake) de rede, impactando largura de banda e fragmentação de pacotes em redes restritas.</li><li><strong>Impacto em dispositivos embarcados e IoT:</strong> sensores, roteadores antigos e hardwares industriais com pouca memória RAM ou processamento limitado podem enfrentar gargalos ou exigir substituição física.</li><li><strong>Dependências ocultas em bibliotecas e certificados:</strong> sistemas legados frequentemente embutem algoritmos fixos em código-fonte, módulos de segurança de hardware (HSMs) e cadeias de certificação de terceiros.</li></ul><h2>Roteiro prático em quatro etapas para equipes técnicas</h2><p>Especialistas em segurança e órgãos de padronização recomendam uma transição gradual e estruturada, evitando trocas abruptas em ambiente de produção:</p><ol><li><strong>Inventário criptográfico completo:</strong> mapear onde chaves, certificados, bibliotecas TLS, assinaturas de software e túneis de rede são utilizados em toda a infraestrutura, priorizando ativos que protegem dados de longa duração.</li><li><strong>Adoção de agilidade criptográfica (crypto-agility):</strong> desacoplar a lógica das aplicações dos algoritmos específicos, permitindo atualizar parâmetros e padrões por configuração sem reescrever sistemas inteiros.</li><li><strong>Implementação em modo híbrido:</strong> combinar um algoritmo clássico consolidado com um algoritmo pós-quântico padronizado durante a fase de transição, preservando proteção mesmo que uma das camadas apresente falha inesperada.</li><li><strong>Homologação de desempenho e interoperabilidade:</strong> testar latência, consumo de CPU, tamanho de certificados e compatibilidade com navegadores, APIs externas e dispositivos móveis antes da virada ampla.</li></ol><h2>O que muda na prática para o ecossistema digital</h2><p>Para o usuário comum, a maior parte dessa evolução acontecerá de forma transparente por meio de atualizações em navegadores, sistemas operacionais, provedores de nuvem e aplicativos de mensagens. Já para quem projeta infraestruturas conectadas ou trabalha com dispositivos de borda — assunto aprofundado em <a class=\"animated-link\" href=\"artigo.html?id=29\">Eficiência energética na borda: por que o hardware portátil troca picos de velocidade por autonomia real</a> —, considerar desde já capacidade de atualização criptográfica evita obsolescência prematura e reduz custos futuros de conformidade.</p>"
+      "content": "<p>A transição para a criptografia pós-quântica (PQC, na sigla em inglês) deixou de ser um exercício teórico restrito a centros de pesquisa em física e matemática para se tornar uma frente concreta de engenharia de infraestrutura digital. O objetivo é substituir ou reforçar algoritmos de chave pública hoje amplamente utilizados antes que computadores quânticos com correção de erros atinjam escala suficiente para quebrar esses mecanismos.</p><p>Para organizações, desenvolvedores e administradores de serviços digitais, o ponto crítico não é apenas a data em que um computador quântico criptograficamente relevante estará disponível, mas o tempo necessário para inventariar, testar e atualizar sistemas complexos sem interromper operações essenciais.</p><h2>O risco silencioso de \"capturar agora para decifrar depois\"</h2><p>Grande parte da proteção atual da internet — incluindo conexões TLS, assinaturas digitais, VPNs e troca de chaves — apoia-se em problemas matemáticos como fatoração de números inteiros grandes e logaritmos discretos (base de esquemas como RSA e curvas elípticas). Algoritmos quânticos como o algoritmo de Shor demonstram teoricamente que máquinas quânticas suficientemente estáveis conseguirão resolver esses problemas em tempo muito inferior ao exigido pelos supercomputadores clássicos.</p><blockquote>Mesmo que a quebra prática de chaves públicas ainda dependa da evolução do hardware quântico, dados sensíveis interceptados e armazenados hoje podem ser decifrados no futuro caso precisem permanecer confidenciais por muitos anos.</blockquote><p>Esse cenário afeta diretamente registros financeiros, prontuários médicos, propriedade intelectual, contratos de longo prazo, segredos industriais e comunicações governamentais. Nessas categorias, a janela de sigilo exigida ultrapassa facilmente uma década, tornando o adiamento da migração um risco estratégico concreto.</p><h2>Por que a migração exige engenharia cuidadosa</h2><p>Atualizar algoritmos criptográficos não equivale a instalar um pacote comum de software. Os novos padrões pós-quânticos — baseados em estruturas matemáticas como reticulados (lattices) e funções hash — apresentam características operacionais distintas das chaves tradicionais.</p><ul><li><strong>Chaves e assinaturas maiores:</strong> vários esquemas pós-quânticos exigem payloads maiores durante o aperto de mão (handshake) de rede, impactando largura de banda e fragmentação de pacotes em redes restritas.</li><li><strong>Impacto em dispositivos embarcados e IoT:</strong> sensores, roteadores antigos e hardwares industriais com pouca memória RAM ou processamento limitado podem enfrentar gargalos ou exigir substituição física.</li><li><strong>Dependências ocultas em bibliotecas e certificados:</strong> sistemas legados frequentemente embutem algoritmos fixos em código-fonte, módulos de segurança de hardware (HSMs) e cadeias de certificação de terceiros.</li></ul><h2>Roteiro prático em quatro etapas para equipes técnicas</h2><p>Especialistas em segurança e órgãos de padronização recomendam uma transição gradual e estruturada, evitando trocas abruptas em ambiente de produção:</p><ol><li><strong>Inventário criptográfico completo:</strong> mapear onde chaves, certificados, bibliotecas TLS, assinaturas de software e túneis de rede são utilizados em toda a infraestrutura, priorizando ativos que protegem dados de longa duração.</li><li><strong>Adoção de agilidade criptográfica (crypto-agility):</strong> desacoplar a lógica das aplicações dos algoritmos específicos, permitindo atualizar parâmetros e padrões por configuração sem reescrever sistemas inteiros.</li><li><strong>Implementação em modo híbrido:</strong> combinar um algoritmo clássico consolidado com um algoritmo pós-quântico padronizado durante a fase de transição, preservando proteção mesmo que uma das camadas apresente falha inesperada.</li><li><strong>Homologação de desempenho e interoperabilidade:</strong> testar latência, consumo de CPU, tamanho de certificados e compatibilidade com navegadores, APIs externas e dispositivos móveis antes da virada ampla.</li></ol><h2>O que muda na prática para o ecossistema digital</h2><p>Para o usuário comum, a maior parte dessa evolução acontecerá de forma transparente por meio de atualizações em navegadores, sistemas operacionais, provedores de nuvem e aplicativos de mensagens. Já para quem projeta infraestruturas conectadas ou trabalha com dispositivos de borda — assunto aprofundado em <a class=\"animated-link\" href=\"artigo.html?id=29\">Eficiência energética na borda: por que o hardware portátil troca picos de velocidade por autonomia real</a> —, considerar desde já capacidade de atualização criptográfica evita obsolescência prematura e reduz custos futuros de conformidade.</p>",
+      "noindex": true
     },
     {
       "id": 32,
@@ -1383,10 +1414,10 @@
       "summary": "Como NPUs, memória próxima ao chip e gerenciamento térmico definem a autonomia real de smartphones, notebooks ultracompactos e vestíveis.",
       "category": "gadgets",
       "categoryLabel": "Gadgets",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "05 dez 2026",
       "isoDate": "2026-12-05",
-      "readTime": "6 min",
+      "readTime": "3 min",
       "image": "assets/img/hardware-borda-silicio-heterogeneo-eficiencia-miliwatt.jpg",
       "imageAlt": "Pessoa segurando smartphone diante de notebook ultracompacto aberto sobre mesa com caderno",
       "imageCaption": "Dispositivos portáteis modernos equilibram processamento local, bateria e dissipação passiva de calor.",
@@ -1414,7 +1445,8 @@
           "url": "https://www.theverge.com/tech"
         }
       ],
-      "content": "<p>Durante anos, a evolução dos dispositivos pessoais e conectados foi medida quase exclusivamente por números de pico: frequências mais altas, mais núcleos de processamento e pontuações máximas em benchmarks sintéticos curtos. Nos lançamentos atuais de smartphones, notebooks ultracompactos, sensores industriais e vestíveis, o eixo da engenharia mudou para outra métrica: quanto trabalho útil o chip entrega por miliwatt consumido.</p><p>Essa virada acompanha a expansão da computação na borda (edge computing), na qual tarefas de visão computacional, reconhecimento de voz, filtragem de ruído, análise de sensores e modelos locais passam a rodar diretamente no aparelho, sem depender o tempo todo de servidores remotos na nuvem.</p><h2>Por que processar localmente muda a experiência de uso</h2><p>Enviar cada comando de áudio, quadro de vídeo ou leitura biométrica para processamento remoto impõe três penalidades imediatas: atraso na resposta por latência de rede, gasto contínuo de bateria nos rádios de transmissão (Wi-Fi, 5G ou Bluetooth) e maior exposição de dados pessoais em trânsito.</p><blockquote>Em dispositivos alimentados por bateria, transmitir dados continuamente pela rede pode consumir mais energia do que executar inferência otimizada diretamente em aceleradores locais dedicados.</blockquote><p>Quando o silício incorpora unidades neurais especializadas (NPUs) e processadores de sinal de baixo consumo, o aparelho consegue manter funções inteligentes ativas em segundo plano com impacto térmico reduzido e resposta quase instantânea, mesmo em locais sem conexão estável.</p><h2>Os limites físicos da miniaturização e do calor</h2><p>Projetar hardware compacto exige lidar com restrições físicas rígidas. Em corpos finos sem ventoinhas ativas, o calor gerado pelo processador precisa ser dissipado passivamente pela estrutura do aparelho. Se o chip ultrapassa rapidamente seu envelope térmico, o sistema reduz a frequência de operação (thermal throttling), derrubando o desempenho real após poucos minutos.</p><ul><li><strong>Arquiteturas heterogêneas:</strong> combinação de núcleos de alto desempenho para picos curtos, núcleos de alta eficiência para rotinas cotidianas e aceleradores dedicados para matrizes e sensores.</li><li><strong>Largura de banda de memória próxima ao chip:</strong> reduzir a distância física entre memória e unidades de cálculo diminui o gasto energético de movimentação de dados, hoje um dos maiores vilões de consumo no silício moderno.</li><li><strong>Gerenciamento dinâmico de energia no firmware:</strong> desligamento seletivo de blocos internos em microssegundos quando determinados sensores ou módulos não estão sendo requisitados.</li></ul><h2>O que realmente importa ao avaliar um novo gadget</h2><p>Para o consumidor e para profissionais de tecnologia, olhar apenas a ficha técnica resumida pode levar a escolhas equivocadas. Quatro critérios oferecem uma leitura muito mais fiel da qualidade de engenharia de um dispositivo:</p><ol><li><strong>Desempenho sustentado sob carga contínua:</strong> como o aparelho se comporta após 15 ou 20 minutos de uso intenso, e não apenas nos primeiros 30 segundos de teste.</li><li><strong>Consumo em repouso e tarefas leves:</strong> estabilidade da bateria durante notificações, sincronização em segundo plano e uso misto ao longo do dia.</li><li><strong>Qualidade do ecossistema de software e drivers:</strong> um chip eficiente perde vantagem quando o sistema operacional ou aplicativos mal otimizados mantêm processos ativos sem necessidade.</li><li><strong>Política de atualizações de segurança e longevidade:</strong> suporte prolongado de firmware e sistema operacional para proteger dados locais e garantir vida útil compatível com o investimento.</li></ol><h2>A convergência entre silício eficiente e software local</h2><p>O futuro próximo dos gadgets aponta para aparelhos mais silenciosos, frios e autônomos, nos quais inteligência local e conectividade sob demanda trabalham em equilíbrio. Essa mesma busca por eficiência energética e processamento local impulsiona os arquitetos de sistemas autônomos e modelos compactos — conexão explorada em <a class=\"animated-link\" href=\"artigo.html?id=30\">Anatomia técnica e governança de agentes de IA em produção: pipelines modulares e validação</a>.</p>"
+      "content": "<p>Durante anos, a evolução dos dispositivos pessoais e conectados foi medida quase exclusivamente por números de pico: frequências mais altas, mais núcleos de processamento e pontuações máximas em benchmarks sintéticos curtos. Nos lançamentos atuais de smartphones, notebooks ultracompactos, sensores industriais e vestíveis, o eixo da engenharia mudou para outra métrica: quanto trabalho útil o chip entrega por miliwatt consumido.</p><p>Essa virada acompanha a expansão da computação na borda (edge computing), na qual tarefas de visão computacional, reconhecimento de voz, filtragem de ruído, análise de sensores e modelos locais passam a rodar diretamente no aparelho, sem depender o tempo todo de servidores remotos na nuvem.</p><h2>Por que processar localmente muda a experiência de uso</h2><p>Enviar cada comando de áudio, quadro de vídeo ou leitura biométrica para processamento remoto impõe três penalidades imediatas: atraso na resposta por latência de rede, gasto contínuo de bateria nos rádios de transmissão (Wi-Fi, 5G ou Bluetooth) e maior exposição de dados pessoais em trânsito.</p><blockquote>Em dispositivos alimentados por bateria, transmitir dados continuamente pela rede pode consumir mais energia do que executar inferência otimizada diretamente em aceleradores locais dedicados.</blockquote><p>Quando o silício incorpora unidades neurais especializadas (NPUs) e processadores de sinal de baixo consumo, o aparelho consegue manter funções inteligentes ativas em segundo plano com impacto térmico reduzido e resposta quase instantânea, mesmo em locais sem conexão estável.</p><h2>Os limites físicos da miniaturização e do calor</h2><p>Projetar hardware compacto exige lidar com restrições físicas rígidas. Em corpos finos sem ventoinhas ativas, o calor gerado pelo processador precisa ser dissipado passivamente pela estrutura do aparelho. Se o chip ultrapassa rapidamente seu envelope térmico, o sistema reduz a frequência de operação (thermal throttling), derrubando o desempenho real após poucos minutos.</p><ul><li><strong>Arquiteturas heterogêneas:</strong> combinação de núcleos de alto desempenho para picos curtos, núcleos de alta eficiência para rotinas cotidianas e aceleradores dedicados para matrizes e sensores.</li><li><strong>Largura de banda de memória próxima ao chip:</strong> reduzir a distância física entre memória e unidades de cálculo diminui o gasto energético de movimentação de dados, hoje um dos maiores vilões de consumo no silício moderno.</li><li><strong>Gerenciamento dinâmico de energia no firmware:</strong> desligamento seletivo de blocos internos em microssegundos quando determinados sensores ou módulos não estão sendo requisitados.</li></ul><h2>O que realmente importa ao avaliar um novo gadget</h2><p>Para o consumidor e para profissionais de tecnologia, olhar apenas a ficha técnica resumida pode levar a escolhas equivocadas. Quatro critérios oferecem uma leitura muito mais fiel da qualidade de engenharia de um dispositivo:</p><ol><li><strong>Desempenho sustentado sob carga contínua:</strong> como o aparelho se comporta após 15 ou 20 minutos de uso intenso, e não apenas nos primeiros 30 segundos de teste.</li><li><strong>Consumo em repouso e tarefas leves:</strong> estabilidade da bateria durante notificações, sincronização em segundo plano e uso misto ao longo do dia.</li><li><strong>Qualidade do ecossistema de software e drivers:</strong> um chip eficiente perde vantagem quando o sistema operacional ou aplicativos mal otimizados mantêm processos ativos sem necessidade.</li><li><strong>Política de atualizações de segurança e longevidade:</strong> suporte prolongado de firmware e sistema operacional para proteger dados locais e garantir vida útil compatível com o investimento.</li></ol><h2>A convergência entre silício eficiente e software local</h2><p>O futuro próximo dos gadgets aponta para aparelhos mais silenciosos, frios e autônomos, nos quais inteligência local e conectividade sob demanda trabalham em equilíbrio. Essa mesma busca por eficiência energética e processamento local impulsiona os arquitetos de sistemas autônomos e modelos compactos — conexão explorada em <a class=\"animated-link\" href=\"artigo.html?id=30\">Anatomia técnica e governança de agentes de IA em produção: pipelines modulares e validação</a>.</p>",
+      "noindex": true
     },
     {
       "id": 33,
@@ -1423,10 +1455,10 @@
       "summary": "Aumentar a contagem de qubits brutos não basta para resolver problemas reais. Entenda como os códigos de correção de erros quânticos, os qubits lógicos e a supressão de ruído definem a corrida pela computação quântica útil.",
       "category": "ciencia",
       "categoryLabel": "Ciência",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "08 dez 2026",
       "isoDate": "2026-12-08",
-      "readTime": "8 min",
+      "readTime": "7 min",
       "image": "assets/img/computacao-quantica-correcao-erros-escala-pratica.jpg",
       "imageAlt": "Estrutura interna metálica de um processador quântico criogênico com cilindros de cobre dourado e cabos coaxiais em laboratório",
       "imageCaption": "Arquiteturas criogênicas e controle de ruído são a base física para transformar qubits instáveis em unidades lógicas confiáveis.",
@@ -1475,10 +1507,10 @@
       "summary": "A expansão dos clusters de IA multiplica a densidade térmica e a demanda elétrica dos data centers. Veja como refrigeração líquida, redes inteligentes e geração limpa redesenham a infraestrutura física.",
       "category": "futuro",
       "categoryLabel": "Futuro",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "08 dez 2026",
       "isoDate": "2026-12-08",
-      "readTime": "8 min",
+      "readTime": "6 min",
       "image": "assets/img/infraestrutura-energetica-data-centers-ia-refrigeracao-liquida.jpg",
       "imageAlt": "Corredor técnico de data center moderno com servidores de alta densidade e tubulações de refrigeração líquida",
       "imageCaption": "Alta densidade de aceleração computacional exige repensar dissipação térmica, estabilidade elétrica e fornecimento contínuo de energia.",
@@ -1527,10 +1559,10 @@
       "summary": "Guia direto e sem rodeios sobre RAG (Retrieval-Augmented Generation): como a busca em fontes verificadas fundamenta respostas de IA, reduz invenções e facilita a atualização de dados.",
       "category": "ia",
       "categoryLabel": "IA",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "08 dez 2026",
       "isoDate": "2026-12-08",
-      "readTime": "8 min",
+      "readTime": "6 min",
       "image": "assets/img/entenda-o-que-e-rag-geracao-aumentada-por-recuperacao-ia.jpg",
       "imageAlt": "Acervo de documentos estruturados conectado a um núcleo de processamento computacional em iluminação limpa de estúdio",
       "imageCaption": "RAG conecta modelos de linguagem a bases de consulta atualizadas antes de redigir a resposta final.",
@@ -1579,10 +1611,10 @@
       "summary": "Nem toda tarefa exige bilhões de parâmetros em servidores remotos. Veja como os Small Language Models (SLMs), a quantização e a destilação de conhecimento entregam velocidade, privacidade e menor custo na borda.",
       "category": "ia",
       "categoryLabel": "IA",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "10 dez 2026",
       "isoDate": "2026-12-10",
-      "readTime": "8 min",
+      "readTime": "6 min",
       "image": "assets/img/modelos-pequenos-especializados-slms-ia-local-nuvem.jpg",
       "imageAlt": "Módulo compacto de processamento de silício sobre superfície metálica escovada em iluminação técnica limpa de estúdio",
       "imageCaption": "Modelos compactos e otimizados permitem executar inferência inteligente diretamente em notebooks, celulares e servidores locais.",
@@ -1631,10 +1663,10 @@
       "summary": "Com textos, imagens e áudios gerados com alta fidelidade, como verificar origem e integridade na web? Entenda metadados criptográficos, marcas d'água e os limites práticos de cada camada.",
       "category": "cultura-digital",
       "categoryLabel": "Cultura Digital",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "10 dez 2026",
       "isoDate": "2026-12-10",
-      "readTime": "8 min",
+      "readTime": "7 min",
       "image": "assets/img/proveniencia-digital-marcas-agua-criptograficas-conteudo-sintetico.jpg",
       "imageAlt": "Lente ótica de precisão projetando feixe luminoso geométrico sobre superfície metálica em estúdio escuro",
       "imageCaption": "Verificar a cadeia de origem e as alterações de um arquivo ajuda a distinguir autenticidade e adulteração quando a aparência visual já não basta.",
@@ -1683,10 +1715,10 @@
       "summary": "Quando equipes, APIs e cargas de trabalho se espalham entre escritório, nuvem e servidores locais, confiar por localização de rede deixa brechas críticas. Veja como aplicar Zero Trust na prática.",
       "category": "seguranca",
       "categoryLabel": "Segurança",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "13 dez 2026",
       "isoDate": "2026-12-13",
-      "readTime": "8 min",
+      "readTime": "5 min",
       "image": "assets/img/arquitetura-zero-trust-pratica-apis-identidades-ambientes-hibridos.jpg",
       "imageAlt": "Corredor arquitetônico de infraestrutura técnica iluminado em tons claros com cabeamento estruturado organizado em perspectiva",
       "imageCaption": "Em ambientes híbridos, a segurança desloca-se do perímetro físico de rede para a verificação contínua de identidade, dispositivo e contexto.",
@@ -1725,10 +1757,10 @@
       "summary": "Algoritmos criptográficos clássicos como RSA e curvas elípticas enfrentam o horizonte da computação quântica. Entenda os padrões pós-quânticos do NIST e como planejar uma migração segura sem quebrar sistemas em produção.",
       "category": "seguranca",
       "categoryLabel": "Segurança",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "11 dez 2026",
       "isoDate": "2026-12-11",
-      "readTime": "8 min",
+      "readTime": "7 min",
       "image": "assets/img/nist-padroes-criptografia-pos-quantica.jpg",
       "imageAlt": "Módulo de hardware criptográfico em metal fosco com geometria limpa em iluminação de laboratório",
       "imageCaption": "A criptografia pós-quântica (PQC) prepara protocolos de troca de chaves e assinaturas digitais para cenários de longo prazo.",
@@ -1767,10 +1799,10 @@
       "summary": "Feeds recomendados por algoritmos moldam alcance, retenção e receita de criadores e portais independentes. Entenda a dinâmica da curadoria algorítmica e como construir audiência duradoura.",
       "category": "cultura-digital",
       "categoryLabel": "Cultura Digital",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "11 dez 2026",
       "isoDate": "2026-12-11",
-      "readTime": "8 min",
+      "readTime": "6 min",
       "image": "assets/img/impacto-curadoria-algoritmica-criadores.jpg",
       "imageAlt": "Mesa de edição editorial com monitor e caderno técnico em iluminação limpa de estúdio",
       "imageCaption": "A distribuição mediada por algoritmos transforma descoberta e retenção, exigindo autonomia de canal e profundidade editorial.",
@@ -1809,10 +1841,10 @@
       "summary": "Quando sistemas de IA ganham autonomia para encadear passos e acionar ferramentas externas, falhas deixam de ser apenas texto incorreto. Entenda como alinhamento, sandboxing e supervisão humana mantêm agentes sob controle.",
       "category": "futuro",
       "categoryLabel": "Futuro",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "11 dez 2026",
       "isoDate": "2026-12-11",
-      "readTime": "8 min",
+      "readTime": "7 min",
       "image": "assets/img/alinhamento-seguranca-agentes-cognitivos.jpg",
       "imageAlt": "Painel modular de controle técnico em metal escovado com seletores de precisão em iluminação limpa de estúdio",
       "imageCaption": "Autonomia útil exige fronteiras claras de permissão, isolamento de execução e pontos explícitos de aprovação humana.",
@@ -1851,10 +1883,10 @@
       "summary": "Modelos fundacionais avançam da resposta imediata para etapas deliberadas de verificação, planejamento e raciocínio em múltiplos domínios. Veja como funciona essa evolução e onde ela gera valor real.",
       "category": "ia",
       "categoryLabel": "Inteligência Artificial",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "12 dez 2026",
       "isoDate": "2026-12-12",
-      "readTime": "8 min",
+      "readTime": "5 min",
       "image": "assets/img/ia-modelos-multimodais-raciocinio.jpg",
       "imageAlt": "Estrutura modular em vidro e metal escovado com iluminação técnica limpa de estúdio",
       "imageCaption": "O raciocínio em múltiplas etapas e a integração multimodal ampliam a confiabilidade em tarefas complexas sem eliminar a necessidade de validação.",
@@ -1893,10 +1925,10 @@
       "summary": "Manter estados quânticos coerentes contra ruído térmico e ambiental é um dos maiores desafios da física aplicada. Veja como abordagens topológicas e correção de erros buscam maior estabilidade.",
       "category": "ciencia",
       "categoryLabel": "Ciência",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "12 dez 2026",
       "isoDate": "2026-12-12",
-      "readTime": "8 min",
+      "readTime": "6 min",
       "image": "assets/img/computacao-quantica-topologica-qubits.jpg",
       "imageAlt": "Arranjo geométrico metálico e óptico em ambiente criogênico simulado de laboratório científico",
       "imageCaption": "A coerência de qubits e a tolerância a falhas determinam o salto entre protótipos físicos e aplicações quânticas úteis.",
@@ -1935,10 +1967,10 @@
       "summary": "Unidades de processamento neural (NPUs) levam inferência de IA para notebooks, celulares e dispositivos embarcados com menor consumo de energia. Veja como avaliar desempenho real e eficiência.",
       "category": "gadgets",
       "categoryLabel": "Gadgets",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "12 dez 2026",
       "isoDate": "2026-12-12",
-      "readTime": "8 min",
+      "readTime": "5 min",
       "image": "assets/img/npus-edge-computing-dispositivos.jpg",
       "imageAlt": "Microprocessador compacto em substrato escuro com iluminação técnica limpa de estúdio",
       "imageCaption": "NPUs dedicadas aceleram operações matriciais típicas de redes neurais com maior eficiência energética do que CPUs gerais.",
@@ -1977,10 +2009,10 @@
       "summary": "Relógios inteligentes, anéis conectados e biossensores deixam de medir apenas passos e passam a acompanhar sinais fisiológicos e padrões de recuperação. Veja o que funciona e o que exige cautela.",
       "category": "gadgets",
       "categoryLabel": "Gadgets",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "12 dez 2026",
       "isoDate": "2026-12-12",
-      "readTime": "8 min",
+      "readTime": "5 min",
       "image": "assets/img/sensores-biometricos-computacao-vestivel-monitoramento-continuo.jpg",
       "imageAlt": "Anel vestível minimalista de titânio escovado sobre superfície escura fosca em iluminação limpa de estúdio",
       "imageCaption": "Dispositivos vestíveis modernos combinam sensores ópticos, térmicos e inerciais com processamento local para leitura contínua.",
@@ -2019,10 +2051,10 @@
       "summary": "Modelos preditivos e generativos de estrutura molecular transformaram a biologia estrutural ao acelerar o desenho de proteínas e enzimas sob medida. Entenda o que mudou e o papel insubstituível da bancada.",
       "category": "ciencia",
       "categoryLabel": "Ciência",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "12 dez 2026",
       "isoDate": "2026-12-12",
-      "readTime": "8 min",
+      "readTime": "5 min",
       "image": "assets/img/biotecnologia-computacional-design-proteinas-algoritmos.jpg",
       "imageAlt": "Representação científica limpa de estrutura molecular tridimensional em iluminação de laboratório",
       "imageCaption": "O design computacional de proteínas reduz drasticamente o espaço de busca experimental, mas exige validação rigorosa em laboratório.",
@@ -2061,10 +2093,10 @@
       "summary": "Enquanto chips tradicionais gastam grande parte da energia movendo dados entre memória e processador, a computação neuromórfica aposta em eventos esparsos e memória próxima ao cálculo. Entenda como funciona.",
       "category": "futuro",
       "categoryLabel": "Futuro",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "12 dez 2026",
       "isoDate": "2026-12-12",
-      "readTime": "8 min",
+      "readTime": "6 min",
       "image": "assets/img/entenda-computacao-neuromorfica-chips-cerebro-energia.jpg",
       "imageAlt": "Circuito integrado modular com trilhas geométricas e pontos luminosos sutis em iluminação de estúdio",
       "imageCaption": "Arquiteturas neuromórficas reduzem o movimento constante de dados e processam apenas quando há mudança relevante no sinal.",
@@ -2103,10 +2135,10 @@
       "summary": "Como uma arquitetura neural consegue relacionar palavras, ideias e contextos distantes dentro de uma sequência sem ler passo a passo como uma fila? Entenda a atenção em Transformers.",
       "category": "ia",
       "categoryLabel": "Inteligência Artificial",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "13 dez 2026",
       "isoDate": "2026-12-13",
-      "readTime": "8 min",
+      "readTime": "6 min",
       "image": "assets/img/entenda-mecanismos-atencao-transformers.jpg",
       "imageAlt": "Bancada clara de trabalho com caderno técnico e régua sob luz natural lateral suave em ângulo diagonal",
       "imageCaption": "O mecanismo de atenção permite que cada posição de uma sequência pondere diretamente outras partes relevantes do contexto.",
@@ -2145,10 +2177,10 @@
       "summary": "Se nada escapa do horizonte de eventos de um buraco negro e a radiação de Hawking parece levar apenas calor aleatório, para onde vai a informação física do que caiu lá dentro?",
       "category": "ciencia",
       "categoryLabel": "Ciência",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "13 dez 2026",
       "isoDate": "2026-12-13",
-      "readTime": "8 min",
+      "readTime": "6 min",
       "image": "assets/img/entenda-paradoxo-perda-informacao-buracos-negros.jpg",
       "imageAlt": "Composição minimalista em superfície clara fosca e bronze suave representando curvatura geométrica em iluminação difusa",
       "imageCaption": "O paradoxo da informação expõe o atrito entre a relatividade geral e a mecânica quântica na fronteira dos buracos negros.",
@@ -2187,10 +2219,10 @@
       "summary": "Quando modelos deixam de apenas responder perguntas e passam a executar ações em sistemas reais, falhas de escopo viram o principal risco operacional.",
       "category": "ia",
       "categoryLabel": "IA",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "14 dez 2026",
       "isoDate": "2026-12-14",
-      "readTime": "6 min",
+      "readTime": "7 min",
       "image": "assets/img/agentes-ia-producao-controle-permissoes-gargalo.jpg",
       "imageAlt": "Mesa de operações iluminada por luz natural, com monitores exibindo painéis abstratos de controle e uma mão humana sobre um interruptor físico de confirmação",
       "imageCaption": "Em sistemas com agentes de IA, o ponto crítico deixou de ser a resposta do modelo e passou a ser o que ele tem permissão de fazer.",
@@ -2217,7 +2249,7 @@
       "summary": "Entenda sem mistério como reduzir a precisão numérica dos pesos de um modelo permite rodar sistemas avançados com menos memória e energia.",
       "category": "entenda",
       "categoryLabel": "Entenda",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "14 dez 2026",
       "isoDate": "2026-12-14",
       "readTime": "7 min",
@@ -2251,10 +2283,10 @@
       "summary": "Algoritmos clássicos de chave pública enfrentam um horizonte de risco com o avanço quântico; veja como padrões modernos preparam a transição.",
       "category": "seguranca",
       "categoryLabel": "Segurança",
-      "author": "CB",
+      "author": "Davi Costa — Coordenação editorial",
       "date": "14 dez 2026",
       "isoDate": "2026-12-14",
-      "readTime": "7 min",
+      "readTime": "6 min",
       "image": "assets/img/criptografia-pos-quantica-pratica-sistemas-conexoes-seguras.jpg",
       "imageAlt": "Corredor amplo de infraestrutura de rede com fileiras de racks e feixes de cabos em perspectiva, sob luz fria e equilibrada",
       "imageCaption": "A transição pós-quântica acontece na infraestrutura que sustenta conexões seguras, quase sem o usuário perceber.",

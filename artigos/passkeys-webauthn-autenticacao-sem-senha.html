@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passkeys e WebAuthn: como a autenticação sem senha funciona por baixo do pano — Cérebros Binários</title>
+  <meta name="description" content="A chave de acesso troca o segredo que você digita por uma assinatura criptográfica que nunca sai do aparelho — e é por isso que página falsa não consegue roubá-la. Entenda o mecanismo e ative a sua.">
+  <!-- SEO_START -->
+  <meta name="google-site-verification" content="E3MhPeAOnoSvMvtfs7tzJWgLgCm9q9fCzk8M3m51i50" />
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cerebrosbinarios.netlify.app/artigos/passkeys-webauthn-autenticacao-sem-senha.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cérebros Binários">
+  <meta property="og:title" content="Passkeys e WebAuthn: como a autenticação sem senha funciona por baixo do pano — Cérebros Binários">
+  <meta property="og:description" content="A chave de acesso troca o segredo que você digita por uma assinatura criptográfica que nunca sai do aparelho — e é por isso que página falsa não consegue roubá-la. Entenda o mecanismo e ative a sua.">
+  <meta property="og:url" content="https://cerebrosbinarios.netlify.app/artigos/passkeys-webauthn-autenticacao-sem-senha.html">
+  <meta property="og:image" content="https://cerebrosbinarios.netlify.app/assets/img/passkeys-webauthn-autenticacao-sem-senha.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Passkeys e WebAuthn: como a autenticação sem senha funciona por baixo do pano — Cérebros Binários">
+  <meta name="twitter:description" content="A chave de acesso troca o segredo que você digita por uma assinatura criptográfica que nunca sai do aparelho — e é por isso que página falsa não consegue roubá-la. Entenda o mecanismo e ative a sua.">
+  <meta name="twitter:image" content="https://cerebrosbinarios.netlify.app/assets/img/passkeys-webauthn-autenticacao-sem-senha.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Passkeys e WebAuthn: como a autenticação sem senha funciona por baixo do pano","description":"A chave de acesso troca o segredo que você digita por uma assinatura criptográfica que nunca sai do aparelho — e é por isso que página falsa não consegue roubá-la. Entenda o mecanismo e ative a sua.","image":["https://cerebrosbinarios.netlify.app/assets/img/passkeys-webauthn-autenticacao-sem-senha.jpg"],"datePublished":"2026-12-18","author":[{"@type":"Person","name":"Davi Costa","jobTitle":"Coordenação editorial"}],"publisher":{"@type":"Organization","name":"Cérebros Binários"}}</script>
+  <!-- SEO_END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Progresso de leitura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  <a class="skip-link" href="#conteudo-principal">Pular para o artigo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="../assets/img/logo-circular-laranja.jpg" alt="Cérebros Binários" width="96" height="96">
+      </a>
+
+      <nav class="main-nav" aria-label="Editorias principais">
+        <ul class="nav-list">
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ia">IA</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=futuro">Futuro</a></li>
+          <li><a class="nav-link animated-link" href="../categoria.html?c=entenda">Entenda</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle" type="button" aria-expanded="false" aria-controls="search-drawer" aria-label="Abrir busca">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20L16.2 16.2"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar modo escuro">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+        </button>
+
+        <a class="btn btn-accent header-newsletter-btn" href="#newsletter">Newsletter</a>
+
+        <button class="icon-btn mobile-menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-drawer" id="search-drawer" hidden>
+      <div class="container">
+        <form class="search-form" role="search" onsubmit="return false;">
+          <label class="sr-only" for="search-input">Buscar artigos</label>
+          <input class="search-input" id="search-input" type="search" placeholder="Busque por IA, quântica, passkeys, NPU..." autocomplete="off">
+        </form>
+        <div class="search-results" id="search-results" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ia">IA</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=ciencia">Ciência</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=gadgets">Gadgets</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=seguranca">Segurança</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=futuro">Futuro</a></li>
+        <li><a class="mobile-nav-link" href="../categoria.html?c=entenda">Entenda</a></li>
+      </ul>
+      <a class="btn btn-accent" href="#newsletter">Assinar Newsletter</a>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <article class="container">
+      <div class="article-layout">
+        <div class="article-main">
+          <header class="article-header">
+            <a class="tag" href="../categoria.html?c=seguranca">Segurança</a>
+            <h1 class="article-title">Passkeys e WebAuthn: como a autenticação sem senha funciona por baixo do pano</h1>
+            <p class="article-deck">A chave de acesso troca o segredo que você digita por uma assinatura criptográfica que nunca sai do aparelho — e é por isso que página falsa não consegue roubá-la. Entenda o mecanismo e ative a sua.</p>
+            <div class="meta-line">
+              <span>Por Davi Costa — Coordenação editorial</span>
+              <span>·</span>
+              <span>18 dez 2026</span>
+              <span>·</span>
+              <span>8 min de leitura</span>
+            </div>
+          </header>
+
+          <figure class="article-cover">
+            <img src="../assets/img/passkeys-webauthn-autenticacao-sem-senha.jpg" alt="Mulher em home office claro e arejado, com luz natural da janela, desbloqueando o celular com o dedo diante de um laptop sobre mesa de madeira, com café e caderno ao lado" width="1200" height="675">
+            <figcaption class="media-caption">O login vira um gesto: a biometria só destrava o aparelho, e quem prova sua identidade ao site é uma chave criptográfica que nunca sai dele.</figcaption>
+          </figure>
+
+          <div class="article-body">
+            <p>Você já deve ter visto a oferta na tela do celular: "entrar com chave de acesso", "usar passkey", "login sem senha". A promessa parece boa demais — trocar aquela senha que você esquece, repete em vários sites e digita com medo de estar numa página falsa por um simples toque do dedo ou um olhar para a câmera. Por trás da simplicidade, porém, há uma troca profunda de arquitetura: a passkey não é uma senha mais curta nem um código que chega por SMS. É uma credencial criptográfica que muda quem guarda o segredo — e, principalmente, elimina o segredo compartilhado que os golpes exploram há décadas.</p>
+
+<p>Entender o mecanismo vale para qualquer pessoa que usa banco, e-mail e redes sociais no celular, porque é esse login que protege salário, fotos, conversas e a recuperação de todas as outras contas. E a boa notícia é que a ideia central cabe numa analogia simples, sem precisar de matemática.</p>
+
+<h2 id="secao-1">O problema da senha: um segredo que os dois lados conhecem</h2>
+
+<p>Na senha tradicional, você e o site conhecem o mesmo segredo. Você digita, o servidor confere se bate com o que ele guardou (de forma embaralhada, nos serviços bem feitos) e libera a entrada. O desenho tem três fraquezas estruturais. Primeiro: o segredo precisa viajar — você o entrega a quem estiver do outro lado, e uma página falsa convincente recebe a senha do mesmo jeito que a verdadeira. Segundo: gente reaproveita senha, então um vazamento num site pequeno vira chave para o e-mail e para o banco. Terceiro: o servidor guarda algo que, se vazar em massa, pode ser testado contra milhões de contas.</p>
+
+<p>Códigos de verificação por SMS ou aplicativo melhoraram o quadro, mas continuam sendo números que você lê e digita — ou seja, que um golpista pode pedir, induzir ou interceptar em tempo real, numa ligação falsa do "suporte do banco". A pergunta que a indústria fez foi: e se o login não exigisse entregar segredo nenhum?</p>
+
+<h2 id="secao-2">Chave pública e chave privada: a fechadura que não abre com cópia</h2>
+
+<p>A passkey responde com criptografia de chave pública, a mesma família de matemática que protege conexões e assinaturas digitais. Ao criar uma passkey para uma conta, o seu aparelho gera um par de chaves ligadas entre si:</p>
+
+<ul>
+<li><strong>Chave privada:</strong> fica guardada no seu celular, computador ou chave de segurança física. É ela que prova quem você é — e ela nunca é enviada ao site.</li>
+<li><strong>Chave pública:</strong> é entregue ao site, que a guarda associada à sua conta. Ela serve para conferir provas, mas não permite produzi-las.</li>
+</ul>
+
+<p>Pense numa fechadura especial instalada na porta do site (a chave pública) e numa única chave física no seu bolso (a privada). No login, o site apresenta um desafio novo e aleatório — como pedir que você gire a chave numa fechadura que muda a cada visita. Seu aparelho usa a chave privada para "assinar" esse desafio, e o site confere a assinatura com a chave pública. Se conferir, é você. Nada reutilizável atravessa a rede: a assinatura vale só para aquele desafio, naquele momento. Se o banco de dados do site vazar, o que escapa são fechaduras públicas — inúteis para entrar na conta de alguém.</p>
+
+<blockquote>Com senha, você prova quem é contando um segredo. Com passkey, você prova quem é assinando um desafio — sem revelar segredo algum.</blockquote>
+
+<p>Cada conta ganha o seu próprio par de chaves. A passkey do e-mail não serve para a rede social, e nenhuma delas pode ser "adivinhada" por força bruta como uma data de nascimento. É o fim prático do reaproveitamento de senha: não há texto para repetir.</p>
+
+<h2 id="secao-3">WebAuthn e FIDO2: os nomes por baixo do pano</h2>
+
+<p>Passkey é o nome amigável ao consumidor. Por baixo, trabalham dois padrões abertos. O <strong>WebAuthn</strong> (Web Authentication), especificado pelo W3C — o consórcio que padroniza a web —, é a interface que permite a um site pedir ao navegador ou ao sistema operacional: "crie uma credencial para esta conta" ou "peça ao usuário para assinar este desafio". O <strong>FIDO2</strong>, mantido pela FIDO Alliance, é o conjunto mais amplo: junta o WebAuthn ao protocolo CTAP, que é a conversa entre o computador e o autenticador — o celular, o próprio sistema ou uma chave física USB/NFC daquelas que se espetam ou encostam no aparelho.</p>
+
+<p>Essa padronização é o motivo de a mesma ideia funcionar no Android, no iPhone, no Windows e no Mac sem que cada empresa invente o seu login. Google, Apple e Microsoft participam da aliança e embutiram o suporte nos sistemas; o site que adota WebAuthn fala com todos de uma vez. É também por isso que uma passkey criada no celular pode aprovar o login no computador: o navegador mostra um código QR, o celular lê, você desbloqueia o aparelho e a assinatura acontece — o computador nunca recebe a chave privada.</p>
+
+<h2 id="secao-4">Onde entra a biometria — e por que o phishing quebra a cara</h2>
+
+<p>Um mal-entendido comum: seu rosto ou sua digital não são enviados ao site, nem viram a senha. A biometria é uma trava local. Ela só autoriza o aparelho a usar a chave privada guardada nele, do mesmo jeito que desbloqueia a tela. O Google afirma explicitamente que os dados biométricos permanecem no dispositivo e não são compartilhados com a empresa; o que o servidor recebe é apenas a assinatura do desafio. Quem não usa biometria pode confirmar com o PIN ou o padrão de desbloqueio do aparelho — a lógica é a mesma: provar, localmente, que quem segura o dispositivo é o dono dele.</p>
+
+<p>A resistência a phishing vem de outra trava, ainda mais importante: cada passkey nasce amarrada ao endereço legítimo do serviço para o qual foi criada. Se você cair numa página falsa que imita o seu banco, o navegador percebe que o endereço não é o do banco e simplesmente não oferece a passkey verdadeira para assinar. Não há código para você ditar ao golpista, nem senha para colar no formulário errado. A decisão deixa de depender do seu olho treinado para conferir URL — o próprio protocolo se recusa a participar do golpe. É essa propriedade que órgãos como o NIST, instituto americano de padrões, valorizam ao tratar autenticadores criptográficos desse tipo como resistentes a phishing, em contraste com senhas e códigos digitáveis.</p>
+
+<h2 id="secao-5">Onde já funciona — e os cuidados que continuam valendo</h2>
+
+<p>Hoje, passkeys já são opção de login na Conta do Google, no ecossistema Apple (com sincronização pelo Chaves do iCloud), nas contas Microsoft e numa lista crescente de serviços de comércio, redes sociais e ferramentas de trabalho; bancos e fintechs vêm adotando em ritmo desigual, então vale conferir no aplicativo do seu banco se a opção já apareceu nas configurações de segurança. No Android, as passkeys sincronizam pelo Gerenciador de Senhas do Google; no iPhone e no Mac, pelo iCloud. Essa sincronização é o que salva você ao trocar de celular: a credencial reaparece no aparelho novo depois que você entra na sua conta Apple ou Google.</p>
+
+<p>Mas sincronizar também desloca o ponto crítico: quem invadir a sua conta Apple ou Google pode herdar as passkeys sincronizadas. Por isso, essas contas-mestre merecem a proteção mais forte que você tiver — senha única e longa, verificação em duas etapas e dados de recuperação atualizados. Outros cuidados práticos:</p>
+
+<ul>
+<li><strong>Perda do aparelho:</strong> com sincronização ativa e acesso à conta-mestre, você recupera as passkeys num aparelho novo. Sem sincronização, depende dos métodos de recuperação de cada serviço — mantenha e-mail e telefone de recuperação em dia.</li>
+<li><strong>Aparelho compartilhado:</strong> não crie passkey em celular ou computador de outra pessoa; quem consegue desbloquear aquele aparelho pode entrar na sua conta.</li>
+<li><strong>A senha antiga pode continuar existindo:</strong> em muitos serviços, ativar a passkey não apaga a senha, que segue como caminho alternativo — e elo mais fraco. Onde for possível, troque-a por uma longa e única, guardada num gerenciador.</li>
+<li><strong>Chave física para contas críticas:</strong> para quem quer o máximo, chaves de segurança FIDO2 guardam a credencial num objeto separado, sem sincronização em nuvem. É o nível que empresas e jornalistas costumam adotar.</li>
+</ul>
+
+<h2 id="secao-6">Na prática: como ativar a sua primeira passkey hoje</h2>
+
+<p>Comece pela conta que destranca todas as outras: o seu e-mail principal. Na Conta do Google, abra as configurações de segurança e procure "Chaves de acesso e de segurança"; toque em criar uma chave de acesso e confirme com a digital, o rosto ou o PIN do aparelho. No iPhone, o caminho passa por ativar o Chaves do iCloud e aceitar a oferta de passkey quando um aplicativo compatível propuser. Depois, repita nos serviços que você usa toda semana — banco, compras, redes sociais — sempre a partir das configurações oficiais de segurança dentro do aplicativo ou do site que você mesmo digitou, nunca de um link recebido por mensagem.</p>
+
+<p>Na semana seguinte, observe o efeito no cotidiano: o login vira um gesto, o medo da página falsa diminui porque a credencial não se oferece no endereço errado, e some aquela lista mental de senhas repetidas. A senha não vai desaparecer de um dia para o outro — ainda há serviços atrasados e recuperações de conta que dependem dela. Mas a direção está dada: o futuro do login não é decorar segredos melhores, é parar de contá-los.</p>
+
+<div class="sources-box">
+
+          </div>
+
+      <aside class="article-sources" aria-labelledby="titulo-fontes">
+        <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
+        <p class="article-sources-lead">Conteúdo original produzido pelo portal <strong>Cérebros Binários</strong>, sob coordenação editorial de Davi Costa, a partir das seguintes referências técnicas e científicas:</p>
+        <ul class="article-sources-list">
+          <li><strong>Web Authentication: An API for accessing Public Key Credentials — Level 2 (WebAuthn) — W3C, 2021</strong> (referência internacional) —  (<a class="animated-link" href="https://www.w3.org/TR/webauthn-2/" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>FIDO Passkeys: Passwordless Authentication — FIDO Alliance</strong> (referência internacional) —  (<a class="animated-link" href="https://fidoalliance.org/passkeys/" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>Digital Identity Guidelines: Authentication and Lifecycle Management (SP 800-63B) — NIST, 2017</strong> (referência internacional) —  (<a class="animated-link" href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>Fazer login com uma chave de acesso em vez de uma senha — Suporte Google</strong> (referência internacional) —  (<a class="animated-link" href="https://support.google.com/accounts/answer/13548313?hl=pt-BR" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+          <li><strong>Passkeys — Suporte Apple (página oficial)</strong> (referência internacional) —  (<a class="animated-link" href="https://support.apple.com/en-us/102195" target="_blank" rel="noopener noreferrer">acessar publicação</a>)</li>
+        </ul>
+      </aside>
+
+          <div class="share-bar" aria-label="Compartilhar artigo">
+            <span class="share-label">Compartilhar:</span>
+            <button class="btn btn-outline" id="copy-link-btn" type="button">Copiar link</button>
+            <a class="btn btn-outline" href="https://wa.me/?text=Passkeys%20e%20WebAuthn%3A%20como%20a%20autentica%C3%A7%C3%A3o%20sem%20senha%20funciona%20por%20baixo%20do%20pano%20https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fpasskeys-webauthn-autenticacao-sem-senha.html" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-outline" href="https://twitter.com/intent/tweet?text=Passkeys%20e%20WebAuthn%3A%20como%20a%20autentica%C3%A7%C3%A3o%20sem%20senha%20funciona%20por%20baixo%20do%20pano&url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fpasskeys-webauthn-autenticacao-sem-senha.html" target="_blank" rel="noopener noreferrer">X</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcerebrosbinarios.netlify.app%2Fartigos%2Fpasskeys-webauthn-autenticacao-sem-senha.html" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span id="copy-feedback" class="card-meta" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <aside class="article-sidebar" aria-label="Apoio editorial">
+          <div class="sidebar-panel sidebar-panel--accent" id="article-toc-panel">
+            <h2 class="sidebar-heading">Neste artigo</h2>
+            <ol class="article-toc-list" id="article-toc-list">
+              <li><a class="article-toc-link" href="#secao-1"><span class="article-toc-num">01</span><span>O problema da senha: um segredo que os dois lados conhecem</span></a></li>
+              <li><a class="article-toc-link" href="#secao-2"><span class="article-toc-num">02</span><span>Chave pública e chave privada: a fechadura que não abre com cópia</span></a></li>
+              <li><a class="article-toc-link" href="#secao-3"><span class="article-toc-num">03</span><span>WebAuthn e FIDO2: os nomes por baixo do pano</span></a></li>
+              <li><a class="article-toc-link" href="#secao-4"><span class="article-toc-num">04</span><span>Onde entra a biometria — e por que o phishing quebra a cara</span></a></li>
+              <li><a class="article-toc-link" href="#secao-5"><span class="article-toc-num">05</span><span>Onde já funciona — e os cuidados que continuam valendo</span></a></li>
+              <li><a class="article-toc-link" href="#secao-6"><span class="article-toc-num">06</span><span>Na prática: como ativar a sua primeira passkey hoje</span></a></li>
+            </ol>
+          </div>
+          <div class="sidebar-panel" id="article-sidebar-related">
+            <h2 class="sidebar-heading">Na editoria &amp; Guias Entenda</h2>
+            <ul class="sidebar-related-list" id="sidebar-related-list">
+              <li class="sidebar-related-item">
+                <span class="tag">Segurança</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=38">Princípios de Implementação de Zero Trust em Ambientes Híbridos</a></h3>
+                <div class="card-meta">5 min · 13 dez 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Segurança</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=39">Padrões Pós-Quânticos do NIST: Guia de Migração Criptográfica</a></h3>
+                <div class="card-meta">7 min · 11 dez 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=35">Entenda o que é RAG (Geração Aumentada por Recuperação) e Como Ele Reduz Alucinações em Modelos de IA</a></h3>
+                <div class="card-meta">6 min · 08 dez 2026</div>
+              </li>
+              <li class="sidebar-related-item">
+                <span class="tag">Entenda</span>
+                <h3 class="sidebar-related-title"><a class="animated-link" href="../artigo.html?id=47">Entenda o que é Computação Neuromórfica e Por Que Chips Inspirados no Cérebro Economizam Energia</a></h3>
+                <div class="card-meta">6 min · 12 dez 2026</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ad-slot-editorial" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </article>
+
+    <section class="section" aria-labelledby="titulo-leia-tambem">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="titulo-leia-tambem">Leia também</h2>
+          <a class="section-link animated-link" href="../categoria.html?c=seguranca">Mais em Segurança</a>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <a href="../artigo.html?id=38" class="card-media" aria-label="Princípios de Implementação de Zero Trust em Ambientes Híbridos">
+              <img src="../assets/img/arquitetura-zero-trust-pratica-apis-identidades-ambientes-hibridos.jpg" alt="Corredor arquitetônico de infraestrutura técnica iluminado em tons claros com cabeamento estruturado organizado em perspectiva" loading="lazy" width="640" height="360">
+              <span class="tag">Segurança</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=38">Princípios de Implementação de Zero Trust em Ambientes Híbridos</a>
+              </h3>
+              <p class="card-excerpt">Quando equipes, APIs e cargas de trabalho se espalham entre escritório, nuvem e servidores locais, confiar por localização de rede deixa brechas críticas. Veja como aplicar Zero Trust na prática.</p>
+              <div class="card-meta">13 dez 2026 · 5 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=39" class="card-media" aria-label="Padrões Pós-Quânticos do NIST: Guia de Migração Criptográfica">
+              <img src="../assets/img/nist-padroes-criptografia-pos-quantica.jpg" alt="Módulo de hardware criptográfico em metal fosco com geometria limpa em iluminação de laboratório" loading="lazy" width="640" height="360">
+              <span class="tag">Segurança</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=39">Padrões Pós-Quânticos do NIST: Guia de Migração Criptográfica</a>
+              </h3>
+              <p class="card-excerpt">Algoritmos criptográficos clássicos como RSA e curvas elípticas enfrentam o horizonte da computação quântica. Entenda os padrões pós-quânticos do NIST e como planejar uma migração segura sem quebrar sistemas em produção.</p>
+              <div class="card-meta">11 dez 2026 · 7 min</div>
+            </div>
+          </article>
+          <article class="card">
+            <a href="../artigo.html?id=52" class="card-media" aria-label="Criptografia pós-quântica na prática: o que muda para sistemas e conexões seguras">
+              <img src="../assets/img/criptografia-pos-quantica-pratica-sistemas-conexoes-seguras.jpg" alt="Corredor amplo de infraestrutura de rede com fileiras de racks e feixes de cabos em perspectiva, sob luz fria e equilibrada" loading="lazy" width="640" height="360">
+              <span class="tag">Segurança</span>
+            </a>
+            <div class="card-body">
+              <h3 class="card-title">
+                <a class="animated-link" href="../artigo.html?id=52">Criptografia pós-quântica na prática: o que muda para sistemas e conexões seguras</a>
+              </h3>
+              <p class="card-excerpt">Algoritmos clássicos de chave pública enfrentam um horizonte de risco com o avanço quântico; veja como padrões modernos preparam a transição.</p>
+              <div class="card-meta">14 dez 2026 · 6 min</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter-section" id="newsletter" aria-labelledby="titulo-newsletter">
+      <div class="container newsletter-box">
+        <div>
+          <span class="tag">Edição Semanal</span>
+          <h2 class="newsletter-title" id="titulo-newsletter">Tecnologia sem ruído direto na sua caixa de entrada.</h2>
+          <p class="newsletter-desc">Toda terça-feira, uma curadoria direta sobre inteligência artificial, ciência aplicada e cultura digital. Zero spam.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="newsletter">
+          <input type="hidden" name="destino" value="bwempreendimentosdigitais@gmail.com">
+          <p class="sr-only"><label>Não preencha: <input name="bot-field"></label></p>
+          <label class="sr-only" for="newsletter-email">Seu melhor e-mail</label>
+          <div class="newsletter-input-row">
+            <input class="newsletter-input" id="newsletter-email" name="email" type="email" placeholder="voce@exemplo.com.br" required>
+            <button class="btn btn-accent" type="submit">Assinar grátis</button>
+          </div>
+          <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../index.html" aria-label="Cérebros Binários — Página inicial">
+        <img class="brand-logo" src="../assets/img/logo-circular-laranja.jpg" alt="Cérebros Binários" width="96" height="96">
+      </a>
+          <p style="color: #BDBDBD; max-width: 34ch; margin-top: 1rem;">
+            Radar contínuo de inteligência artificial, ciência aplicada e tecnologia para mentes que acompanham o futuro em tempo real.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Editorias</h3>
+          <ul class="footer-links">
+            <li><a href="../categoria.html?c=ia">IA</a></li>
+            <li><a href="../categoria.html?c=ciencia">Ciência</a></li>
+            <li><a href="../categoria.html?c=gadgets">Gadgets</a></li>
+            <li><a href="../categoria.html?c=seguranca">Segurança</a></li>
+            <li><a href="../categoria.html?c=cultura-digital">Cultura Digital</a></li>
+            <li><a href="../categoria.html?c=futuro">Futuro</a></li>
+            <li><a href="../categoria.html?c=entenda">Entenda</a></li>
+          </ul>
+        </div>
+
+
+        <div>
+          <h3 class="footer-heading">Institucional</h3>
+          <ul class="footer-links">
+            <li><a href="../sobre.html">Sobre o portal</a></li>
+            <li><a href="../contato.html">Contato</a></li>
+            <li><a href="../privacidade.html">Política de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Cérebros Binários. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../articles.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

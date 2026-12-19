@@ -78,7 +78,7 @@ function ingestNewArticles(data, { inputPath = NEW_ARTICLE_PATH, dataPath = DATA
       summary: (item.summary || '').trim(),
       category: catSlug,
       categoryLabel: catLabel,
-      author: (item.author || 'CB').trim(),
+      author: (item.author || 'Davi Costa — Coordenação editorial').trim(),
       date: (item.date || '05 dez 2026').trim(),
       isoDate: item.isoDate || new Date().toISOString().slice(0, 10),
       readTime: (item.readTime || '5 min').trim(),
@@ -89,6 +89,7 @@ function ingestNewArticles(data, { inputPath = NEW_ARTICLE_PATH, dataPath = DATA
       editorialPick: item.editorialPick !== undefined ? Boolean(item.editorialPick) : true,
       mostReadRank: Number(item.mostReadRank) || 0,
       isEntenda: Boolean(item.isEntenda),
+      ...(item.noindex ? { noindex: true } : {}),
       sources: Array.isArray(item.sources) ? item.sources : [],
       content: String(item.content || '').trim()
     };
@@ -288,15 +289,6 @@ function renderFooter(prefix = '', email = 'redacao@cerebrosbinarios.com.br') {
           </ul>
         </div>
 
-        <div>
-          <h3 class="footer-heading">Redes Sociais</h3>
-          <ul class="footer-links">
-            <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
-            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
-          </ul>
-        </div>
 
         <div>
           <h3 class="footer-heading">Institucional</h3>
@@ -346,7 +338,7 @@ function renderArticleSourcesHtml(art) {
 
   return `      <aside class="article-sources" aria-labelledby="titulo-fontes">
         <h2 class="article-sources-title" id="titulo-fontes">Fontes de Origem</h2>
-        <p class="article-sources-lead">Conteúdo original produzido pelo portal <strong>Cérebros Binários (CB)</strong> a partir das seguintes referências técnicas e científicas:</p>
+        <p class="article-sources-lead">Conteúdo original produzido pelo portal <strong>Cérebros Binários</strong>, sob coordenação editorial de Davi Costa, a partir das seguintes referências técnicas e científicas:</p>
         <ul class="article-sources-list">
 ${items}
         </ul>
@@ -367,7 +359,7 @@ function generateStaticArticlePages(data) {
       description: art.summary,
       image: [imageUrl],
       datePublished: art.isoDate || '2026-11-28',
-      author: [{ '@type': 'Organization', name: art.author }],
+      author: [{ '@type': 'Person', name: 'Davi Costa', jobTitle: 'Coordenação editorial' }],
       publisher: { '@type': 'Organization', name: data.site.name }
     };
 
@@ -378,17 +370,21 @@ function generateStaticArticlePages(data) {
       imageUrl,
       type: 'article',
       siteName: data.site.name,
+      robots: art.noindex ? 'noindex, follow' : 'index, follow',
       jsonLd
     });
 
-    const sameCat = data.articles.filter((a) => a.category === art.category && a.id !== art.id);
-    const others = data.articles.filter((a) => a.category !== art.category && a.id !== art.id);
+    const sameCat = data.articles.filter((a) => !a.noindex && a.category === art.category && a.id !== art.id);
+    const others = data.articles.filter((a) => !a.noindex && a.category !== art.category && a.id !== art.id);
     const related = [...sameCat, ...others].slice(0, 3);
     const entendaGuides = data.articles.filter(
-      (a) => a.isEntenda && a.id !== art.id && !sameCat.slice(0, 2).some((s) => s.id === a.id)
+      (a) => !a.noindex && a.isEntenda && a.id !== art.id && !sameCat.slice(0, 2).some((s) => s.id === a.id)
     );
     const lateralItems = [...sameCat.slice(0, 2), ...entendaGuides.slice(0, 2)].slice(0, 4);
 
+    const noindexIds = new Set(data.articles.filter((a) => a.noindex).map((a) => String(a.id)));
+    art.content = art.content.replace(/<a\b[^>]*href="artigo\.html\?id=(\d+)"[^>]*>([\s\S]*?)<\/a>/gi,
+      (full, id, inner) => (noindexIds.has(id) ? inner : full));
     let secIndex = 0;
     const tocHeadings = [];
     const preparedContent = art.content
@@ -551,8 +547,8 @@ function generateStaticCategoryPages(data) {
       (a, b) => (b.isoDate || '').localeCompare(a.isoDate || '') || Number(b.id) - Number(a.id)
     );
     const items = cat.slug === 'entenda'
-      ? sortedArticles.filter((a) => a.isEntenda)
-      : sortedArticles.filter((a) => a.category === cat.slug);
+      ? sortedArticles.filter((a) => !a.noindex && a.isEntenda)
+      : sortedArticles.filter((a) => !a.noindex && a.category === cat.slug);
 
     const seoBlock = buildSeoHeadBlock({
       title: `${cat.label} — ${data.site.name}`,
@@ -632,21 +628,21 @@ ${renderFooter('../', data.site.email)}
 
 function generateSitemapAndRobots(data) {
   const urls = [
-    { loc: normalizeUrl(data.site.url, ''), lastmod: '2026-12-05', priority: '1.0' },
-    { loc: normalizeUrl(data.site.url, 'sobre.html'), lastmod: '2026-12-05', priority: '0.6' },
-    { loc: normalizeUrl(data.site.url, 'contato.html'), lastmod: '2026-12-05', priority: '0.6' },
-    { loc: normalizeUrl(data.site.url, 'privacidade.html'), lastmod: '2026-12-05', priority: '0.5' }
+    { loc: normalizeUrl(data.site.url, ''), lastmod: '2026-12-18', priority: '1.0' },
+    { loc: normalizeUrl(data.site.url, 'sobre.html'), lastmod: '2026-12-18', priority: '0.6' },
+    { loc: normalizeUrl(data.site.url, 'contato.html'), lastmod: '2026-12-18', priority: '0.6' },
+    { loc: normalizeUrl(data.site.url, 'privacidade.html'), lastmod: '2026-12-18', priority: '0.5' }
   ];
 
   for (const cat of Object.values(data.categories)) {
     urls.push({
       loc: normalizeUrl(data.site.url, `editorias/${cat.slug}.html`),
-      lastmod: '2026-12-04',
+      lastmod: '2026-12-18',
       priority: '0.8'
     });
   }
 
-  for (const art of data.articles) {
+  for (const art of data.articles.filter((a) => !a.noindex)) {
     urls.push({
       loc: normalizeUrl(data.site.url, `artigos/${art.slug}.html`),
       lastmod: art.isoDate || '2026-11-28',
@@ -731,7 +727,7 @@ function main() {
     path.join(ROOT, 'sobre.html'),
     buildSeoHeadBlock({
       title: `Sobre o Portal — ${data.site.name}`,
-      description: `Conheça a proposta editorial, a autoria CB e as editorias do portal ${data.site.name}.`,
+      description: `Conheça a proposta editorial, a coordenação de Davi Costa e as editorias do portal ${data.site.name}.`,
       canonicalUrl: normalizeUrl(data.site.url, 'sobre.html'),
       imageUrl: ogImage,
       siteName: data.site.name
